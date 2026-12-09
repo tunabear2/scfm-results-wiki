@@ -1,0 +1,23 @@
+id: 2026-10-21-embed-timing
+title: 세포 수 vs 6 FM gene_ctx 추출 시간
+date: 2026-10-21
+theme: data
+kind: experiment
+question: 세포 수가 1 → 1e6 으로 늘 때 6 FM 의 gene_ctx 추출에 모델별로 얼마나 걸리는가
+results:
+- SC 세포 1/10/100/1000 실측(H200 1장) → t = load + per-cell·n 최소제곱, 1e6 까지 외삽
+- '세포당: CellFM 0.50 s · scLong 0.32 · scGPT 0.26 · Geneformer 0.044 · scBERT 0.036 · scFoundation 0.035; 로딩 3~13 s'
+- '1e6 세포 외삽: CellFM 140 h · scLong 90 h · scGPT 71 h · Geneformer 12 h · scBERT 9.9 h · scFoundation 9.8 h (합 ≈ 333 h); 53,630 전 세포면 ≈ 18 h'
+tags:
+- timing
+- gene_ctx
+- E-MTAB-12051
+- H200
+- 6 FM
+sources:
+  report_dir: reports/embed_timing
+  code: scripts/analysis/modsens/embed_timing.sh
+  worklog: 2026-10-21 세포 수 vs 6 FM gene_ctx 추출 시간 그래프
+figures:
+- path: reports/embed_timing/embed_time_vs_cells.png
+  caption: '세포 수 vs 추출 시간(모델별 실측점 + 1e6 까지 점선 외삽): CellFM 이 가장 느리고 scFoundation·scBERT 가 가장 빠르다.'

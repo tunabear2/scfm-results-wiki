@@ -1,0 +1,45 @@
+id: 2026-09-21-embedding-anatomy-c105
+title: '6 FM 샘플 임베딩 해부 (C105): 구조 · 배치 · 예후 · 예후 방향 w'
+date: 2026-09-21
+theme: structure
+kind: experiment
+question: C105 105 샘플의 frozen FM 샘플 임베딩은 실제로 무엇을 담고 있는가 (기하, 배치, 예후 신호, 예후 방향)
+results:
+- 'A 기하: 6 FM 모두 원시 코사인 0.97~1.00; 유효랭크 scLong 1.06·scBERT 2.3·scGPT 6.4·scFoundation 7.6·Geneformer 16.4·CellFM 18 (발현 23). 발현 CKA Geneformer 0.87 > scFoundation 0.80 > scGPT 0.76 ≫ CellFM 0.19; scLong = n_detected(R² 1.00)'
+- 'B 배치: 선형 프로브 스캔연도 AUROC 0.72~0.87·스캐너 0.84~0.91·거부 0.73~0.80·event 0.73~0.85 — 선형으로 읽히나 실루엣 ≈ 0, PVCA 연도 4~14 % 로 기하 지배 아님'
+- 'C 예후: Uno C scFoundation 0.826±0.015·Geneformer 0.810·scBERT 0.790·scGPT 0.789·scLong 0.747·CellFM 0.668 / expr_PCA16 0.828·expr_all 0.819; expr_PCA16 과 동률은 scFoundation(−0.002)뿐, 어댑터 6 종 이득 0'
+- 'D 방향 w: OOF 투영 AUROC 0.76~0.81(CellFM 0.61), 중앙 2분할 HR 8~10; w 방향 분산 0.9~7.9 %(≈PC3~14), 배치 부공간 제거 후 C Δ ≤ 0.008; 모델 간 점수 ρ 0.6~0.8'
+- 'E 교란: n_detected 단독 Uno C 0.655, (n_det, mean_log2) 잔차화 후 C 는 FM −0.02~−0.06, expr_all −0.10'
+tags:
+- embedding anatomy
+- C105
+- GSE21374
+- CKA
+- batch
+- linear probe
+- Cox
+- 6 FM
+sources:
+  doc: docs/EMBEDDING_ANATOMY_C105.md
+  report_dir: reports/embedding_anatomy_c105
+  code: scripts/analysis/embedding_anatomy_c105.py
+  worklog: '2026-09-21 — 6 FM 샘플 임베딩 해부: 구조 · 배치 · 예후 · 예후 방향 w (C105, 사용자 요청)'
+figures:
+- path: reports/embedding_anatomy_c105/figures/C_cox.png
+  caption: '예후 Cox forest + top-k PC 사다리: scFoundation 0.826 만 expr_PCA16 0.828 과 동률, 4 모델은 k=8 정점.'
+- path: reports/embedding_anatomy_c105/figures/A_cka_heatmap.png
+  caption: '표현 간 CKA 히트맵: 발현 대비 Geneformer 0.87 > scFoundation 0.80 > scGPT 0.76 ≫ CellFM 0.19.'
+- path: reports/embedding_anatomy_c105/figures/A_scree.png
+  caption: '표현별 scree: 유효랭크 scLong 1.06 ~ CellFM 18 (발현 23).'
+- path: reports/embedding_anatomy_c105/figures/B_probes.png
+  caption: '선형 프로브 AUROC(스캔연도·스캐너·거부·event): 배치가 선형으로 읽히지만 기하를 지배하지는 않는다.'
+- path: reports/embedding_anatomy_c105/figures/D_km.png
+  caption: '예후 방향 w OOF 투영 중앙 2분할 KM: HR 8~10, log-rank <1e-6.'
+- path: reports/embedding_anatomy_c105/figures/D_w_spectrum.png
+  caption: 'w 의 PC 누적·분산 비율: w 방향 분산은 0.9~7.9 %(≈PC3~14), PC1 적재 ≤0.05.'
+- path: reports/embedding_anatomy_c105/figures/D_score_agreement.png
+  caption: '모델 간 OOF 위험점수 일치: ρ 0.6~0.8 (CellFM 0.3~0.4).'
+- path: reports/embedding_anatomy_c105/figures/A_UMAP_grid.png
+  caption: 6 FM 샘플 임베딩 UMAP 격자(event/스캔연도/거부반응 색).
+more_figure_dirs:
+- reports/embedding_anatomy_c105/figures

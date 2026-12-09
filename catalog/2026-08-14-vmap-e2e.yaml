@@ -1,0 +1,25 @@
+id: 2026-08-14-vmap-e2e
+title: "end-to-end 첫 완주: adapt → embed → prognosis → predict (vmap_e2e)"
+date: 2026-08-14
+theme: benchmark
+kind: experiment
+question: "백본 이어학습(adapt)을 포함한 전 사슬로 GSE21374 105명에서 학습한 위험 모델이 held-out GSE147089 에서 작동하는가, gqmap 은 전이에 도움이 되는가"
+results:
+- "파이프라인 작동: cur 기준 외부 AUROC(ABMRh 대리 종점) geneformer 0.748 [0.676, 0.816] · sclong 0.696 · scbert 0.691 · scfoundation 0.681 — 4개 모두 CI 가 0.5 제외"
+- "gqmap 은 학습은 그대로 두고 전이만 깎는다: 학습 c-index Δ +0.002, 외부 AUROC Δ −0.112(1/4 우세), geneformer 0.748 → 0.463"
+- "원인: gqmap 이 코호트 간 유전자별 차이를 0 으로 만든다(|Δ| 중앙 cur 0.323 → gqmap 0.023) — 생물학적 수준 차이도 같이 지움"
+- "적용 경계 확정: 도메인 간 차이가 순수 기술적일 때만 gqmap(array→RNA-seq ✅ / array 코호트 간 ❌ 과교정)"
+- "scFoundation 어댑터 드리프트 극단적: frozen 대비 코사인 0.188(geneformer 0.957 · scbert 0.949 · sclong 0.791). 한계: 외부 종점이 대리(ABMRh≠graft loss), scgpt·cellfm 제외"
+tags:
+- end-to-end
+- adapter
+- gqmap
+- GSE21374
+- GSE147089
+- Geneformer
+- 외부 검증
+sources:
+  doc: docs/VMAP_E2E.md
+  code: scripts/preprocess/vmap/run_e2e.sh
+  worklog: "2026-08-14 (3) — end-to-end 첫 완주: adapt → embed → prognosis → predict"
+figures: []

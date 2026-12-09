@@ -1,0 +1,24 @@
+id: 2026-09-21-ft-genectx-cka
+title: frozen vs fine-tuned(expand 어댑터) gene_ctx 임베딩 CKA (6 FM × C153)
+date: 2026-09-21
+theme: structure
+kind: experiment
+question: block-expansion 어댑터로 fine-tuning 하면 6 FM 의 유전자 문맥 임베딩이 frozen 대비 얼마나 바뀌는가
+results:
+- '샘플별 유전자축 debiased CKA(153 샘플 평균): scLong 1.000 · CellFM 0.994 · Geneformer 0.980 · scBERT 0.929 · scGPT 0.812 · scFoundation 0.379'
+- 중심화 코사인 중앙 0.976/0.998/0.976/0.826/0.549/0.190, kNN@10 보존 0.89/0.93/0.78/0.43/0.44/0.34; event/non-event 차이 없음
+- scFoundation 은 gate −6.39 로 유전자 임베딩을 사실상 재편(상대 L2 1.30); scGPT 는 유전자 36 % 가 중심화 cos<0.5 회전
+- 기존 drift_report 의 linear_cka 0.988~1.000 은 표본축 biased CKA 라 부풀려 있었다(scFoundation 0.988 vs 유전자축 debiased 0.379) — 드리프트 판정은 유전자축·debiased 로
+- '모델 간(8 샘플): frozen CKA 0.19~0.52; fine-tuning 후 15 쌍 중 11 쌍 하락(scFoundation 관련 −0.21~−0.33)'
+tags:
+- CKA
+- gene_ctx
+- fine-tuning
+- block-expansion
+- C153
+- 6 FM
+sources:
+  doc: docs/FT_GENECTX_CKA.md
+  code: scripts/analysis/ft_cka
+  worklog: 2026-09-21 — rank-K shared-W 상한 검사 (### 2026-09-21 — frozen 백본 vs fine-tuned gene_ctx 임베딩 CKA)
+figures: []

@@ -1,0 +1,26 @@
+id: 2026-08-14-vmap-refcmp-gse147089
+title: "gqmap 참조 코호트 정면 비교 + GSE147089 독립 검증 (전날 결론 정정)"
+date: 2026-08-14
+theme: preprocessing
+kind: experiment
+question: "gqmap 의 참조 코호트로 무엇을 써야 하는가 — 이식 생검 RNA-seq 참조의 예후 이득은 독립 코호트에서 재현되는가"
+results:
+- "유전자 축 16,128 · 목표 depth 3.84e7 고정 후 참조 5종 비교(GSE21374 c-index Δ, cur 대비): GSE121447 평균 +0.027(6/6 우세), GSE120495 +0.039(5/6), GSE175718 +0.018(4/6), GTEx 건강 +0.002(3/6), GSE131179 +0.002(3/6), neg 대조 −0.229"
+- "정정 ①: 전날 보고한 geneformer +0.026 은 축·depth 교란이 섞인 값, 통제 후 +0.004. 정정 ②: \"임상 구성까지 맞아야\"는 철회 — 실제 조건은 \"이식 생검 조직 + depth ≥5e6\"; 얕은 참조는 Poisson 잡음을 강제해 실패"
+- "GSE147089 독립 검증(ABMRh 56/168, 분류 AUROC, 결정론 4모델): 어느 참조도 cur 를 못 이김 — GTEx −0.013(0/4), GSE121447 −0.030(0/4, GSE21374 우승자가 최악), GSE120495 −0.019(1/4), GSE175718 −0.013(1/4), neg −0.234"
+- "판정: GSE21374 의 6/6(+0.027)은 위양성(참조 5개 × 비독립 모델 6개, 다중비교 보정 시 p≈0.155). scGPT·CellFM 은 시드만 바꿔도 ±0.08 움직여 arm 순위에 넣으면 안 됨"
+- "살아남는 것: array 내부 과제 처방 = cur(또는 L^γ), 유전자 단위 보정·gqmap 금지; 교차 도메인 구조정합 축의 gqmap 결론은 영향 없음; 참조 코호트 선택은 미해결"
+tags:
+- vmap
+- gqmap
+- 참조 코호트
+- GSE147089
+- GSE121447
+- GTEx
+- 6 FM
+- 위양성
+sources:
+  doc: docs/VMAP_REFCMP_147.md
+  code: scripts/preprocess/vmap/eval_classification.py
+  worklog: "2026-08-14 — gqmap 참조 코호트 정면 비교 (전날 결론의 정정 2건)"
+figures: []

@@ -1,0 +1,36 @@
+id: 2026-09-05-genecox-fm-prior
+title: "유전자 수준 Cox 계열 (β = E w + δ): 전 유전자 유지 + FM gene-embedding prior (genecox)"
+date: 2026-09-05
+theme: survival
+kind: experiment
+question: "유전자 선택 없이 전 유전자를 Cox 공변량으로 두고 FM 유전자 임베딩 E 를 계수 β 의 구조(prior)로 쓰면 ridge/ElasticNet 보다 나아지는가"
+results:
+  - "GSE21374 T1(105명/event 30), 환자그룹 5×5 CV pooled OOF Harrell C. A ridge_cox(FM 없음) 0.794~0.809 로 비-FM 수렴점(ridge 전체 21,355 유전자 0.8079 · elasticnet_cox 0.8074 · pcacv_cox 0.8159)에 앉음"
+  - "B emb_cox(β = E w)는 Geneformer 에서만 A 와 동급(0.8125, +0.007), 나머지 5개 FM 은 A 보다 −0.01~−0.09 낮음(scGPT 0.7588, scFoundation 0.7757, scBERT 0.7156, CellFM 0.7901, scLong 0.7203). 계수를 span(E) 안에 가두는 것은 이 코호트에서 이득이 아님"
+  - "C fmprior_cox(β = E w + δ)는 6/6 FM 에서 A 와 같은 자리로 복귀(0.794~0.817). Uno C 쌍대응 Δ(B=2000): C − A 는 +0.001~+0.016 으로 CI 전부 0 포함, B − A 도 6/6 CI 가 0 포함, C − B 는 scBERT 만 CI 가 0 제외(+0.087 [+0.017, +0.159])"
+  - "대조군: Geneformer B 0.8125 vs 순열 E 0.738/0.774/0.788, 무작위 E 0.772/0.777/0.807 — 최상 무작위와 차이 +0.006. 다른 FM 은 진짜 E 가 무작위 범위 안(scBERT 0.716 < 무작위 0.70~0.79) → span(E) 제약 자체는 유전자 정체성 신호를 거의 못 살림"
+  - "결론: 전 유전자 유지 + FM prior 는 사건 30건 코호트에서 ElasticNet/ridge 와 동급이지 우위가 아님. FM 임베딩의 이득은 계수 공간 제약(B/C)이 아니라 투영 후 저차원 PCA(k) 절단(gep_cox Geneformer Harrell 0.8468, Uno 0.837)에서 나옴"
+tags: [genecox, ridge_cox, emb_cox, fmprior_cox, gep_cox, GSE21374, Geneformer, Uno C]
+sources:
+  doc: docs/FIXED_EVENT_ARMS.md
+  report_dir: results/evaluation/T1_genecox
+  code: scripts/run_genecox_arms.sh
+  worklog: "2026-09-05 — 유전자 수준 Cox 계열 (β = E w + δ) 를 bench 사다리에 추가"
+figures:
+  - path: results/evaluation/T1_genecox/figures/cindex_forest.png
+    caption: "T1_genecox 전 arm 의 C-index 포레스트(주 지표 Uno C, 부트스트랩 95% CI). A ridge_cox / B emb_cox / C fmprior_cox 와 비교자(elasticnet·pcacv·gep_cox)가 0.8 부근에 몰려 있는지 읽는다."
+  - path: results/evaluation/T1_genecox/figures/paired_delta_uno_c.png
+    caption: "arm 간 쌍대응 Uno C 차이(같은 부트스트랩 인덱스 B=2000). 기록상 B − A, C − A 는 CI 가 전부 0 을 포함."
+  - path: results/evaluation/T1_genecox/figures/cindex_forest_harrell_c.png
+    caption: "같은 포레스트의 Harrell C 판 (본문 표의 A/B/C 수치가 이 지표)."
+  - path: results/evaluation/T1_genecox/figures/paired_delta_harrell_c.png
+    caption: "arm 간 쌍대응 Harrell C 차이."
+  - path: results/evaluation/T1_genecox/figures/time_dependent_auc.png
+    caption: "arm 별 시간 의존 AUC 곡선 (bench.py 표준 평가 그림)."
+  - path: results/evaluation/T1_genecox/figures/calibration.png
+    caption: "arm 별 보정(calibration) 그림 (bench.py 표준 평가 그림)."
+  - path: results/evaluation/T1_genecox/figures/brier_curve.png
+    caption: "arm 별 Brier score 곡선 (bench.py 표준 평가 그림)."
+  - path: results/evaluation/T1_genecox/figures/predicted_survival.png
+    caption: "arm 별 예측 생존곡선 대 관측 KM (bench.py 표준 평가 그림)."
+more_figure_dirs: [results/evaluation/T1_genecox/figures]

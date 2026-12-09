@@ -1,0 +1,19 @@
+id: 2026-11-30-ctx-ruler
+title: "gene-context 민감도 자(ctx_ruler) 1차: 문맥 성분 비율 + R² + debiased CKA"
+date: 2026-11-30
+theme: sensitivity
+kind: experiment
+question: "scFM 의 gene-context 임베딩이 microarray 입력 변동을 얼마나 반영하는지(둔감함)를 재는 자를 먼저 만들면 6 FM 은 어떻게 나오는가"
+results:
+  - "ARR 문맥 성분 비율(ctx_frac): CellFM 0.01 · Geneformer 0.06 · scGPT 0.14 · scFoundation 0.19(raw)/0.54(panp) · scLong 0.22 · scBERT 0.30. SCsub 에서는 scGPT 0.59 · scFoundation 0.81 · scBERT 0.78 · CellFM 0.24 · Geneformer 0.16 · scLong 0.18"
+  - "scGPT·scFoundation·scBERT·CellFM 은 microarray 에서 문맥 성분이 3~20배 줄고, Geneformer·scLong 은 양쪽 다 낮다(정체성 지배)"
+  - "있는 문맥 성분은 대체로 입력의 선형 함수: 발현 PC10 R² 0.32~0.81(귀무 0.02~0.08). CellFM 만 0.19"
+  - "scFoundation raw 의 ctx_mean 은 dataset 배치 검출기: CKA(batch) 0.90(발현 자체 0.36), CKA(label) 0.03. scLong 은 batch 0.02 · label 0.24 로 배치를 지우고 라벨을 남긴다"
+  - "PANP 는 scFoundation 만 바꾼다(ctx_frac 0.19→0.54, batch CKA 0.90→0.62). 주의: SCsub 는 세포형 변동이 섞여 ctx_frac 이 본질적으로 큼 → 공정한 대조는 환자별 pseudobulk(2단계)"
+tags: [gene_ctx, ctx_ruler, CKA, 분산 분해, fixed_bench, 6 FM, PANP]
+sources:
+  doc: paper/results/ctx_ruler/summary.md
+  report_dir: paper/results/ctx_ruler
+  code: paper/code/tools/ctx_ruler.py
+  worklog: "2026-11-30 — paper/: gene-context 민감도 자 1차"
+figures: []

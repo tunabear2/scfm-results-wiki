@@ -1,0 +1,33 @@
+id: 2026-09-02-km-panel-gse21374
+title: "GSE21374 KM 2패널 그림 (Panel A 코호트 105명 / Panel B 위험군)"
+date: 2026-09-02
+theme: benchmark
+kind: experiment
+question: "6개 모델 비교 그림에서 공통으로 쓸 코호트 관측 Kaplan-Meier(Panel A)와 모델별 위험군 KM(Panel B)을 같은 시간축 규약으로 어떻게 그리는가"
+results:
+  - "Panel A(모델·위험점수 미사용, 6개 모델에서 동일): n=105 / 실패 30(28.6%) / 검열 75, 추적 최대 1602일, 마지막 사건 1045일"
+  - "KM 생존율(95% CI): 1년 0.863(0.779–0.916, at risk 87), 2년 0.755(0.656–0.829, at risk 57), 3년 0.664(0.551–0.755, at risk 31)"
+  - "중앙생존시간 미도달(최저 S=0.664). 1095일 이후 Events 30 고정으로 곡선이 완전히 평평 — 정보가 있는 구간은 사실상 0–1050일"
+  - "95% CI 는 Greenwood 분산 + log-log 링크(fm/bench.py km_with_ci). 선형 CI 는 첫 사건(10일)에서 상한 1.009 로 [0,1] 을 넘음. R survfit(conf.type = log-log)와 소수 6자리까지 일치(1년 0.779236–0.916330)"
+  - "두 패널의 x 범위·at-risk 열을 강제 일치, 곡선·밴드를 마지막 관찰(1602일)까지 연장, at-risk 표에 Events 행 추가"
+tags: [GSE21374, Kaplan-Meier, Greenwood, log-log CI, bench.py, 위험군]
+sources:
+  doc: docs/BENCHMARK_IMPL.md
+  code: scripts/report/km_panel_gse21374.py
+  worklog: "2026-09-02 — GSE21374 KM 2패널 그림 (Panel A 코호트 105명 / Panel B 위험군)"
+figures:
+  - path: docs/figures/km_cohort_panelA.png
+    caption: "Panel A: GSE21374 코호트 105명의 관측 Kaplan-Meier(30 graft losses, 75 censored, 95% CI 는 Greenwood log-log). 1·2·3년 생존율 0.863 / 0.755 / 0.664, 마지막 사건 1045일 이후 평평."
+  - path: docs/figures/km_panel_Geneformer-v2.png
+    caption: "Geneformer V2 의 KM 2패널 합성 그림: Panel A 코호트 곡선 + Panel B 위험군별 KM (두 패널 x 범위·at-risk 열 일치)."
+  - path: docs/figures/km_panel_scGPT.png
+    caption: "scGPT 의 KM 2패널 합성 그림 (Panel A 공통, Panel B 위험군)."
+  - path: docs/figures/km_panel_scFoundation.png
+    caption: "scFoundation 의 KM 2패널 합성 그림 (Panel A 공통, Panel B 위험군)."
+  - path: docs/figures/km_panel_scBERT.png
+    caption: "scBERT 의 KM 2패널 합성 그림 (Panel A 공통, Panel B 위험군)."
+  - path: docs/figures/km_panel_CellFM.png
+    caption: "CellFM 의 KM 2패널 합성 그림 (Panel A 공통, Panel B 위험군)."
+  - path: docs/figures/km_panel_scLong.png
+    caption: "scLong 의 KM 2패널 합성 그림 (Panel A 공통, Panel B 위험군)."
+more_figure_dirs: [docs/figures]

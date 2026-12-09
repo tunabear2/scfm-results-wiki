@@ -1,0 +1,36 @@
+id: 2026-09-21-domain-ctx-cka
+title: '모달리티별 gene_ctx 도메인 CKA: microarray · bulk · single-cell · pseudobulk 안/사이'
+date: 2026-09-21
+updated: 2026-09-22
+theme: structure
+kind: experiment
+question: array·bulk·sc·pseudobulk 각 12 샘플의 gene_ctx 임베딩은 모달리티 안과 사이에서 얼마나 닮았고, 도메인 정보는 어디에 담기는가
+results:
+- 4 데이터셋 × 12(ARR GSE21374 PANP · BULK GTEx · SC E-MTAB 세포 · SCPB 같은 환자 pseudobulk), 공통 유전자 17,180/18,153; 안 > 사이 6/6
+- '사이 CKA: scGPT 0.57·Geneformer 0.66·CellFM 0.92 vs scBERT 0.10·scLong 0.13·scFoundation 0.20(≈귀무) — 뒤 셋은 유효랭크 1.2~1.8 rank-1'
+- ARR·ARR 이 6/6 에서 BULK·BULK 보다 높고 실루엣 최고(0.63~0.82); SC·SC 최저, SCPB 는 bulk 수준 회복(집계 효과)
+- 값 mean/median/var·norm 은 LayerNorm 으로 모달리티 불변 — 도메인은 기하(공통성분·유효랭크·R² 0.44~0.73 vs 귀무 0.064)에 있다
+- '정적 비율(raw cos>0.999): CellFM 0.98·scBERT 0.7~0.8·scLong 0.5~0.7 vs scGPT/Geneformer/scFoundation 0 — 진짜 문맥 모델은 셋'
+tags:
+- CKA
+- gene_ctx
+- domain
+- GSE21374
+- GTEx
+- E-MTAB-12051
+- pseudobulk
+- 6 FM
+sources:
+  doc: docs/DOMAIN_CTX_CKA.md
+  report_dir: reports/domain_cka
+  code: scripts/analysis/rankscale_cka
+  worklog: 2026-09-15 — 포스터 초록 v2 + 포스터 v6 (### 2026-09-21 — 모달리티별 gene_ctx 도메인 CKA)
+figures:
+- path: reports/domain_cka/fig2_within_vs_between.png
+  caption: '모달리티 안 vs 사이 CKA(6 FM): 안 > 사이 6/6, scBERT·scLong·scFoundation 은 사이 ≈ 귀무.'
+- path: reports/domain_cka/fig1_table1_small_multiples.png
+  caption: '표 1 소형다중 막대: 데이터셋 쌍(ARR/BULK/SC/SCPB)별 CKA 를 6 FM 에 대해.'
+- path: reports/domain_cka/fig3_silhouette_by_dataset.png
+  caption: '데이터셋별 실루엣: ARR 이 최고(0.63~0.82).'
+more_figure_dirs:
+- reports/domain_cka/preview

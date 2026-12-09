@@ -1,0 +1,18 @@
+id: 2026-07-27-fm-independent-impl
+title: "6개 FM 독립 구현 (fm/ 모델당 py 1개) + 공식 구현·논문 대조"
+date: 2026-07-27
+theme: benchmark
+kind: method
+question: "통합 어댑터 프레임워크를 버리고 6개 FM 을 모델당 자립 스크립트 1개로 다시 구현했을 때, 기존 벤치마크 임베딩·공식 저장소 코드·논문 기술과 일치하는가"
+results:
+  - "kidney_sc.h5ad(352 cells × 34,848 genes, raw counts)에서 기존 벤치마크 대비 임베딩 코사인: scGPT·Geneformer V2·CellFM·scFoundation 1.000000, scBERT 0.999988(Performer 랜덤 feature 근사 때문), scLong 은 기준선 없는 저장소 최초 실행 검증. 전 모델 NaN/Inf 0건, 상수 차원 0개"
+  - "파라미터 수 실측: scGPT 51.3M / Geneformer 104.4M / scBERT 8.4M / CellFM 792.7M / scFoundation 119.3M / scLong 1,006.1M. 논문 수치와의 차이는 셈 범위 차이(scBERT Performer 본체 정확히 5,004,000 + gene2vec pos emb 3,381,400, scFoundation encoder 85.1M + decoder 18.9M = 104M + pos_emb 14.8M)로 해소. 아키텍처 항목은 5개 모델 전부 논문과 일치(scGPT 11/11, scBERT 6/6, CellFM 7/7, scFoundation 10/10, scLong 12/12)"
+  - "조용한 실패: scFoundation 은 배치 크기가 임베딩을 바꾼다(실측 최대 상대차 32%, 패딩 미마스킹 pooling) → batch_size=1 강제. scBERT 는 pip performer-pytorch 가 저장소 vendored 판을 가림. python fm/scgpt.py 는 파일명↔패키지명 충돌로 자기 자신을 import"
+  - "공식 구현 대조로 수정 2건: scGPT 절단은 top-k 가 아니라 균등 무작위 비복원 추출(352 cell 중 103개 절단 대상, 코사인 0.986975, kNN10 0.837). Geneformer 는 더 큰 alias 사전(173,697 항목) + 중복 Ensembl 합산(사용 가능 유전자 17,705 → 18,696, 중복 ENSG 618 그룹; 코사인 0.999755, kNN10 0.923)"
+  - "scGPT 의 normalize_total(1e4)+log1p 생략은 무해함을 실측(40 cell × 23,378 gene = 935,120 원소 bin 전부 일치). 미결: scLong max=10 A/B 코사인 평균 0.964430(최대 상대차 4.0e-01), scLong 정규화 축 저장소 내부 모순, scLong LICENSE 미확인"
+tags: [scGPT, Geneformer, scBERT, CellFM, scFoundation, scLong, selftest, kidney_sc]
+sources:
+  doc: fm/README.md
+  code: fm
+  worklog: "2026-07-27 — 계획 변경: 6개 FM 을 각각 독립 구현 (`fm/`)"
+figures: []

@@ -1,0 +1,21 @@
+id: 2026-10-08-prognosis-summary-timeline-deck
+title: "예후 연구 총정리 덱: 타임라인 슬라이드 시안"
+date: 2026-10-08
+theme: decks
+kind: deck
+question: "4~10월 예후 예측 연구 총정리 PPT 의 첫 장(타임라인)을 어떤 디자인으로 확정할 것인가"
+results:
+- "예후연구_타임라인.pptx 1장: 가로 축 위 7 노드(월), 카드 상하 교차, 시대 3 톤(회색→연한 크림슨→크림슨)"
+- "시대 구분: Ⅰ 4–6월 scGPT 단일 모델·모달리티 전이 / Ⅱ 7–8월 6 FM 파이프라인·전처리·생존 헤드 / Ⅲ 9–10월 표현 해부·예후 부분공간 (마일스톤 출처: SESSIONS.md 216 세션 헤더)"
+- "디자인 시안 6종(A 가로 축+번호 컬럼, B 세로, C 간트 트랙, D 지그재그, E 쉐브론, F 카드 2×3) 을 타임라인_디자인_시안.pptx 6장으로 제작, pptx_preview 점검 0건"
+- "글 버전인 연구 진행 기록 문서(Claude Docs)를 함께 작성: 4~10월 월별 절(목적→방법→결과 수치) + 종합"
+tags:
+- 발표 덱
+- 타임라인
+- python-pptx
+- 연구 총정리
+sources:
+  report_dir: reports/prognosis_summary
+  code: reports/prognosis_summary/make_timeline.py
+  worklog: "2026-10-08 — 예후 연구 총정리 덱: 타임라인 슬라이드 시안"
+figures: []

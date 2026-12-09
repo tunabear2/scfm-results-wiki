@@ -1,0 +1,26 @@
+id: 2026-09-10-gspp
+title: 'GSPP: 전 유전자 문맥 임베딩 × 공유 w, (w, β) 동시 Cox 학습'
+date: 2026-09-10
+theme: survival
+kind: experiment
+question: 전 유전자 gene_ctx 텐서에 공유 방향 w 와 유전자 계수 β 를 Cox 로 동시 학습하면 103 유전자 발현 ridge 기준선을 넘는가
+results:
+- '1차 판정 frozen − raw(103 유전자 발현 ridge): C105 우세 0/6·열세 4/6, C153 우세 0/6·열세 3/6. 최고는 C153 Geneformer 0.856 [0.803, 0.901] vs raw 0.858 — 동률'
+- expand(블록확장 어댑터) − raw 도 우세 0/6; expand − frozen 12 쌍 중 우세 0(C105 scBERT 만 열세)
+- '분해: − shared-w 103 은 11/12 음수(전 유전자로 넓힌 것이 손해), − fixw pc1 은 C153 Geneformer(+0.064/+0.060)·scLong expand(+0.060)만 우세, − meanpool 은 scLong 4/4 등 β 기여가 일관되게 큼'
+- 카나리 24/24 통과; 셔플 5판 평균은 7 조합이 0.37~0.43 으로 0.5 아래(내포 CV 역상관); fold 간 w |cos| 0.18~0.37
+- '부수: drift 계산 `_linear_cka` 가 p≈4M 에서 115 TiB 할당으로 사망 → n×n Gram 항등식으로 교체'
+tags:
+- GSPP
+- gene_ctx
+- shared-w
+- Cox
+- GSE21374
+- C105
+- C153
+- 6 FM
+sources:
+  doc: docs/GSPP_RESULTS.md
+  code: fm/gepw.py
+  worklog: '2026-09-10/11 — GSPP: 전 유전자 문맥 임베딩 × 공유 w, (w, β) 동시 Cox 학습'
+figures: []

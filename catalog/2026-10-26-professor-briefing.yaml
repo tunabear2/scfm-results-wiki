@@ -1,0 +1,45 @@
+id: 2026-10-26-professor-briefing
+title: '교수님 브리핑 덱 보강: 초기 scGPT 분류·도메인 전이 기록 복원 그래프 + forest 브리핑판'
+date: 2026-10-26
+updated: 2026-10-27
+theme: decks
+kind: deck
+question: 교수님 브리핑 덱(35장)의 초기 실험(v1 분류 헤드, sc↔array 전이, zeroing) 슬라이드를 원 기록에 맞게 정정하고 어떤 그래프로 보강할 것인가
+results:
+- 'v1 cell-level 분류기 = B17(거부 1명, 10,022 세포) vs B25_CTRL(정상 1명, 5,960 세포), 세포 단위 60/20/20: Phase1 head-only Val AUC 0.660/62.6 %, Phase2 full FT Val 0.963/88.3 %, Test 0.960/88.2 %'
+- '"GSM 8명" 출처 복원: GSE252273(PBMC 10x scRNA-seq, 신장이식 수혜자 8명), 거부반응 라벨 없음 → "전원 양성" 은 정답 대조 불가'
+- 05-14 frozen pretrain_kidney + 헤드, bulk 627장 5-fold OOF AUROC 0.765; 05-31 sc→array freeze/full 외부 AUROC 0.469/0.421; 07-09 array→sc micro-indomain OOF 0.845/0.916 vs E-MTAB16 p60 0.542/0.313
+- E-MTAB16 in-domain frozen/full 0.792/0.833; RAW vs Zeroed(07-06, adapter_8000 레시피) E-MTAB16 p60 AUROC 0.729 / 0.833; intersect18 base adapter OOF 0.831 / E-MTAB 0.521
+- 'forest 브리핑판(10-27): 5 그룹 재편 — 전 유전자 문맥 gene embedding(GSPP learned frozen) Geneformer 0.815 · scBERT 0.805 · scFoundation 0.792 · scGPT 0.775 · scLong 0.751 · CellFM 0.681'
+tags:
+- briefing deck
+- scGPT
+- rejection classification
+- zeroing
+- E-MTAB-12051
+- GSE252273
+- forest
+sources:
+  report_dir: reports/professor_briefing
+  code: reports/professor_briefing/build_deck.py
+  worklog: 2026-10-26 — 교수님 브리핑 덱 보강
+figures:
+- path: reports/professor_briefing/figures/fig_forest_main_briefing.png
+  caption: 'forest 브리핑판: sample embedding / 전 유전자 문맥(GSPP) / GEP(X@E) / 103 패널 shared-w / Baselines 5 그룹 Uno C.'
+- path: reports/professor_briefing/figures/b17_b25_auc_acc.png
+  caption: 'v1 cell-level 분류기(B17 vs B25_CTRL): Phase 1 head-only → Phase 2 full FT Val AUC 0.660 → 0.963.'
+- path: reports/professor_briefing/figures/raw_vs_zeroed_0706.png
+  caption: 'RAW vs Zeroed ablation(07-06): E-MTAB16 환자 p60 AUROC 0.729 → 0.833.'
+- path: reports/professor_briefing/figures/array2sc_frozen_vs_full.png
+  caption: 'array→sc frozen vs full: micro-indomain OOF 0.845/0.916 vs E-MTAB16 p60 0.542/0.313.'
+- path: reports/professor_briefing/figures/sc2array_frozen_vs_full.png
+  caption: sc→array freeze vs full 외부 AUROC 0.469 / 0.421 (Microarray 627장).
+- path: reports/professor_briefing/figures/emtab_indomain_frozen_vs_full.png
+  caption: E-MTAB16 in-domain frozen/full 0.792 / 0.833 (LOPO, 환자 단위 p60).
+- path: reports/professor_briefing/figures/frozen_head_0514.png
+  caption: 05-14 frozen pretrain_kidney + 헤드, bulk 627장 5-fold OOF AUROC 0.765.
+- path: reports/professor_briefing/figures/gsm8_positive_prob.png
+  caption: GSE252273 PBMC 8명 양성 확률·양성 cell 비율(전원 양성, 거부 라벨 없음).
+more_figure_dirs:
+- reports/professor_briefing/figures
+- reports/professor_briefing/preview

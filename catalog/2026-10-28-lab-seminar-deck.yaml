@@ -1,0 +1,29 @@
+id: 2026-10-28-lab-seminar-deck
+title: "11/4 랩 세미나 덱 'sc-FM 에 microarray 를 적용해 가는 과정 → 결과' (28장)"
+date: 2026-10-28
+theme: decks
+kind: deck
+question: "sc-FM 에 microarray 를 적용해 온 과정과 예후 결과를 4 파트 세미나 덱으로 정리"
+results:
+  - "세미나_scFM_microarray_예후.pptx 28장(본편 25 + 부록 3, 파트 표지 4 포함), 빌더 build_deck.py(deck_lib 재사용), 발표자 노트에 대본 초안"
+  - "구성: Part 1 질문·두 데이터 → Part 2 적용 과정 ①값 변환 ②조용한 실패 ③민감도 지도 ④PANP ⑤scGPT CLS 사다리 ⑥모달리티 거동 ⑦문맥 사다리(신규) → Part 3 결과(세 readout, 사전학습 vs random, forest, 쌍 Δ, KM, C153, 기전) → Part 4 메시지·처방표"
+  - "신규 재료는 ctxladder(문맥 사다리)와 원시값 분포 그림, 나머지는 poster/labmeeting/pseudocell 차트 재사용"
+tags: [세미나, 덱, microarray, PANP, gene_ctx, 예후]
+sources:
+  report_dir: reports/seminar_20261104
+  code: reports/seminar_20261104/build_deck.py
+  worklog: "2026-10-28 — 11/4 세미나 준비: 문맥 임베딩 전처리 사다리(E-A) · 셔플 null(E-C) · 그림 4종"
+figures:
+  - path: reports/seminar_20261104/preview/slide_14.png
+    caption: "적용 과정 ⑦ (10/28 신규): 문맥 유전자 임베딩 전처리 사다리 — 유전자 축 readout 은 0 집합에 강건."
+  - path: reports/seminar_20261104/preview/slide_12.png
+    caption: "적용 과정 ⑤ 전처리 → 예후: scGPT CLS 사다리."
+  - path: reports/seminar_20261104/preview/slide_13.png
+    caption: "적용 과정 ⑥ 모달리티 거동."
+  - path: reports/seminar_20261104/preview/slide_17.png
+    caption: "결과 1 · Gap 1 슬라이드."
+  - path: reports/seminar_20261104/preview/slide_18.png
+    caption: "결과 2 · Gap 2 슬라이드."
+  - path: reports/seminar_20261104/preview/slide_22.png
+    caption: "결과 · 기전 슬라이드."
+more_figure_dirs: [reports/seminar_20261104/preview]

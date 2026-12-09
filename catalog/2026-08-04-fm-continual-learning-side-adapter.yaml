@@ -1,0 +1,18 @@
+id: 2026-08-04-fm-continual-learning-side-adapter
+title: "fm/ continual learning 전환: 백본 동결 + Expandable side-adapter"
+date: 2026-08-04
+theme: benchmark
+kind: method
+question: "백본 전체를 이어학습하면 생기는 catastrophic forgetting 을 백본 동결 + 병렬 bottleneck 어댑터로 피할 수 있는가"
+results:
+  - "동기: 백본 전 파라미터 adapt 는 6개 모두 SSL 손실은 줄었는데 하류 c-index 가 떨어졌다(scGPT 0.766→0.717, scFoundation 0.808→0.669)"
+  - "각 트랜스포머 블록에 병렬 bottleneck 어댑터를 forward hook 으로 주입(up 0 초기화 → 학습 전 출력 정확히 0, adapt 중 백본 state_dict 가 움직이면 예외). 어댑터 산술의 몫은 scGPT/Geneformer/scBERT/CellFM/scFoundation 정확히 0, scLong 만 CUDA 비결정성 범위(4.77e-07)"
+  - "함정: forward hook 등록 자체가 수치를 바꾼다(nn.TransformerEncoderLayer sparsity fast path 꺼짐; 최소 재현 4.77e-07, scFoundation 실모델 2.50e-06). scBERT DEFAULT_PANEL 경로가 끊겨 selftest 7개가 조용히 SKIP 되고 있었음 → 32/32 실행"
+  - "임베딩 드리프트 리포트 실측 예(Geneformer, kidney_sc 16 cell, 2 epoch): 코사인 중앙 0.9969 / kNN@10 보존 1.0000 / CKA 0.9998 / 주각 최대 7.5° — full FT 붕괴와 대비되는 온건한 적응"
+  - "Stage 1 코퍼스 교체: GSE36059 제거(410 중 281이 GSE21374 재등재, 주 코호트 104/105명) → GSE147089(겹침 0/224) + E-MTAB-12051 SC 코퍼스(환자당 최대 1500 cell, 23,779 cell / 16명, Ensembl 매핑률 72.55%). selftest 188개 전부 통과. 실데이터 full Stage 1~2 는 이 시점 미실행"
+tags: [side-adapter, continual-learning, drift, GSE36059, GSE147089, E-MTAB-12051, Geneformer, scGPT]
+sources:
+  doc: fm/WORKLOG.md
+  code: fm
+  worklog: "2026-08-04 — fm/ continual learning 전환 (백본 동결 + Expandable side-adapter)"
+figures: []

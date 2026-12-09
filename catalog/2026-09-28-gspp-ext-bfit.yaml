@@ -1,0 +1,39 @@
+id: 2026-09-28-gspp-ext-bfit
+title: 'GSPP-ext (b): 외부 w 고정 · β 코호트 재학습 — Adam step-1 함정 → 닫힌형 ridge arm (gspp_fixw_ridge_cox)'
+date: 2026-09-28
+updated: 2026-10-10
+theme: survival
+kind: experiment
+question: 외부 w 를 고정하고 β 를 GSE21374 에서 제대로(닫힌형 ridge Cox) 재학습하면 w 의 출처·패널·외부 표본 비율이 성능에 영향을 주는가
+results:
+- '발견: 기존 Adam 기반 gspp_fixw_cox(ext, pc1, extrisk, extshuf)는 25 fold 전부 steps 1 선택 — β 를 배운 적 없음(부호-경사 점수). GSPP_EXT_RESULTS §1 의 ext/pc1 열, RANKR fixpc 계열이 같은 함정'
+- '신설 gspp_fixw_ridge_cox(w 고정 → s_ig → β 닫힌형 ridge, 행공간 SVD 정확해). 검증: scGPT risk108 pc1 Harrell 0.837 = sharedw_pc1_cox 0.837; 열 표준화 판 0.758 은 폐기'
+- '결과(Uno C 100 %, 6 FM 평균 C105/C153): 전 유전자 0.814/0.823, risk108 0.825/0.815; 비율 곡선 평평(10 % 만 −0.005~−0.01)'
+- ext ≈ pc1 ≈ extshuf ≈ extrisk (24 쌍 ext−extshuf 유의 0), whole vs risk 12 쌍 전부 CI 0 포함, raw ridge 대비 24/24 아래(유의 4); Adam 대비 ridge +0.01~+0.06(유의 2/12)
+- 'risk108 사다리: (a) extriskscore → (b) ridge ext 우세 3/6·3/6, (c) gspp_cox 처음부터/웜스타트 = (b) 동률 — 계단은 (a)→(b) 하나뿐'
+tags:
+- GSPP-ext
+- gspp_fixw_ridge_cox
+- ridge Cox
+- Adam step-1
+- risk108
+- C105
+- C153
+- 6 FM
+sources:
+  doc: docs/GSPP_EXT_BFIT.md
+  code: scripts/run_gspp_ext_bfit_curve.sh
+  worklog: '2026-09-22 — GSPP rank-R (### 2026-09-28 — (b) 외부 w 고정·β 코호트 재학습: Adam step-1 함정 발견)'
+figures:
+- path: docs/figures/cindex_forest_extcurve_allgenes_vs_risk108_bfit_C105.png
+  caption: '슬라이드용: 전 유전자 extscore 학습곡선(파랑) 위에 risk108 문맥 · 외부 w 고정 · β ridge 재학습 판(주황)을 겹친 포레스트(C105).'
+- path: docs/figures/cindex_forest_extcurve_bfit_C105.png
+  caption: 'C105 전 유전자 (b) 판: 외부 w 고정 + β 닫힌형 ridge, 외부 비율 곡선이 평평(6 FM 평균 0.814).'
+- path: docs/figures/cindex_forest_extcurve_risk108_bfit_C105.png
+  caption: 'C105 risk108 (b) 판: 6 FM 평균 0.825, ext ≈ pc1 ≈ extshuf.'
+- path: docs/figures/cindex_forest_extcurve_bfit_C153.png
+  caption: C153 전 유전자 (b) 판(6 FM 평균 0.823).
+- path: docs/figures/cindex_forest_extcurve_risk108_bfit_C153.png
+  caption: C153 risk108 (b) 판(6 FM 평균 0.815).
+more_figure_dirs:
+- docs/figures

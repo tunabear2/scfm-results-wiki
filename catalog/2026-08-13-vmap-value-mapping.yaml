@@ -1,0 +1,29 @@
+id: 2026-08-13-vmap-value-mapping
+title: "microarray 비영 값 변환 탐색 (vmap, in-silico array 짝 벤치마크)"
+date: 2026-08-13
+updated: 2026-08-14
+theme: preprocessing
+kind: experiment
+question: "PANP 0처리 이후 남은 비영 값을 어떻게 변환해야 6 FM 이 RNA-seq 를 볼 때처럼 반응하는가"
+results:
+- "RNA-seq 에 microarray 측정 물리모델을 걸어 같은 샘플의 짝을 만드는 in-silico array(sim_array.py) 구축 — β 스윕에서 적합에 쓰지 않은 8통계 기준 β=0.75 가 8/8"
+- "구조 정합(dcorr, 천장 ref_mask 대비): gqmap(유전자별 샘플간 분위매핑)이 geneformer 0.846 · scgpt 0.959 · sclong 0.663 · scbert 0.576 (cur 는 0.610·0.296·0.013·0.041). hold-out 참조로 누수 부풀림 없음 확인, 유전자 정체성만 치환하면 전부 cur 아래로 하락 → 이득의 출처는 유전자별 정합"
+- "실데이터 예후(c-index): gcal(수축 없는 캘리브레이션)이 0/6 모델, 평균 −0.042, p=0.031 로 유일하게 유의하게 해롭다; g2 는 5/6, +0.038, p=0.219"
+- "모델별: scGPT 는 값을 거의 안 본다(순위보존 arm CKA≥0.99, 절단 시드 CKA 0.136), CellFM 판정 불가(천장 0.113 ≈ 바닥 0.079), scFoundation 은 depth 가 값보다 크다(5.40e7→6.02e6 만으로 c-index 0.731→0.821), scBERT 는 neg 대조 c-index 0.680"
+- "정정(08-14): \"이식 생검 RNA-seq 참조(GSE121447)로 예후가 오른다\"는 결론은 이후 독립 코호트 GSE147089 검증에서 위양성으로 판정 — array 내부 과제 처방은 cur, 참조 코호트 선택은 미해결"
+tags:
+- vmap
+- gqmap
+- in-silico array
+- PANP
+- 6 FM
+- GTEx
+- GSE21374
+- dcorr
+sources:
+  doc: docs/VMAP_FINDINGS.md
+  code: scripts/preprocess/vmap
+  worklog: "2026-08-13 — microarray 비영 값 변환 탐색 (in-silico array 짝 벤치마크)"
+figures:
+- path: docs/vmap_scores.png
+  caption: "6 FM 별 값 변환 arm 의 dcorr 막대(참조 = 진짜 RNA-seq, ref_mask 천장·neg 바닥·시드 잡음 띠 표시). geneformer·sclong·scgpt·scbert 는 gqmapH 계열이 최고, cellfm 은 천장이 바닥과 겹쳐 판정 불가, scfoundation 은 bgsub_gcal_g1.33 선호."

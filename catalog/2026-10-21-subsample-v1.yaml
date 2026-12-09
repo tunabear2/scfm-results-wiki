@@ -1,0 +1,39 @@
+id: 2026-10-21-subsample-v1
+title: 임베딩 테스트용 고정 서브샘플 v1 (Louvain 군집 × 검출수 구간 층화) + DenAdel 2026 방식 벤치마크
+date: 2026-10-21
+theme: data
+kind: data
+question: 전 샘플 임베딩이 용량상 불가할 때 ARR/BULK/SC 풀을 군집·발현 구간에서 골고루 대표하는 고정 서브샘플을 어떻게 만들고, 다른 서브샘플링 방식과 비교하면 어떤가
+results:
+- '풀 → 서브샘플: ARR(GSE21374 282 + georej 509 = 791) → 240 · BULK GTEx 89 → 60 · SC_EMTAB 53,630 → 1,200 · SC_KPMP 225,177 → 1,200; 유전자 축 2,000(발현 10분위 × 200)'
+- 'Louvain(res 1.0) 군집: ARR 11(modularity 0.80, 군집 ≈ GSE), BULK 5, SC_EMTAB 31(0.84), SC_KPMP 39(0.90, 34/39 가 한 세포유형 ≥80 %) → KPMP 세포유형 구성이 풀보다 평탄'
+- '임베딩 추출 완료: 4 풀 × 6 모델 × ctx(2,000 유전자) + cell = 11.1 GB, index 48/48 ok; found ARR 0.45 · BULK scGPT 0.70 · Geneformer 0.22'
+- '벤치마크(4 풀 × 5 방식 × 5 seed): 논문(DenAdel 2026)은 서브샘플링에 Louvain 을 쓰지 않는다. Louvain 층화만 군집 대표 100 %; 라벨 Shannon 은 celltype > Louvain(KPMP 3.59 > 3.40 > uniform 3.14 > geosketch 2.90)'
+- Vendi 는 SC 에서 uniform 최고·Louvain 95 %·geosketch 최저(주변부 표본); nnz 구간 층화 효과 ≤0.02
+tags:
+- subsample
+- Louvain
+- geosketch
+- GSE21374
+- GTEx
+- E-MTAB-12051
+- KPMP
+- 6 FM
+sources:
+  doc: docs/SUBSAMPLE_DESIGN.md
+  report_dir: reports/subsample_v1
+  code: scripts/preprocess/subsample/build_subsample.py
+  worklog: 2026-10-21 — 임베딩 테스트용 고정 서브샘플 v1 (Louvain 군집 × 검출수 구간 층화)
+figures:
+- path: reports/subsample_v1/figures/benchmark_schemes.png
+  caption: '서브샘플링 5 방식 벤치마크: Louvain 층화만 모든 군집을 덮고, geosketch 는 주변부 표본이 된다.'
+- path: reports/subsample_v1/figures/nnz_pool_vs_picked.png
+  caption: 풀 vs 뽑힌 샘플의 검출 유전자 수(nnz) 분포.
+- path: reports/subsample_v1/figures/gene_deciles.png
+  caption: '유전자 축: 네 풀 공통 유전자를 발현 10분위로 나눠 분위당 200.'
+- path: reports/subsample_v1/preview/slide_09.png
+  caption: 'SC_KPMP 슬라이드: 39 군집 중 34 가 한 세포유형 ≥80 % — 세포유형 구성이 풀보다 평탄해진다.'
+- path: reports/subsample_v1/preview/slide_05.png
+  caption: '군집 결과 슬라이드: 4 풀 모두 군집당 ≥12 개, 세 구간이 거의 같은 수.'
+more_figure_dirs:
+- reports/subsample_v1/preview

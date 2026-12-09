@@ -1,0 +1,26 @@
+id: 2026-09-16-cka-testsets
+title: "여러 테스트셋 CKA (모달리티 × 모델 × 라벨)"
+date: 2026-09-16
+theme: structure
+kind: experiment
+question: "모델 간 임베딩 유사 구조(CKA)가 microarray·in-silico array·scRNA-seq 9개 테스트셋에 걸쳐 유지되는가"
+results:
+- "이상치는 모달리티가 정한다: CellFM 은 microarray 에서만 이상치(중심성 0.118~0.165, SC 에서는 0.27~0.48), scBERT 는 반대로 SC 에서 이상치(0.216~0.342); Geneformer 가 9개 중 6개에서 중심성 1위(0.471~0.648)"
+- "코호트 간 재현 쌍: Geneformer↔scFoundation 0.909(GSE21374)/0.908(GSE147089); SC 최고 쌍은 CellPLM↔scFoundation(pbmc10k_ng 0.948)"
+- "모델×모델 CKA 벡터의 Spearman: SC 끼리 0.53~0.98, microarray↔SC 는 0.11~0.39, vmap↔SC −0.20~+0.19 → FM 간 유사 구조는 모달리티 조건부 성질, SC 벤치마크 순위를 array 로 이전 금지"
+- "유효 랭크: scLong 은 모든 array 셋에서 1.0~1.1(PC1 98.7~99.8%), scBERT 1.5~3.3, Geneformer 최고(16~51); array CellFM 은 고랭크(18~26)인데 CKA 0 → 저랭크 붕괴가 아니라 고랭크 잡음. vmap in-silico array 는 15쌍 중 최대 0.221, 7쌍이 귀무 아래"
+- "라벨 KTA: SC celltype scFoundation 0.417/0.397 vs GSE21374 event Geneformer 0.143 > PCA16 0.108 > scFoundation 0.106 → SC 벤치마크 우열이 예후 과제로 이전되지 않음. log vs expm1 입력은 Geneformer 만 흔들림(0.730·0.597)"
+tags:
+- CKA
+- 유효 랭크
+- KTA
+- 6 FM
+- CellPLM
+- GSE21374
+- GSE147089
+- zheng68k
+sources:
+  doc: docs/CKA_TESTSETS.md
+  code: scripts/analysis/run_cka_testsets.py
+  worklog: "2026-09-16 — 여러 테스트셋 CKA (모달리티 × 모델 × 라벨)"
+figures: []

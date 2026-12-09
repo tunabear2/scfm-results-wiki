@@ -1,0 +1,29 @@
+id: 2026-11-11-atw2026-part2-deck
+title: "ATW2026 교수님 발표 덱 Part II('Our research') 재구성 (v2)"
+date: 2026-11-11
+theme: decks
+kind: deck
+question: "교수님 피드백(raw 대신 embedding 을 쓰는 이점·기대를 남의 study 근거로 먼저, 그 뒤 우리 연구)을 반영해 ATW2026 덱 Part II 를 재구성"
+results:
+  - "원본 36장에서 Part I 불변, 7장 삭제·신규 12장 추가한 v2 덱(ATW2026(교수님 발표자료)_v2.pptx, 30 MB), 빌더 reports/atw2026_part2/build_part2.py(python-pptx), 발표자 노트 영어 내레이션"
+  - "문헌 근거 조사·웹 검증: FM 이점(Theodoris 2023 884 세포/29 심장 90 %, Rosen 2026 UCE +13.9 % scIB, Cui 2024 5–10 %, Liu 2026 TCGA 벌크 Cox 0.67 vs 0.60, Tingle 2026 DGF 0.82), 반례(Kedzierska 2025·Boiarsky 2024·Elmarakeby 2025·DenAdel 2026). 전 목록 docs/ATW2026_PART2_STORYLINE.md §3"
+  - "scGPT/Geneformer 를 이식 거부 생검에 적용한 동료심사 논문은 없음"
+  - "열린 점: 마이크로어레이 동일 fold 의 raw-gene 분류기 미실행(E1 을 'beats raw' 로 못 씀). PowerPoint 진짜 렌더 검수 미완"
+tags: [ATW2026, 덱, 문헌 근거, raw vs embedding, scGPT, python-pptx]
+sources:
+  doc: docs/ATW2026_PART2_STORYLINE.md
+  report_dir: reports/atw2026_part2
+  code: reports/atw2026_part2/build_part2.py
+  worklog: "2026-11-11 — ATW2026 교수님 발표 덱 Part II(\"Our research\") 재구성"
+figures:
+  - path: reports/atw2026_part2/figures/umap_raw_vs_scgpt_kidney_3col.png
+    caption: "Test 1 슬라이드용 UMAP 크롭: raw vs scGPT kidney (sc_cluster_v2 fig0 재사용). 이식·비이식은 raw 에서도 분리된다."
+  - path: reports/atw2026_part2/figures/umap_scgpt_human_3col.png
+    caption: "scGPT human 체크포인트 UMAP 크롭."
+  - path: reports/atw2026_part2/figures/mixing_by_celltype.png
+    caption: "세포유형별 이식/비이식 혼합 막대(sc_cluster_v2 fig4)."
+  - path: reports/atw2026_part2/figures/f10_frozen_matrix.png
+    caption: "교수님 덱의 frozen 임베딩 matrix 도식(BioRender)."
+  - path: reports/atw2026_part2/figures/labeled_transplant_data.png
+    caption: "라벨 있는 이식 데이터 현황 도식."
+more_figure_dirs: [reports/atw2026_part2/figures]

@@ -1,0 +1,37 @@
+id: 2026-11-30-depth-vs-sparsity
+title: "임베딩 민감성: 낮은 depth(추출 잡음) vs 희소성(0 집합) 분리 + 값 절대 크기 (depth_vs_sparsity)"
+date: 2026-11-30
+updated: 2026-12-01
+theme: sensitivity
+kind: experiment
+question: "pseudo-cell 에서 SC 수준으로 올라온 gene_ctx 샘플 간 변동은 희소성 탓인가 depth 탓인가, 그리고 값의 절대 크기는 영향을 주는가"
+results:
+  - "민감성의 본체는 낮은 depth 의 추출 잡음: scGPT d=3e3 에서 0.37 = 잡음 0.22 + support 다른 희소성 0.10 + anchor 0.04. 같은 유전자 집합을 실수로 넣는 희소화(spanel)는 anchor 와 같다(0.056)"
+  - "값 절대 크기는 무관(상대 변화가 결정): 4 모델 비트 동일, scFoundation 0.03"
+  - "depth 격차(v2_dgap, 3k vs 30k 같은 샘플)만으로 scFoundation/scLong/scBERT 0.8~0.9, scGPT 잡음 없음 0.79 — 실제 SC 이상. 총합만 바꾸면(dscale) 전 모델 ≈0 → 격차의 정체는 비영 집합 변화"
+  - "이전 pseudo-cell 을 depth 격차로 층화: scFoundation/scLong/scBERT 는 같은 depth 쌍 0.1~0.16 vs 2배 이상 차이 쌍 0.57~0.85, scGPT/Geneformer/CellFM 은 격차 무관"
+  - "값 교란(v3_vpert, 3,456 세포): 6 모델 모두 상대 변화만 봄(depth 10배 ↔ Δ 10배 등가). 의미 있는 문턱(= 샘플 간 거리)은 유전자당 평균값의 6~17 %"
+tags: [depth, 희소성, gene_ctx, pseudo-cell, 추출 잡음, 6 FM, 값 스케일]
+sources:
+  doc: docs/DEPTH_VS_SPARSITY.md
+  report_dir: reports/depth_vs_sparsity
+  code: scripts/analysis/depth_vs_sparsity
+  worklog: "2026-11-30 — 임베딩 민감성: 낮은 depth(추출 잡음) vs 희소성(0 집합) 분리 + 값 절대 크기 (depth_vs_sparsity)"
+figures:
+  - path: reports/depth_vs_sparsity/fig_summary_kr.png
+    caption: "한 장 요약: 모델별 5 막대(기준 / 고정 1,500 / 샘플별 상위 2,000 / depth 3,000 희소성만 / Multinomial 3,000) + 같은 샘플 쌍 빗금 + 실제 SC 점선. 민감성 = 잡음(대부분) + 샘플마다 다른 0 집합(일부)."
+  - path: reports/depth_vs_sparsity/fig_dgap_kr.png
+    caption: "depth 격차 조건: 3k vs 30k 격차만으로 scFoundation/scLong/scBERT 0.8~0.9, 총합만 바꾸는 dscale 은 전 모델 ≈0."
+  - path: reports/depth_vs_sparsity/fig_vpert_rel_kr.png
+    caption: "값 교란(상대 변화 축): 6 모델 모두 상대 변화만 본다. 문턱은 유전자당 평균값의 6~17 %."
+  - path: reports/depth_vs_sparsity/fig_vpert_abs_kr.png
+    caption: "값 교란(절대 변화 축): depth 10배와 Δ 10배가 등가. d=3,000 에서 Δ=1 은 이미 샘플 간 차이의 수 배."
+  - path: reports/depth_vs_sparsity/fig_depth.png
+    caption: "결과 1 — depth 축: depth 를 낮출수록 gene_ctx 샘플 간 거리가 커진다."
+  - path: reports/depth_vs_sparsity/fig_sparsity.png
+    caption: "결과 2 — 희소성 축(잡음 없음)."
+  - path: reports/depth_vs_sparsity/fig_grid.png
+    caption: "결과 3 — 희소 패널 + 잡음 격자."
+  - path: reports/depth_vs_sparsity/fig_value_scale.png
+    caption: "결과 4 — 값의 절대 크기(10~100 vs 1,000~10,000)는 무관."
+more_figure_dirs: [reports/depth_vs_sparsity]

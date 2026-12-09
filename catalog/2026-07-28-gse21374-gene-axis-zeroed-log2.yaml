@@ -1,0 +1,18 @@
+id: 2026-07-28-gse21374-gene-axis-zeroed-log2
+title: "GSE21374 유전자 축 분리(symbol/Ensembl) + zeroed_log2 arm + 6개 FM 입력 규약 실측"
+date: 2026-07-28
+theme: preprocessing
+kind: experiment
+question: "bulk microarray(GSE21374, log2 RMA)를 6개 FM 에 넣을 때 각 모델의 입력 규약에서 무엇이 조용히 깨지는가"
+results:
+  - "probeset 전처리 계보 정상: affy::rma(), hgu133plus2.db, 54,675 probeset → 21,355 gene(colMeans collapse). zeroed(min-max) h5ad 가 RMA CSV 에서 Δ0 으로 재생성됨"
+  - "min-max 가 log 역변환을 망친다: zeroed(minmax) → 2^x-1 은 비영 최솟값이 0.00 이 되어 동적범위 1.05e11배(병리적). 배경 임계만 쓰는 zeroed_log2 는 범위 31.0~22,866, 동적범위 738배(0 비율 0.367). log2rma → 2^x-1 은 4,970배, 참조 scRNA-seq raw counts 는 2,096배"
+  - "Ensembl 축: 21,355 symbol → 매핑 20,739(97.1%) → 중복 25 max_mean 해소 → 20,714 ENSG. 산출물 12개 = 3 arm × 2 코호트 × 2 축"
+  - "6개 모델 dry-run 커버리지·절단: scGPT 93.1%(절단 94.0%/90.7% 무작위), Geneformer 82.5%(76.7%/66.9% top-k), scBERT 96.9%, scFoundation 90.3%, scLong 70.9%(ENSG판 71.5%), CellFM 77.3%(100% 가중추출)"
+  - "조용한 붕괴 3건: scBERT 는 이중 log2 로 bin 0 이 97.3%(0 쪽 붕괴), 생략하면 bin 5 가 68.6%(5 쪽 붕괴), 선형화 2^x-1 후 본래 파이프라인이면 정상 분포(0: 88.3%, 1: 8.5% …). CellFM 은 np.round 로 11 단계(2~12)로 뭉개짐(상대오차 중앙 4.4%, 최대 18.4%) — 처방은 반올림 제거이고 선형화는 오히려 해롭다(4.4%→13.9%). scGPT 는 무작위 절단 94% 로 n=105 에서 임베딩 차이의 상당 부분이 난수"
+tags: [GSE21374, zeroed_log2, min-max, Ensembl, scBERT, CellFM, scGPT, 입력 규약]
+sources:
+  doc: docs/METHODS_gse21374_zeroedmm.md
+  code: scripts/preprocess
+  worklog: "2026-07-28 (3) — GSE21374 유전자 축 분리(symbol/Ensembl) + zeroed_log2 arm 신설"
+figures: []

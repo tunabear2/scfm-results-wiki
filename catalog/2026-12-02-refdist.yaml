@@ -1,0 +1,29 @@
+id: 2026-12-02-refdist
+title: "refdist: cos 거리 기준 범위 재측정 (GSE112927 235 · GTEx 89 · E-MTAB 53,630 세포 × 6 FM)"
+date: 2026-12-02
+updated: 2026-12-08
+theme: sensitivity
+kind: experiment
+question: "임베딩 민감도 실험의 눈금이 될 '실제 샘플/세포 간 cos 거리' 기준 범위는 데이터·모델별로 얼마인가"
+results:
+  - "쌍별 cos 거리 p50 (GSE112927 전혈 / GTEx 신장 / E-MTAB SC): scGPT 0.0026 / 0.0074 / 0.033, Geneformer 0.0024 / 0.0028 / 0.013, scFoundation 0.014 / 0.003 / 0.43, scLong 0.00072 / 0.00017 / 0.014, scBERT 0.0077 / 0.00046 / 0.91, CellFM 0.00014 / 1.3e-5 / 0.0023"
+  - "SC 는 bulk 보다 4–3,000배 크다(Geneformer 5배가 최소, scBERT 2,000배, CellFM 180배)"
+  - "같은 환자 세포 쌍은 다른 환자 쌍의 0.53(scFoundation)–0.97(scBERT) 배"
+  - "scBERT SC 는 이봉(23 % 쌍 <0.1, 나머지 ~1.0 부근), scFoundation SC 도 0.1 과 0.8 두 봉우리. GTEx 는 GSE112927 보다 scGPT 만 크고(3배) 나머지는 2–10배 작다"
+  - "12-08 결과 덱 REFDIST_COS_REFERENCE.pptx 8장"
+tags: [cos 거리, 기준 범위, GSE112927, GTEx, E-MTAB-12051, 6 FM, CLS]
+sources:
+  doc: reports/refdist/ranges.md
+  report_dir: reports/refdist
+  code: scripts/analysis/refdist
+  worklog: "2026-12-02 — refdist: cos 거리 기준 범위 재측정"
+figures:
+  - path: reports/refdist/box.png
+    caption: "데이터별 기준 범위(막대 = p50, 오차 = p5–p95), 6 FM. SC 는 bulk 보다 4–3,000배 크다."
+  - path: reports/refdist/ecdf.png
+    caption: "쌍별 cos 거리 누적 분포(ECDF). scBERT·scFoundation 의 SC 분포는 이봉."
+  - path: reports/refdist/deck/preview/slide_04.png
+    caption: "덱 결과 표: 쌍별 cos 거리 p50 (p5–p95), 3 데이터 × 6 FM."
+  - path: reports/refdist/deck/preview/slide_07.png
+    caption: "덱: single-cell 에서 같은 환자 세포 쌍 vs 다른 환자 세포 쌍(0.53–0.97배)."
+more_figure_dirs: [reports/refdist, reports/refdist/deck/preview]

@@ -1,0 +1,41 @@
+id: 2026-09-21-gspp-ext-learning-curve
+title: 'GSPP-ext 학습곡선: 외부 509장 10/30/50/70 % 부표본 → extscore (전 유전자 · risk108 · 마스크 판)'
+date: 2026-09-21
+updated: 2026-10-10
+theme: survival
+kind: experiment
+question: 외부 거부반응 표본 수를 늘리면 extscore 전이 성능이 계속 오르는가, 그리고 risk108 패널로 좁히면 어떻게 달라지는가
+results:
+- 'Stage A LOGO AUROC: 10 %(n=51) 0.52~0.68 → 30 %(151) 0.88~0.92 → 50 % 0.90~0.92 → 70 % 0.91~0.93 → 100 % 0.94~0.95'
+- '전 유전자 extscore 6 FM 평균 Uno C: C105 0.748/0.797/0.789/0.805 (100 % 0.808), C153 0.743/0.795/0.791/0.807 (100 % 0.811) → 외부 ≈150장(양성 ≈60)에서 포화, 70→100 % +0.003; raw ridge 대비 열세 13~18/18'
+- 'risk108 패널 판(extriskscore): C105 0.710 → 0.772 → 0.754 → 0.755 → 0.759, C153 0.703 → 0.771 → 0.758 → 0.763 → 0.765; 전 유전자 판보다 낮고 raw ridge(0.854/0.855) 미달, 포화점(30 %)은 동일'
+- '마스크 판(전 유전자 (w,β^rej) 고정 + 합산 유전자만 risk108): 100 % 평균 extscore 0.795/0.798 · extriskmask 0.714/0.734 · extriskscore 0.759/0.765 → 유전자 수 제한 −0.07 손실, 패널 재학습이 절반 회복'
+- '후속: 포레스트 기준선을 ElasticNet 전 유전자/108 패널 두 밴드로(C153 EN Uno 0.825 / 0.852), 전 유전자 vs risk108 겹친 한 장(--overlay, 10-10) 추가'
+tags:
+- GSPP-ext
+- extscore
+- learning curve
+- risk108
+- georej
+- C105
+- C153
+- 6 FM
+sources:
+  doc: docs/GSPP_EXT_CURVE.md
+  code: scripts/run_gspp_ext_learning_curve.sh
+  worklog: 2026-09-15 — 포스터 초록 v2 + 포스터 v6 (### 2026-09-21 — GSPP-ext 학습곡선)
+figures:
+- path: docs/figures/gspp_ext_curve.png
+  caption: '외부 표본 비율별 곡선: 위 행 Stage A LOGO AUROC, 아래 행 extscore C. 30 %(≈150장)에서 포화.'
+- path: docs/figures/cindex_forest_extcurve_C105.png
+  caption: C105 전 유전자 extscore 학습곡선 포레스트(10/30/50/70/100 %, 6 FM, Uno C; ElasticNet 두 밴드 기준선).
+- path: docs/figures/cindex_forest_extcurve_C153.png
+  caption: C153 전 유전자 extscore 학습곡선 포레스트.
+- path: docs/figures/cindex_forest_extcurve_risk108_C105.png
+  caption: 'C105 risk108 패널 판(extriskscore) 학습곡선: 6 FM 평균 0.710→0.759, 전 유전자 판보다 낮다.'
+- path: docs/figures/cindex_forest_extcurve_riskmask_C105.png
+  caption: 'C105 마스크 판(전 유전자 β^rej 를 risk108 유전자로만 합산): 100 % 평균 0.714, 외부 표본이 늘수록 하락.'
+- path: docs/figures/cindex_forest_extcurve_allgenes_vs_risk108_C105.png
+  caption: 전 유전자(파랑) vs risk108(주황) extscore 학습곡선을 한 장에 겹친 포레스트(C105).
+more_figure_dirs:
+- docs/figures

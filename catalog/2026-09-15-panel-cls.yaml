@@ -1,0 +1,23 @@
+id: 2026-09-15-panel-cls
+title: '패널 arm: risk 패널 유전자를 우선/단독으로 넣은 CLS (scGPT · Geneformer)'
+date: 2026-09-15
+theme: benchmark
+kind: experiment
+question: 시퀀스 절단 시 risk 패널 유전자를 우선 유지(keep)하거나 패널만 넣으면(only) frozen CLS 예후 성능이 달라지는가
+results:
+- 'frozen CLS 와 동률: Δ −0.05~+0.03, 전부 CI 0 포함 (scGPT only 0.792 vs 0.761, Geneformer 0.777/0.773 vs 0.778)'
+- 발현 ridge 103(0.854) 아래 12/12(유의 열세 5)
+- 시퀀스 안 패널 중앙 61/102 — 패널 41 개는 PANP 0 이라 규약상 제외, keep 이 돌려준 36 개로는 CLS 불변
+- scGPT 패널 61 토큰 CLS ≈ 전 전사체 4,096 토큰 CLS
+tags:
+- scGPT
+- Geneformer
+- CLS
+- risk108
+- panel
+- GSE21374
+sources:
+  doc: docs/PANEL_CLS_RESULTS.md
+  code: scripts/run_panel_cls.sh
+  worklog: '2026-09-14 — 포스터 v5: "두 gap" 프레임워크 스토리로 재구성 (### 2026-09-15 추가 — 패널 arm 2 종)'
+figures: []

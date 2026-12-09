@@ -1,0 +1,26 @@
+id: 2026-10-13-array-fm-input-convention
+title: array → FM 입력 규약 v2 (PANP 0 집합 + 1e7 정수) · scFoundation bulk+F 전환 · embed 기본 readout gene_ctx
+date: 2026-10-13
+updated: 2026-10-14
+theme: preprocessing
+kind: method
+question: microarray 를 6 sc-FM 에 넣는 입력 규약(depth·정수화·scFoundation 입력 타입·기본 readout)을 어떻게 고정할 것인가
+results:
+- '규약 v2(사용자 결정): 플랫폼별 강도 전처리(log2 RMA) → PANP 0 집합 → 2^x → π̂ → round(π̂×1e7). 최소 비영값 39(GSE21374)·24(GSE147089) → 반올림 0 없음(1e6 판은 4·2)'
+- 'scFoundation microarray 입력을 bulk+F 로 전환: 행합 1e6 정수를 singlecell+F 로 넣으면 S=6.0 으로 사전학습 범위(3~4) 밖, bulk+F 는 T=S=4.43~4.72 로 분포 안. bulk+T 는 금지. `--input-type` 입력별 옵션화, selftest 70/70'
+- depth 재양자화로 0 이 생기는 모델은 CellFM(1e5 반올림)뿐 — PANP 뒤 0.0~0.4 %; scBERT 는 log2 정수 절삭으로 비영의 79~80 % 가 bin 0(depth 무관)
+- 1e6 → 1e7 전환으로 scFoundation S/T 토큰이 바뀌므로 기존 1e6 산출과 혼용 금지; 다른 4 모델은 비트 동일, CellFM 동일. singlecell 로 학습된 기존 scFoundation adapter 와 bulk embed 혼용 금지
+- '6 모델 embed 기본 readout 을 gene_ctx 로 변경(10-14): `--gene-list` 없으면 입력 var_names 전부, (n, G, d) 3-D 산출; 6 env selftest 전부 PASS'
+tags:
+- PANP
+- input convention
+- depth 1e7
+- scFoundation
+- bulk+F
+- gene_ctx
+- CellFM
+sources:
+  doc: docs/ARRAY_FM_INPUT_CONVENTION.md
+  code: scripts/preprocess/panp/build_panp_d1e7.sh
+  worklog: '2026-10-13 scFoundation microarray 입력을 bulk+F 로 전환 / ### 2026-10-14 array → FM 입력 규약 v2: 1e7 정수 / 2026-10-14 fm/ 6 모델 embed 기본 readout → gene_ctx'
+figures: []

@@ -1,0 +1,23 @@
+id: 2026-09-29-readout-transition-slide
+title: '정기 회의 슬라이드 1장: CLS embedding → gene embedding 예후 예측 전환 다이어그램'
+date: 2026-09-29
+theme: decks
+kind: deck
+question: 예후 모델링 readout 을 CLS embedding 에서 gene embedding 으로 전환한 것을 한 장의 그림으로 어떻게 보여 줄 것인가
+results:
+- '최종 v2: 한 다이어그램 — 입력([CLS]+유전자 토큰) → single-cell FM(Transformer×L, 6 모델) → 출력; 위 가지 "이전 · CLS embedding"(1×d → Cox β∈ℝ^d), 아래 가지 "현재 · gene embedding"(G×d → 유전자별 β_g Cox)'
+- v1(좌우 카드 + 비교표)은 "글보다 눈으로 이해되는 시각화" 피드백으로 폐기; 표·메모·수치 없음
+- pptx_preview 는 화살표 머리·pill 둥근 모서리를 못 그림 — PowerPoint 에서 확인 필요
+tags:
+- slide
+- CLS
+- gene embedding
+- readout
+- python-pptx
+sources:
+  report_dir: reports/readout_transition
+  code: fm/tools/readout_transition_pptx.py
+  worklog: 2026-09-28 — C105 UMAP/t-SNE (### 2026-09-29 — 정기 회의 발표 슬라이드 1장)
+figures:
+- path: reports/readout_transition/preview/slide_01.png
+  caption: CLS embedding → gene embedding 전환 다이어그램 미리보기(프리뷰는 화살표·둥근 모서리가 단순화돼 보임).

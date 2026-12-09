@@ -1,0 +1,37 @@
+id: 2026-11-13-fixed-bench-6fm
+title: "고정 벤치마크(fixed_bench): 6 FM × 고정 데이터 × 고정 MLP 헤드 재실행 + ATW2026 덱 v3"
+date: 2026-11-13
+updated: 2026-11-14
+theme: benchmark
+kind: experiment
+question: "데이터(microarray GSE36059+GSE147089, single-cell E-MTAB-12051)와 헤드(MLP)를 고정하고 readout·파라미터·파인튜닝을 6 FM 전부로 재실행하면 무엇이 남는가"
+results:
+  - "입력: ARR 626(GSE36059 402 + GSE147089 224, NR 448/Rej 178, raw/PANP), SC 49,323 cell. frozen 53 run + param 36 run + adapt 12(+재임베딩 24). 과제 4개: in_ARR 5×5 / in_SC LOPO / ARR2SC / SC2ARR"
+  - "frozen FM 은 in-domain 발현 기준선(0.83)을 못 넘음(Geneformer·scFoundation 동률)"
+  - "사전학습 몫 +0.17(random-init 대조), max_seq_len 1,200→12,000 +0.05"
+  - "PANP 는 ARR→SC 전이를 scGPT·scLong·CellFM 에서만 살림"
+  - "adapter 무익·무해, full FT 는 Geneformer·scFoundation 붕괴(0.82→0.45/0.52)"
+tags: [6 FM, GSE36059, GSE147089, E-MTAB-12051, MLP 헤드, PANP, fine-tuning, random-init]
+sources:
+  doc: docs/FIXED_BENCH_6FM.md
+  report_dir: results/fixed_bench
+  code: scripts/analysis/fixed_bench
+  worklog: "2026-11-13 ~ 11-14 — 고정 벤치마크(fixed_bench): 6 FM × 고정 데이터 × 고정 MLP 헤드 재실행 + ATW2026 덱 v3"
+figures:
+  - path: results/fixed_bench/figures/deck_E_inARR.png
+    caption: "덱용 forest: in-domain(ARR) 거부 분류, 6 FM × readout vs 발현 기준선. frozen FM 은 기준선 0.83 을 넘지 못한다."
+  - path: results/fixed_bench/figures/deck_E_cross.png
+    caption: "덱용 forest: 교차 도메인(ARR→SC, SC→ARR). PANP 가 ARR→SC 전이를 scGPT·scLong·CellFM 에서만 살린다."
+  - path: results/fixed_bench/figures/deck_P_params.png
+    caption: "파라미터 테스트: scGPT 백본·max_seq_len·seed·random-init. 사전학습 몫 +0.17, msl 1,200→12,000 +0.05."
+  - path: results/fixed_bench/figures/deck_F_finetune.png
+    caption: "frozen vs adapter vs full fine-tuning. adapter 는 무익·무해, full FT 는 Geneformer·scFoundation 붕괴(0.82→0.45/0.52)."
+  - path: results/fixed_bench/figures/E_in_ARR.png
+    caption: "in_ARR 과제 전체 run 그림."
+  - path: results/fixed_bench/figures/E_in_SC.png
+    caption: "in_SC(LOPO) 과제 전체 run 그림."
+  - path: results/fixed_bench/figures/E_ARR2SC.png
+    caption: "ARR→SC 전이 과제 전체 run 그림."
+  - path: results/fixed_bench/figures/E_SC2ARR.png
+    caption: "SC→ARR 전이 과제 전체 run 그림."
+more_figure_dirs: [results/fixed_bench/figures]

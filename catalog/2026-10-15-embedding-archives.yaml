@@ -1,0 +1,25 @@
+id: 2026-10-15-embedding-archives
+title: '임베딩 보관 아카이브: modsens48 · BULK 89 · SC 1,600 · ARR 105 raw/PANP · SC 400'
+date: 2026-10-15
+updated: 2026-10-20
+theme: data
+kind: data
+question: 나중 임베딩 테스트를 위해 세 모달리티 대표 샘플의 6 FM gene_ctx·cell readout 을 어디에 어떤 형식으로 보관했는가
+results:
+- 'modsens48(`data/embeddings/modsens48/`, 1.66 GB): 6 FM × 3 모달리티 × 2 readout = 36 런, gene_ctx 공통 1,500 유전자 float16; 기존 anchor 와 비트 동일(scLong 만 float16 마지막 비트)'
+- BULK 89 전 유전자(11.8 GB)와 SC 1,600(16 환자 × 100 세포, 13.3 GB; 존재 토큰만 평탄 저장). SC 53,630 전 세포 전 유전자는 dense 7.9 TB 라 불가
+- 'ARR 105 raw/PANP 전 유전자(각 15.3 GB): found 비율이 PANP 에서 scGPT 0.60→0.49 · scFoundation 1.00→0.54 · CellFM 0.65→0.51, Geneformer 0.23 불변; SC 400 표준 UMI 세포(2.8 GB)'
+- '0 발현 거동: scGPT·Geneformer·CellFM·scFoundation 은 0 발현 유전자에 토큰이 없어 0 벡터, scBERT·scLong 은 전 panel 에 벡터'
+- '아카이브 합계 57 GB(10-20 기준). 버그 수정 2건: scLong Ensembl 자동 목록 해소, scFoundation panel 교집합 0 세포 IndexError'
+tags:
+- embedding archive
+- gene_ctx
+- modsens48
+- GTEx
+- E-MTAB-12051
+- GSE21374
+- 6 FM
+sources:
+  code: scripts/analysis/modsens/archive_embed.sh
+  worklog: 2026-10-15 modsens 48 샘플 임베딩 보관 / 2026-10-15 (계속) BULK 89 · SC 1,600 / 2026-10-20 ARR 105 raw/PANP · SC 400
+figures: []

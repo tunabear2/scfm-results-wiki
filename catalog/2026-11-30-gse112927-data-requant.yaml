@@ -1,0 +1,23 @@
+id: 2026-11-30-gse112927-data-requant
+title: "GSE112927 (pretransplant 전혈 RNA-seq 235명, graft-loss time-to-event) 다운로드 · kallisto 재정량 · STAR 재매핑 비교"
+date: 2026-11-30
+updated: 2026-12-01
+theme: data
+kind: data
+question: "GSE112927 을 생존 변수와 함께 FM 정수 입력 h5ad 로 만들 수 있는가, 그리고 kallisto 와 STAR 정량이 하류 결과를 바꾸는가"
+results:
+  - "받은 이식 데이터 중 유일하게 time-to-event 보유: death-censored graft loss 30/235, follow-up 90~2,550일. GEO 처리값은 log2→quantile→batch correction 연속값이라 SRA 재정량이 필요했음"
+  - "kallisto 0.52 재정량(235 run, 실패 0): pseudoalignment 중앙 85.7 %, 라이브러리 중앙 35.3M. 산출 gse112927_counts{,_ensembl}.h5ad 235 × 36,591/36,601. 저자 hg19/BWA 값과 Spearman 중앙 0.85"
+  - "STAR 2.7.11b 재매핑(235 run 52분): 유일 70.9 % + 다중 26.7 %. 다중정렬이 GeneCounts 에서 버려져 라이브러리 크기 STAR/kallisto 중앙 0.72. 다중정렬 비율은 글로빈 비율과 r=0.84(HBA1/HBA2), 글로빈 비율 중앙 0.52→0.41"
+  - "샘플별 Spearman(log CPM) 중앙 0.902, 유전자별 샘플 간 Spearman 중앙 0.975(ρ≥0.9 가 87.9 %). 샘플 구조 동일: HVG 2,000 거리행렬 Spearman 0.969, PC1~3 |corr| 0.99/0.93/0.92"
+  - "결론: 하류(FM 입력·생존)는 kallisto 판 유지, STAR 판은 다중정렬 민감 유전자 확인용. 12-01 acr_le6m/acr_gt6m 'None'·'NA' 문자열 NA 처리 버그 수정 후 h5ad 재빌드"
+tags: [GSE112927, kallisto, STAR, graft loss, 전혈 RNA-seq, 글로빈, time-to-event]
+sources:
+  doc: reports/gse112927_star_vs_kallisto/summary.md
+  report_dir: reports/gse112927_star_vs_kallisto
+  code: scripts/preprocess/gse112927_20261130
+  worklog: "2026-11-30 — GSE112927 SRA 재정량(kallisto) → FM 입력 h5ad"
+figures:
+  - path: reports/gse112927_star_vs_kallisto/fig_compare_kr.png
+    caption: "STAR vs kallisto 비교: 매핑률·라이브러리 크기 비(중앙 0.72)·글로빈과 다중정렬의 관계(r=0.84)·샘플/유전자별 상관. 샘플 구조는 같고 차이는 다중정렬 유전자에 집중."
+more_figure_dirs: [reports/gse112927_star_vs_kallisto]

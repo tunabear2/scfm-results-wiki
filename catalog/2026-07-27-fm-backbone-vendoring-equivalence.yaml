@@ -1,0 +1,18 @@
+id: 2026-07-27-fm-backbone-vendoring-equivalence
+title: "FM 백본 이식(vendoring) 동등성 검증: 패키지본 vs 이식본"
+date: 2026-07-27
+theme: benchmark
+kind: method
+question: "외부 패키지·저장소 의존을 없애려고 백본을 직접 이식했을 때 forward·backward·학습 동작이 공식 구현과 동등한가"
+results:
+  - "6개 중 5개가 런타임 외부 의존 0(Geneformer 만 transformers 유지). 전부 로딩 missing 0 / unexpected 0, 파라미터 수가 저장소본과 일치(scBERT 8,388,607 · scFoundation 119,252,285 · scLong 1,006,086,461)"
+  - "scGPT 이식본 vs scgpt 패키지: kidney_sc 352 cell 임베딩 최대 절대차 0.000e+00, 한 스텝 loss 496.036224 동일(Δ 0), gradient 공통 파라미터 162개 최대 절대차 0. 단일 배치 12스텝 과적합 496.04 → 286.78(42.2% 감소)"
+  - "임베딩 동등성: scBERT 실데이터 Δ0.00e+00(합성 Δ1.9e-06), scFoundation Δ0.00e+00(adapt 손실도 Δ0), scLong Δ4.8e-07. Performer 계열은 projection_matrix 가 체크포인트에 저장돼 있어 결정론적 대조 가능"
+  - "데이터셋 3종(kidney_sc·pbmc10k_v3·pbmc10k_ng) 학습 비교: scGPT 손실·Δ 모두 0.000e+00, scBERT 손실 최대차 ≤1.2e-07, scFoundation ≤6.0e-08, scLong ≤2.1e-05. 차이는 AdamW 정규화가 float32 미세 오차를 lr 규모로 증폭한 것(scFoundation gradient 최대 절대차 1.788e-07). CellFM 은 패키지 경로가 MindSpore 라 비교 불가"
+  - "경계 조건 3종(zheng68k·ms_brain HVG 3,000·common_test), 커버리지 9.5~15% 극단에서도 두 구현 일치, NaN·빈 시퀀스 0건. 이식 중 발견: scFoundation 디코더의 padding_mask 는 Performer route_args 에서 드롭된다(사전학습 상태 그대로 재현)"
+tags: [scGPT, scBERT, scFoundation, scLong, CellFM, vendoring, equivalence, Performer]
+sources:
+  doc: fm/README.md
+  code: fm
+  worklog: "2026-07-27 — 계획 변경: 6개 FM 을 각각 독립 구현 (`fm/`)"
+figures: []

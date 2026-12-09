@@ -1,0 +1,19 @@
+id: 2026-11-26-valuediff-scgpt-trunc
+title: "ValueDiff 식 유전자 토큰 선택이 scGPT 절단에서 무작위/발현상위보다 나은가 (결론: 아니다)"
+date: 2026-11-26
+theme: sensitivity
+kind: experiment
+question: "LLM KV-cache 압축 ValueDiff(1층 value 벡터와 평균의 거리)를 scGPT max_seq_len 절단의 유전자 선택에 쓰면 전유전자 임베딩을 더 잘 보존하는가"
+results:
+  - "scGPT kidney, E-MTAB anchor 1,200 세포 중 예산 1,200 을 넘는 절단 세포 388. 참조 = 절단 없는 전유전자 임베딩(msl 12,000)"
+  - "random(시드 평균): CLS 1−cos 중앙 4.5e-4, kNN15 보존 0.827, ctx debiased CKA 중앙 0.9994, 풀링 CKA 0.996 — 최선"
+  - "top_expr 8.2e-3 / 0.657 / 0.9943 / 0.774, valuediff_l2 3.1e-3 / 0.829 / 0.9944 / 0.975, valuediff_cos 6.9e-2 / 0.560 / 0.948 / 0.723 → ValueDiff 는 random 을 CLS·CKA 에서 못 이김(kNN 만 동률). 종결, ARR 후속 없음"
+  - "이유: 사전학습이 같은 무작위 절단 규약. valuediff_l2 점수는 bin 값이 R² 0.94 로 결정(고정 패널 아님), valuediff_cos 는 사실상 발현상위(ρ 0.99)"
+  - "전제 검증: 1층 <cls> attention 엔트로피/logL = 0.56 으로 균등 아님, 균등(0.98/0.96)은 마지막 층뿐"
+tags: [scGPT, ValueDiff, 절단, max_seq_len, debiased CKA, attention, E-MTAB-12051]
+sources:
+  doc: work/valuediff_scgpt_trunc/summary.md
+  report_dir: work/valuediff_scgpt_trunc
+  code: scripts/analysis/valuediff_scgpt_trunc
+  worklog: "2026-11-26 — ValueDiff 식 유전자 토큰 선택이 scGPT 절단에서 무작위/발현상위보다 나은가 (결론: 아니다)"
+figures: []

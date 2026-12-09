@@ -1,0 +1,36 @@
+id: 2026-10-20-annual-report-ku
+title: 연차실적계획서 1세부 고려대 항목 정리 덱 + 보강 실험 2종 (통합 점수체계 · 바이오마커 후보)
+date: 2026-10-20
+theme: decks
+kind: deck
+question: 연차실적계획서 1세부 고려대 담당 6개 항목을 리포 산출물로 어떻게 정리하고, 부족한 ④ 통합 점수체계·⑥ 바이오마커 항목을 무엇으로 보강할 것인가
+results:
+- '덱 25장(pptxgenjs, 고려대 Crimson): 배정 10개 중 고려대 단독 5 + 공동 1 항목 정리, 포스터 그림 5종 재사용 + 신규 그림 2종'
+- '보강 1 통합 점수체계: bench OOF 위험점수 + GEO 임상 2변수(거부 라벨, log 생검시점) 2차 Cox. 임상 단독 0.457, 임상 추가 Δ −0.013~+0.006(CI 전부 0 포함), 통합 0.840 ≈ ridge103 0.842, 3분위 사건 1/7/22 (log-rank 2.4e-9)'
+- 위험점수 조정 시 거부 HR 0.56 (p 0.13)
+- '보강 2 바이오마커 후보: covsel FM 합의 82 유전자 → 단변량 Cox. 70/82 FDR<0.05 (풀 36 %, 초기하 p 2e-20), 보호 41/위험 41; 근위세관 대사 39개 중앙 HR 0.60, IFN·보체 15개 1.90, ECM 8개 2.26, 상피 10개 1.69'
+- '상위 후보: GPC4 3.21, SULT1C4 2.39, SOD2 2.31, VMP1 3.10, RASD1 2.87, CLU 2.81; risk108∩풀 21 과 중복 5 (COL1A2·COL3A1·C3·VMP1·DIP2C)'
+tags:
+- annual report
+- integrated score
+- biomarker
+- Cox
+- GSE21374
+- pptxgenjs
+sources:
+  report_dir: reports/annual_report_ku
+  code: scripts/analysis/annual_integrated_score.py
+  worklog: 2026-10-20 — 연차실적계획서 1세부 고려대 항목 정리 덱 + 보강 실험 2종
+figures:
+- path: reports/annual_report_ku/figures/integrated_score.png
+  caption: '통합 점수체계: 전사체 위험점수 + 임상 변수 2차 Cox — 임상 추가 Δ ≈ 0, 통합 0.840, 3분위 사건 1/7/22.'
+- path: reports/annual_report_ku/figures/biomarker_forest.png
+  caption: '바이오마커 후보 forest: FM 합의 82 유전자 단변량 Cox HR(보호 41 / 위험 41).'
+- path: reports/annual_report_ku/preview/slide_02.png
+  caption: 배정 항목 6개와 산출물 현황 슬라이드.
+- path: reports/annual_report_ku/preview/slide_13.png
+  caption: '구축 결과 슬라이드: 6 FM × 3 readout 판별력과 위험군 분리.'
+- path: reports/annual_report_ku/preview/slide_23.png
+  caption: '바이오마커 해석 슬라이드: 세관 대사 프로그램 소실 vs 인터페론·섬유화 획득.'
+more_figure_dirs:
+- reports/annual_report_ku/preview

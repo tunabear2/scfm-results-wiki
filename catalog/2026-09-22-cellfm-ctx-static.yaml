@@ -1,0 +1,38 @@
+id: 2026-09-22-cellfm-ctx-static
+title: CellFM gene_ctx 정적성 점검 · 스펙트럼/쌍거리/결과 연관 · gene-PC1 vs 같은 유전자 발현
+date: 2026-09-22
+updated: 2026-10-14
+theme: structure
+kind: experiment
+question: CellFM 의 유전자 문맥 출력이 거의 정적인 것은 이식 오류인가, 그리고 그 표현이 발현값 위에 예후 정보를 더하는가
+results:
+- '오류 아님: MindSpore 원본 vs torch 이식 유전자 토큰 코사인 최소 0.9999998, 원본 출력도 세포 간 같은 유전자 cos 0.9993'
+- '문맥 항 없음: 문맥 절반 제거 CKA 0.999, ARR 유전자 300 개를 SC 세포 문맥에 심어도 0.994; 값 뒤섞기 0.79~0.89 → 벡터 = f(유전자, 자기 값). 최종 공통성분 96.8 %, 중심화 후 출력 vs 정적 gene_emb cos 0.955'
+- '스펙트럼: 샘플 안 유전자 공간 raw PC1 0.968, 중심화 유효랭크 776(scGPT 13); 유전자별 환자 간 변동 PC1 ≈ 자기 값(ρ 0.86)'
+- '예측 Harrell: 평균풀 0.675/0.718(expand), 유전자별 PC1 점수 0.847 vs 같은 300 유전자 발현 0.825±0.012, 전 유전자 발현 0.818 → CellFM 이 발현 위에 더하는 예후 정보 0'
+- '짝지은 부트스트랩: gene-PC1 − same-300 expression Δ +0.023 (95 % CI [+0.000, +0.048], p 0.049) — 경계선이며 gene-PC1 ≈ 발현값'
+- '논문·공식 코드 대조(10-14): 저자도 유전자 기능 예측엔 정적 gene_emb 표, 섭동엔 마지막 층 토큰 출력(= gene_ctx)을 사용 — 추출 오류 아님'
+tags:
+- CellFM
+- gene_ctx
+- static embedding
+- CKA
+- MindSpore
+- C153
+- Cox
+sources:
+  doc: docs/CELLFM_CTX_STATIC_CHECK.md
+  report_dir: reports/cellfm_gene_vs_expr
+  code: scripts/analysis/cellfm_ctx_probe
+  worklog: 2026-09-21 — 6 FM 샘플 임베딩 해부 (### 2026-09-22 — CellFM gene_ctx 정적성이 오류인지 점검 외 2건)
+figures:
+- path: reports/cellfm_gene_vs_expr/preview/slide_04.png
+  caption: '결과 슬라이드: gene-PC1 0.847 · 같은 유전자 발현 0.825 · mean-pool 0.675 (Harrell C).'
+- path: reports/cellfm_gene_vs_expr/preview/slide_05.png
+  caption: '짝지은 차이: 같은 폴드 환자 부트스트랩 2,000 회, gene-PC1 − 발현 +0.023 [+0.000, +0.048].'
+- path: reports/cellfm_gene_vs_expr/preview/slide_06.png
+  caption: 'mean-pool 이 약한 이유: 랭크 7, PC1 = present 유전자 수.'
+- path: reports/cellfm_gene_vs_expr/preview/slide_02.png
+  caption: gene-PC1 정의 슬라이드(유전자별 153 환자 gene_ctx 행렬 → PC1 점수).
+more_figure_dirs:
+- reports/cellfm_gene_vs_expr/preview

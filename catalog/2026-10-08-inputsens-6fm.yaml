@@ -1,0 +1,49 @@
+id: 2026-10-08-inputsens-6fm
+title: 입력 성질 → 6 FM 임베딩 민감도 지도 (inputsens) + 보고 덱 + 0 대신 상수 채움 실험
+date: 2026-10-08
+updated: 2026-10-12
+theme: sensitivity
+kind: experiment
+question: 0 집합·스케일·감마 워프·잡음·정수화·정규화 등 입력 성질을 한 축씩 바꾸면 6 FM 의 cls/mean/gene_ctx 임베딩이 얼마나 움직이는가 (PANP 대체 범용 처방의 기초)
+results:
+- GSE21374 48 환자, 축 Z·S·G·V·Q·N = 34 arm + 바닥 2, 545 런 전부 성공. S(×1e-3~1e3)는 4 모델 비트 동일(CellFM round·scFoundation depth 토큰만 반응)
+- scGPT 는 모든 단조변환·정규화 on/off 에 비트 동일이고 0 집합·시드만 움직임; "얼마나"보다 "어떤 유전자"(하위 50 % 0 처리 ≥0.97 vs 무작위 50 % 0.77/0.79/0.53/0.22)
+- 'PANP ↔ 하위 50 % 플로어 CKA: scGPT 0.966 · Geneformer 0.989 · scBERT 0.969 · scFoundation 0.994 (scLong 0.63, CellFM 바닥 0.24)'
+- Geneformer 는 압축 워프·log 입력에 약(expm1 on 으로 복원); scBERT 는 정수 절삭이 토큰 88 % 를 0 으로; scFoundation gene_ctx 는 값 직접(γ=3 0.22), raw+정규화 off 치명(0.23/0.04)
+- '처방: 선형 강도 그대로·행합 1e6 고정·샘플별 하위 40~60 % 플로어·D≥1e6, log 입력은 모델 스위치로 선언 (임베딩 유사도이지 예후 아님)'
+- '상수 채움(10-12): 하위 50 % 를 0 대신 1/2 로 — scBERT·CellFM 은 fill ≡ 0, scGPT·scFoundation·scLong 은 fill ≡ anchor, Geneformer 는 셋 다 동일 → "0 집합"의 실체는 모델별 토큰 포함 여부'
+tags:
+- inputsens
+- CKA
+- PANP
+- zero set
+- gene_ctx
+- CLS
+- GSE21374
+- 6 FM
+sources:
+  doc: docs/INPUTSENS_6FM.md
+  report_dir: reports/inputsens_6fm
+  code: scripts/analysis/inputsens
+  worklog: 2026-10-08 — 입력 성질 → 6 FM 임베딩 민감도 지도 / 2026-10-12 — 입력 민감도 6 FM 보고 덱 (pptx)
+figures:
+- path: reports/inputsens_6fm/figures/axis_Z.png
+  caption: 'Z 축(0 집합: 하위 q 분위 0·PANP·무작위 50 %) cls·ctx CKA 2 패널.'
+- path: reports/inputsens_6fm/figures/which_genes.png
+  caption: '어떤 유전자를 지우나: 하위 50 % ≥0.97 vs 무작위 50 % 0.77/0.79/0.53/0.22.'
+- path: reports/inputsens_6fm/figures/panp_vs_floor.png
+  caption: 'PANP ↔ 하위 50 % 플로어 직접 CKA: scGPT 0.966 · Geneformer 0.989 · scBERT 0.969 · scFoundation 0.994.'
+- path: reports/inputsens_6fm/figures/axis_S.png
+  caption: 'S 축(행합 스케일 ×1e-3~1e3): 4 모델 비트 동일, CellFM·scFoundation 만 반응.'
+- path: reports/inputsens_6fm/figures/axis_G.png
+  caption: G 축(감마 워프·log1p·순위 사다리) 응답.
+- path: reports/inputsens_6fm/figures/normalization.png
+  caption: 'N 축: 사전 정규화 vs 모델 내부 정규화 스위치 on/off.'
+- path: reports/inputsens_6fm/figures/decomp.png
+  caption: '변위 분해: Z·G 변위 대부분이 공통 이동 → 코호트 centering 이 1차 교정.'
+- path: reports/inputsens_6fm/figures/floor_ceiling.png
+  caption: 바닥(재실행·시드)과 천장(라벨 치환) 기준.
+more_figure_dirs:
+- reports/inputsens_6fm/figures
+- docs/figures
+- reports/inputsens_6fm/preview

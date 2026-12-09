@@ -1,0 +1,31 @@
+id: 2026-10-27-pseudocell-deconv
+title: "microarray → SC depth 랜덤 분해(pseudo-cell) 임베딩 cos 거리 비교 (pseudocell_deconv)"
+date: 2026-10-27
+updated: 2026-10-28
+theme: sensitivity
+kind: experiment
+question: "microarray 샘플을 single-cell depth 로 랜덤 분해(Multinomial pseudo-cell)해 FM 임베딩을 뽑으면 샘플 간 cos 거리가 실제 SC 처럼 되는가"
+results:
+  - "cell readout(ARR 240 × K=5 = 1,200 pseudo-cell): SC/PC-between 중앙값 비 scBERT 0.95(KS 0.08, 2봉 재현)·scLong 0.63·CellFM 0.63 은 '얼추 비슷', scGPT 0.39·Geneformer 0.48·scFoundation 0.30 은 아님(KS 0.46~0.70)"
+  - "비슷해진 3 모델은 PC-within/PC-between 0.93~0.99 = 순수 추출 잡음·depth 격차로 비슷해진 것. cos 거리 vs |Δlog depth| Spearman: PC 0.48~0.96, 실 SC 0.33~0.72"
+  - "고정 depth 스윕(500/2,000/8,000/50,000): within ∝ 1/√d, between 은 depth 무관·어느 depth 에서도 SC 에 미달. PC-agg(K 평균)의 원본 ARR 거리 Mantel ρ: scGPT 0.56·Geneformer 0.68·scFoundation 0.50, 나머지 ≈0"
+  - "gene_ctx 지표(유전자별 샘플 간 centered cos 거리, 24 샘플 × 3)로 재실험하면 6 모델 모두 SC 수준으로 뛴다: scGPT 0.041→0.359(SC 0.428), scFoundation 0.555(0.568), scLong 0.469(0.405), scBERT 0.737(0.821), Geneformer 0.097(0.144), CellFM 0.017(0.028)"
+  - "같은 샘플 쌍 = 다른 샘플 쌍 → gene_ctx 샘플 간 변동의 본체는 추출 잡음·depth. 랜덤 분해는 depth·잡음 성분만 만들고, SC 잔여 거리(depth 맞춘 쌍에서 4~15배)는 세포 조성 이질성 → 조성 기반 분해가 다음 축"
+tags: [pseudo-cell, Multinomial, cos 거리, gene_ctx, depth, 6 FM, E-MTAB-12051, subsample_v1]
+sources:
+  doc: docs/PSEUDOCELL_DECONV.md
+  report_dir: reports/pseudocell_deconv
+  code: scripts/analysis/pseudocell_deconv
+  worklog: "2026-10-27 — microarray → SC depth 랜덤 분해(pseudo-cell) 임베딩 cos 거리 비교"
+figures:
+  - path: reports/pseudocell_deconv/ctx_variation_pseudocell.png
+    caption: "주 그림. gene_ctx 샘플 간 변동(유전자별 centered cos 거리)을 ARR·BULK·SC·pseudo-cell 로 비교. pseudo-cell 로 만들면 6 모델 모두 SC 수준으로 올라간다(scGPT 0.041→0.359 vs SC 0.428)."
+  - path: reports/pseudocell_deconv/exp1_cellreadout_240x5/cosdist_modality.png
+    caption: "첫 실험(240×5 cell readout): 모달리티별 샘플 간 cos 거리 묶음 막대(Bulk 60 포함). scBERT·scLong·CellFM 만 SC 와 비슷해진다."
+  - path: reports/pseudocell_deconv/exp1_cellreadout_240x5/cosdist_modality_log.png
+    caption: "같은 묶음 막대의 로그 축 판."
+  - path: reports/pseudocell_deconv/exp1_cellreadout_240x5/depth_sweep_styled.png
+    caption: "고정 depth 스윕(500~50,000): within 은 1/√d 로 줄고 between 은 depth 와 무관하며 어느 depth 에서도 SC 에 미달."
+  - path: reports/pseudocell_deconv/exp1_cellreadout_240x5/ecdf_6fm.png
+    caption: "6 FM 별 SC vs pseudo-cell 쌍 거리 누적분포(ECDF). scBERT 는 2봉 분포까지 재현, scGPT·Geneformer·scFoundation 은 SC 에 못 미침."
+more_figure_dirs: [reports/pseudocell_deconv, reports/pseudocell_deconv/exp1_cellreadout_240x5]

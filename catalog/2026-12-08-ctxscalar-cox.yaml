@@ -1,0 +1,18 @@
+id: 2026-12-08-ctxscalar-cox
+title: "gene_ctx → 유전자당 스칼라 → Cox (ctxscalar_cox, GSE21374 C105, 5 FM)"
+date: 2026-12-08
+theme: survival
+kind: experiment
+question: "유전자별 문맥 임베딩 (n, G, d) 을 유전자당 스칼라 1개로 바꿔 raw 발현처럼 (n, G) 행렬로 Cox 에 넣으면 같은 자리 발현을 넘는가"
+results:
+  - "기준: 전 유전자 발현 expr_full(21,355) Uno C panp 0.812 ± 0.015 / raw 0.819 ± 0.017, 같은 자리 0 채움 발현 expr_mask 0.813–0.819 (5-fold × 10 반복 ridge Cox). Geneformer 는 발현 헤드가 없어 제외"
+  - "사전학습 발현 헤드 출력(dec) 0.80–0.83(scGPT raw 0.833 이 최고, 반복 sd 안), scBERT 만 0.635(panp)/0.678(raw)"
+  - "잔차 없는 투영(ctx_pc1/ctx_rej) 0.76–0.83. 자기 발현을 뺀 잔차 투영(res_pc1/res_rej) 0.60–0.81 로 전부 발현 이하(scLong res_rej 0.625/0.597), 발현에 이어붙여도 +0 이하"
+  - "PANP present/absent 0/1 만으로 0.80–0.81"
+  - "진단: 자기 발현이 설명하는 ctx 분산 중앙값 scGPT·scFoundation·CellFM 0.23–0.46, scLong 0.69–0.79. 헤드 출력은 scGPT 외 4 모델에서 입력 발현과 음의 상관(비마스킹 출력은 재구성 발현이 아님; masked prediction 미실행)"
+tags: [gene_ctx, Cox, GSE21374, 발현 헤드, 잔차 투영, ridge, 5 FM]
+sources:
+  doc: reports/ctxscalar_cox/summary.md
+  report_dir: reports/ctxscalar_cox
+  code: scripts/analysis/ctxscalar_cox
+figures: []

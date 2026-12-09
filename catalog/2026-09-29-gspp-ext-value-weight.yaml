@@ -1,0 +1,23 @@
+id: 2026-09-29-gspp-ext-value-weight
+title: '발현값 가중 판: 문맥 공변량 s_ig × 발현값 (whole vs risk108)'
+date: 2026-09-29
+theme: survival
+kind: experiment
+question: 문맥 투영 공변량 s_ig 에 발현값을 곱해 주면(vz, vraw) shared-w ridge Cox 가 좋아지는가
+results:
+- '(b) ridge, 6 FM 평균 Uno C (C105/C153): s 0.814/0.823(전 유전자) · 0.825/0.815(risk108) → vz 0.720/0.736 · 0.710/0.696 (유의 열세 20/24)'
+- vraw 는 불변(24 쌍 CI 0 포함); xz(문맥 없는 z(x) ridge) 0.805/0.826 · 0.859/0.856
+- (a) 외부 β + vz 는 0.44~0.64 로 붕괴, vraw ≈ 원래
+- '판독: 문맥 s 가 이미 발현 순위를 담아(Spearman ≈ 0.6) z(x)·s 는 크기 항 → 선형 Cox 가 방향을 잃음. FM 유전자 임베딩이 발현값 위에 무언가를 더한다는 결과는 없음'
+tags:
+- GSPP-ext
+- value weighting
+- gene_ctx
+- ridge Cox
+- risk108
+- 6 FM
+sources:
+  doc: docs/GSPP_EXT_VALUE_WEIGHT.md
+  code: scripts/run_gspp_ext_value_weight.sh
+  worklog: 2026-09-28 — C105 UMAP/t-SNE (### 2026-09-29 — 발현값 가중 판)
+figures: []

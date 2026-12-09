@@ -1,0 +1,18 @@
+id: 2026-07-27-fm-adapt-continued-pretraining
+title: "6개 FM continued-pretraining (adapt) 추가·전체 실행 + weight decay·scLong lr 함정"
+date: 2026-07-27
+theme: benchmark
+kind: method
+question: "각 모델의 원 사전학습 objective 그대로 새 데이터에 이어학습(adapt)시킬 수 있는가, 그리고 그 과정에서 무엇이 조용히 깨지는가"
+results:
+  - "6개 모델의 손실·마스킹 규약을 공식 코드에서 확인해 재현(scGPT masked-MSE GEP+MVC, Geneformer·scBERT CrossEntropy 15%, scFoundation MSE 비영 0.3/zero 0.03, scLong MSE 15% mask 값 -10, CellFM MaskedMSE 20%). 마스킹 실측이 목표 ±0.01 이내. scLong 은 저장소에 사전학습 스크립트가 통째로 있어 이전의 objective 재현 불가 판정을 뒤집음"
+  - "kidney_sc 352 cell 전체 adapt 후 적응 전/후 임베딩 코사인: scGPT 0.852, Geneformer 0.983, scBERT 0.921, scFoundation 0.324(가장 크게 이동, lr 1e-4 × 634 스텝은 공격적), CellFM 0.849, scLong 0.717. scLong 은 2 epoch 에서 val loss 0.246→0.427 로 상승(317 cell 에 1B 파라미터 과적합)"
+  - "조용한 버그: Geneformer adapt 가중치가 embed 에 적용되지 않음(키 접두사 bert.* 불일치, missing=199, 적응 전/후 코사인 1.000000) → 접두사 정렬 후 0.983. scBERT 는 상대경로 --weights 가 chdir 로 깨짐"
+  - "weight decay 부작용: scGPT 에서 wd=0.01 이면 embedding 행 60,697/60,697(100%)이 변화, wd=0 이면 1,300/60,697(2.1%) — 배치에 등장하지 않은 유전자 임베딩이 0 쪽으로 끌려감. 임베딩·LayerNorm·bias 를 decay 대상에서 제외하는 param group 으로 수정(decay 대상 20,186,112 / 제외 31,143,937 스칼라). 진단 정정: Geneformer 의 100% 이동은 decay 부작용이 아니라 MLM 출력층이 입력 임베딩과 tied 라 전 vocab 이 정당한 gradient 를 받는 것(도달 토큰 행 20,275/20,275, 입력 등장 고유 토큰 1,271개)"
+  - "scLong adapt lr 발산: lr=1e-4 는 0.2586 → 4.3753 으로 발산 후 회복 못함, lr=1e-6 은 0.2586 → 0.1992 단조 감소 → 기본 lr 5e-5 → 1e-6. H200(140GB)에서도 batch 2 가 상한(8 에서 OOM)"
+tags: [adapt, continued-pretraining, scGPT, Geneformer, scFoundation, scLong, weight-decay, kidney_sc]
+sources:
+  doc: fm/README.md
+  code: fm
+  worklog: "2026-07-27 — 계획 변경: 6개 FM 을 각각 독립 구현 (`fm/`)"
+figures: []

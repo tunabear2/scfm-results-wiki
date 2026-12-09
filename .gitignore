@@ -1,0 +1,7 @@
+.venv/
+.imgcache/
+site/
+__pycache__/
+*.tmp.*
+docs/
+mkdocs.yml

@@ -1,0 +1,22 @@
+id: 2026-11-26-paper-dir-fig1
+title: "논문용 디렉토리 paper/ 생성 · 6 FM 코드 동결 · Fig. 1 초안(고정 벤치마크 개요)"
+date: 2026-11-26
+updated: 2026-11-30
+theme: benchmark
+kind: method
+question: "기존 작업에 영향 없이 논문용 코드·결과·그림을 모을 paper/ 를 만들고, nature-figure 스킬로 고정 벤치마크 Fig. 1 초안을 만들 수 있는가"
+results:
+  - "paper/code/{fm,bench,survival,tools} 로 6 FM 코드 사본 동결(6 파일 56,244 줄, 공통 함수 161 중 116 본문 동일). verify_fm_install --gates 0,1: selftest 6 모델 통과, golden 6 모델 일치(비트 3, 1e-6 이내 3)"
+  - "문헌 선별(LLM-wiki 552 항목 → 84 후보 → 35편: A 설계 11 · B 평가 15 · C 확장 10), paper/manuscript/LIT_TRIAGE_prognosis_20261126.md"
+  - "Fig. 1 초안 fig1_benchmark_overview(pdf/svg/tiff/png): a 설계 도식 / b in-domain PANP 6 FM × readout 3 vs 발현 기준선·셔플 / c 시퀀스 예산 + scGPT random-init / d frozen·adapter·full FT. 충돌 감사 1차 FAIL 10건 → 2회 수정 후 전부 PASS"
+  - "Arial(Microsoft Core Fonts) 사용자 설치 후 재렌더, 첨자 글리프는 Liberation Sans fallback. 미결: 교차 도메인을 Fig. 2 로 둘지, 원고 문안"
+tags: [paper, Fig. 1, nature-figure, fixed_bench, 6 FM, 코드 동결]
+sources:
+  doc: paper/WORKLOG.md
+  report_dir: paper/manuscript/figures
+  code: paper/code/figures/fig1_benchmark_overview.py
+  worklog: "2026-11-26 — 논문용 디렉토리 `paper/` 생성 (6 FM 코드 정리 시작)"
+figures:
+  - path: paper/manuscript/figures/fig1_benchmark_overview.png
+    caption: "Fig. 1 초안(고정 벤치마크 개요): a 설계 / b in-domain PANP 6 FM × readout vs 발현 기준선·셔플 / c 시퀀스 예산 + random-init / d frozen·adapter·full FT. 입력은 results/fixed_bench/summary_tidy.csv 의 MLP 행."
+more_figure_dirs: [paper/manuscript/figures]

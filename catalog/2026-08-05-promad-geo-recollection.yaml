@@ -1,0 +1,40 @@
+id: 2026-08-05-promad-geo-recollection
+title: "PROMAD 폐기하고 GEO 직접 재수집 (promad_geo)"
+date: 2026-08-05
+theme: data
+kind: data
+question: "샘플 정체성이 소실된 PROMAD 를 대신해 53 GSE 이식 코호트를 GEO 에서 GSM 단위 라벨과 함께 재구축할 수 있는가"
+results:
+- "감사로 확인한 PROMAD 결함: Rds 85개 전부 GSM 컬럼 0개, GEO 7,883 → PROMAD 5,786(27% 유실), 11개(1,168 샘플)는 중심화/로그비 스케일인데 log2+quantile·음수 클리핑 가정"
+- "series matrix 59파일 재수집: GSM 7,883 / GSE 53, GSE 별 명시 규칙으로 GSM 라벨 7,608/7,883(96.5%), evidence 컬럼으로 감사 가능"
+- "PROMAD 대비: 샘플 5,952→7,883(+1,931), 조직 축 분리(biopsy 4,891 vs blood 2,992), ABMR 731·TCMR 323·Mixed 187·Borderline 155 세분 복원"
+- "값 스케일 계보 판정(log_intensity 31파일/5,319샘플 · centered 10/1,218 · linear_intensity 8/570 · log_shifted 1/23) 후 계보별 정규화, 음수 클리핑 0건"
+- "최종 병합본: biopsy 4,368×19,948(GSE 29) / blood 1,975×24,375(GSE 15), GSE21374 미포함; GSM 중복 제거 후 고유 7,569 / 50 GSE. 발표 자료 PPT 9장"
+tags:
+- PROMAD
+- GEO
+- series matrix
+- 라벨링
+- biopsy
+- blood
+- 스케일 계보
+sources:
+  report_dir: reports/promad_geo
+  code: scripts/preprocess/promad_geo
+  worklog: "2026-08-05 (2) — PROMAD 폐기하고 GEO 직접 재수집 (진행 중)"
+figures:
+- path: reports/promad_geo/figures/p1_vs_promad.png
+  caption: "수집 결과 vs PROMAD: 샘플 수·라벨 단위 비교."
+- path: reports/promad_geo/figures/p4_scale.png
+  caption: "값 스케일 계보(log_intensity / centered / linear_intensity / log_shifted) — 이번 재구축의 핵심."
+- path: reports/promad_geo/figures/p3_tissue_label.png
+  caption: "조직 축 분리(생검 vs 말초혈)와 GSM 단위 라벨 분포."
+- path: reports/promad_geo/figures/p6_merged.png
+  caption: "최종 병합본(biopsy / blood) 구성."
+- path: reports/promad_geo/figures/p5_coverage.png
+  caption: "유전자 커버리지(min-gene-coverage 가드 관련)."
+- path: reports/promad_geo/figures/p2_pipeline.png
+  caption: "재수집 파이프라인 도식."
+more_figure_dirs:
+- reports/promad_geo/figures
+- reports/promad_geo/preview

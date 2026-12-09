@@ -1,0 +1,18 @@
+id: 2026-12-01-gse112927-embed-6fm
+title: "GSE112927 235 샘플 × 6 FM 전유전자 gene_ctx + CLS 추출"
+date: 2026-12-01
+theme: data
+kind: data
+question: "GSE112927 235 샘플의 절단 없는 전유전자 gene_ctx 와 CLS 임베딩을 6 FM 전부에서 뽑아 둘 수 있는가"
+results:
+  - "runs/gse112927/<model>/{ctx,cls}/ 37 GB, 3 GPU 병렬 총 ~20분. 절단 0 기준 길이: scGPT --max-seq-len 24400(vocab 24,285, 중앙 18,488), CellFM --pad-len 21300"
+  - "CLS 는 scGPT·Geneformer·CellFM 만(나머지 3 모델은 CLS 토큰 없음)"
+  - "found 평균: scGPT 0.755 · scFoundation 0.826 · CellFM 0.344(반올림 0) · Geneformer 0.213(4096 순위 상한) · scLong 1.0"
+  - "scBERT gene_ctx 자동 전유전자 목록은 패널 해소 46 % < 50 % 라 중단 → gene list 명시 필수. Geneformer 는 52.6 % 로 통과"
+  - "피크 VRAM: scGPT 92.2/97.9 GB(batch 1·msl 24,400, 한도 직전), CellFM 12.6 GB. float16 은 저장만이고 forward 는 float32"
+tags: [GSE112927, gene_ctx, CLS, 6 FM, 전유전자, VRAM]
+sources:
+  doc: runs/gse112927/README.md
+  code: scripts/analysis/gse112927_embed
+  worklog: "2026-12-01 — GSE112927 235 샘플 × 6 FM 전유전자 gene_ctx + CLS 추출"
+figures: []

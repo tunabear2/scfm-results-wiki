@@ -1,0 +1,23 @@
+id: 2026-07-22-m0-m1-survival-engine
+title: "M0(GSE21374 생존 코호트·데이터 계약) + M1(생존 엔진) + PCA+Cox 기준선"
+date: 2026-07-22
+theme: survival
+kind: method
+question: "BCE 주 손실·샘플 단위 CV 누수가 있던 기존 파이프라인을 대체할 생존(time-to-event) 프레임워크의 데이터 계약과 기준선은 무엇인가"
+results:
+- "GSE21374 생존 코호트 복원: 전체 282 샘플/221 환자/event 51(18.1%), 주 분석(main_analysis==1) 105명/event 30(28.6%)/생존 중앙 777.0일; GSM534090 title 접미사 예외(AX13)를 놓치면 환자 220명"
+- "*_rma_minmax.h5ad 는 min-max 가 아니라 log2 5 미만을 0 으로 만든 뒤 비영값만 샘플별 재스케일(0 비율 36.7%) → 두 발현 판의 대조는 \"전처리 희소성이 전이를 좌우하는가\" 축"
+- "PCA16 + Cox 기준선(5×5 환자그룹 CV, pooled OOF): log2rma first_biopsy 0.8261 [0.7662, 0.8811], all_biopsies 0.8348, zeroed first 0.8163, zeroed all 0.8347, 셔플 대조 ≈0.50 — 네 조합 CI 가 전부 겹침, FM 이 넘어야 할 벽 0.82~0.83"
+- "생존 엔진: Breslow/Efron Cox 손실(로그공간 재작성으로 NaN 제거), bias 없는 Cox head, 환자단위 event 층화 라운드로빈 fold(sklearn StratifiedGroupKFold 는 버전에 따라 event 0 fold 발생), 기본 lr 1e-2"
+- "모달리티 게이트: geneformer_v2·scgpt scale_invariant, scbert·sclong experimental, scfoundation·cellfm incompatible(bulk 모드 강제); pytest 61 passed"
+tags:
+- GSE21374
+- Cox
+- PCA16-Cox
+- 환자그룹 CV
+- scfm_survival
+- 모달리티 게이트
+sources:
+  code: src/scfm_survival
+  worklog: "2026-07-22 — M0(데이터 계약) + M1(생존 엔진) 완료"
+figures: []

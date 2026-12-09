@@ -1,0 +1,35 @@
+id: 2026-09-07-ctxgene-cox-scbert
+title: "문맥 유전자 임베딩 Cox (ctxgene): 설계 → 구현 → scBERT 1차 결과"
+date: 2026-09-07
+theme: survival
+kind: experiment
+question: "같은 risk gene 을 발현값 대신 환자별 문맥(contextual) 유전자 임베딩으로 쓰면 Cox 예후 예측이 더 유용한가"
+results:
+- "scBERT 에 gene_ctx pooling(n,G,200) + contextuality_check, bench.py 에 ctxproj/ctxmean Cox arm 구현(selftest 84/84)"
+- "1차 대비 B(ctxproj frozen) vs A(발현 ridge, 95 유전자): Uno C 0.843 vs 0.847, Δ +0.001 [−0.044, +0.042] → 판정 불가"
+- "C(mean-pool) −0.091 열세, 블록확장 어댑터(expand) −0.065 열세, alt 솔버 0.708(다른 분지) — 어댑터는 해롭고 솔버가 결과를 크게 바꾼다"
+- "β 상위 유전자: NFKBIZ·PLA1A·TPM1·VCAN(위험↑), SELL·AFM(↓)"
+- "문맥성 검사: 정적 토큰 임베딩은 아니나(동일 유전자 0) 36.8% 유전자는 환자 간 평균 코사인 0.999 이상"
+tags:
+- scBERT
+- gene_ctx
+- ctxproj
+- Cox
+- risk108
+- GSE21374
+sources:
+  doc: docs/CTXGENE_RESULTS.md
+  report_dir: results/evaluation/T1_ctxgene
+  code: scripts/run_ctxgene_scbert.sh
+  worklog: "2026-09-07 — 문맥 유전자 임베딩 Cox: 설계 → 구현 → scBERT 1차 결과"
+figures:
+- path: results/evaluation/T1_ctxgene/figures/cindex_forest.png
+  caption: "T1_ctxgene Uno C forest: 발현 ridge(A) vs 문맥 투영(B) vs mean-pool(C) arm."
+- path: results/evaluation/T1_ctxgene/figures/paired_delta_uno_c.png
+  caption: "쌍 부트스트랩 Δ Uno C: B frozen vs A 는 +0.001 로 CI 가 0 포함, C·expand 는 열세."
+- path: results/evaluation/T1_ctxgene/figures/cindex_forest_harrell_c.png
+  caption: "같은 arm 의 Harrell C forest."
+- path: results/evaluation/T1_ctxgene/figures/calibration.png
+  caption: "T1_ctxgene arm 들의 보정 곡선."
+more_figure_dirs:
+- results/evaluation/T1_ctxgene/figures

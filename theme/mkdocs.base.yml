@@ -1,0 +1,48 @@
+site_name: scFM 예후 연구 — 작업·결과 지도
+site_description: 작업 타이틀과 결과 figure 를 짝지어 정리한 개인 연구 기록
+site_url: https://tunabear2.github.io/scfm-results-wiki/
+repo_url: https://github.com/tunabear2/scfm-results-wiki
+use_directory_urls: false
+theme:
+  name: material
+  language: ko
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle: {icon: material/weather-night, name: 어두운 화면}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle: {icon: material/weather-sunny, name: 밝은 화면}
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - navigation.path
+    - toc.follow
+    - search.highlight
+    - search.suggest
+plugins:
+  - search:
+      lang: [ko, en]
+  - tags
+  - glightbox:
+      auto_caption: false
+      skip_classes: [rf-noglb]
+      zoomable: true
+      draggable: true
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+extra_css:
+  - stylesheets/extra.css

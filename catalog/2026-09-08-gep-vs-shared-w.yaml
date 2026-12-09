@@ -1,0 +1,44 @@
+id: 2026-09-08-gep-vs-shared-w
+title: "GEP vs contextual shared-w 파이프라인 (fm/gepw.py) + 6 FM gene_ctx readout"
+date: 2026-09-08
+theme: survival
+kind: experiment
+question: "GSE21374 에서 정적 유전자 임베딩 투영(GEP)과 문맥 유전자 임베딩 shared-w Cox 중 어느 표현 전략이 103 risk gene 발현 ridge 를 넘는가"
+results:
+- "코호트 감사: GEO main_analysis 105 = Chicago 환자의 첫 late(>365일) 생검 → C105(105/30), C153(첫 late 생검·두 사이트, 153/41), C221(221/42, 비권장) 정의"
+- "gene_ctx readout 을 6 FM 에 이식, 282 샘플 추출; risk gene 존재율 scBERT/scLong 1.0 · scGPT 0.58 · scFoundation 0.60 · CellFM 0.58 · Geneformer 0.20(input_size 4096 순위 절단)"
+- "C105 (Harrell, pooled OOF): raw 103 유전자 ridge 0.860 [0.80, 0.91] · 전 전사체 PCA-ridge 0.800 · GEP 0.778~0.816(6/6 raw 대비 열세) · shared-w learned 0.813~0.851(raw 와 동률, GEP 대비 6/6 양, scGPT +0.065·scLong +0.066)"
+- "w 학습은 무익: learned − pc1 |Δ| ≤ 0.013, random-w 0.78~0.85, ŵ fold 안정성 |cos| 0.19~0.35"
+- "C153 에서 재현(격차는 축소): raw 0.858 · GEP 0.800~0.841 · shared-w learned 0.820~0.849. 종합: 정적 GEP < 문맥 shared-w ≈ 103 유전자 발현 ridge; 사전등록 우세 규칙을 만족한 FM arm 없음"
+tags:
+- GEP
+- shared-w
+- gene_ctx
+- ridge Cox
+- 6 FM
+- GSE21374
+- C105
+- C153
+sources:
+  doc: docs/GEP_SHARED_W_RESULTS.md
+  report_dir: results/evaluation/C105_gepw
+  code: fm/gepw.py
+  worklog: "2026-09-08 — GEP vs contextual shared-w 파이프라인 (fm/gepw.py) + 6 FM gene_ctx readout"
+figures:
+- path: results/evaluation/C105_gepw/figures/cindex_forest_harrell_c.png
+  caption: "C105 Harrell C forest: raw 103 유전자 ridge(0.860) 대비 GEP(0.778~0.816)·shared-w(0.813~0.851) arm 비교."
+- path: results/evaluation/C105_gepw/figures/paired_delta_harrell_c.png
+  caption: "C105 쌍 부트스트랩 Δ Harrell C: shared-w 는 raw 와 CI 가 0 을 포함(동률), GEP 는 열세."
+- path: results/evaluation/C153_gepw/figures/cindex_forest_harrell_c.png
+  caption: "C153(153명/event 41) Harrell C forest: C105 결론이 재현되고 격차는 축소."
+- path: results/evaluation/C153_gepw/figures/paired_delta_harrell_c.png
+  caption: "C153 쌍 Δ Harrell C."
+- path: results/evaluation/C105_gepw/figures/cindex_forest.png
+  caption: "C105 Uno C forest(주 지표 판)."
+- path: results/evaluation/C105_gepw/figures/km_Contextual_shared-w_Cox__learned_w.png
+  caption: "C105 shared-w learned arm 의 위험군 KM 곡선."
+- path: results/evaluation/C105_gepw/figures/km_Risk-gene_expression_Ridge-Cox.png
+  caption: "C105 103 risk gene 발현 ridge-Cox 의 위험군 KM 곡선(비교 기준)."
+more_figure_dirs:
+- results/evaluation/C105_gepw/figures
+- results/evaluation/C153_gepw/figures

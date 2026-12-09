@@ -1,0 +1,51 @@
+id: 2026-10-01-pc-axis-deck
+title: 'PCA 축 분석 덱 (C105, 7 케이스): PC loading · Cox score U(0)/|z| · 유의 축 겹침 · GO/ORA'
+date: 2026-10-01
+updated: 2026-10-13
+theme: structure
+kind: deck
+question: PANP intensity 와 6 FM gene_ctx 평탄화 표현의 PC 축은 어떤 유전자로 이루어지고, 어느 축이 예후와 연관되며, 케이스 간에 겹치는가
+results:
+- 예후 PC 는 7/7 PC1(C 0.72~0.80); β=0 Cox 점수 |z| 로 보면 5/7 PC1 최강, 공통 "PC1 + 저분산 PC5(CellFM PC8)" 두 축, 나머지 45 축 귀무 수준
+- A_all PC1 = 검출 축(ρ 0.85), A_present·B PC1 = 근위세관 대사 vs 섬유화/염증(event AUROC ≈0.77). PC1 점수 |ρ| 0.88~0.98 (같은 축 · 다른 유전자 가중)
+- 상위100 loading 겹침 CellFM 73 > scF 40 > scGPT 25 > scBERT 22 > GF 12 > scLong 4; 층 C 5+ 공통 18(SULT1C4·SORD 6 케이스), 7 공통 0; 핵심 82 유전자 = 세관 당·아미노산 대사(FBP1·PCK2·KHK·SORD) · 보체(C1S·C3·CLU) · IFN(BST2·IFIT3·IRF9·STAT1)
+- 'GO/KEGG/Reactome ORA: PC1 = 세관 대사, PC5/CellFM PC8 = 보체·ECM, scGPT PC3 = ECM·콜라겐, scLong 무'
+- 'PANP 전체 유전자(21,355)판: 유의 축 7, 신호 약화(최강 3.95 vs 4,965판 4.83); loading 상위 100 이 전원 검출 유전자 0 — 검출 점프가 축을 만듦(점수는 ρ 0.87 로 같은 축)'
+- 'risk108 × PC 축: 4,965 풀엔 패널 21/108 뿐, 예후 축 겹침은 섬유화·보체 3~5개(scFoundation PC1 5, p 5e-5)'
+tags:
+- PCA
+- PC loading
+- Cox score test
+- GO ORA
+- gene_ctx
+- PANP
+- C105
+- 6 FM
+sources:
+  report_dir: reports/umap_tsne_c105/pc_deck
+  code: scripts/analysis/pc_deck_analysis.py
+  worklog: 2026-09-30 — C105 예후 부분공간 4단계 ((10-01)~(10-07) 후속 항목) / 2026-10-10 — PCA 축 분석 덱 슬라이드 5·9
+figures:
+- path: reports/umap_tsne_c105/pc_deck/figures/u0_score_7cases.png
+  caption: '7 케이스 × 50 PC 의 Cox score |z|: PC1 과 저분산 PC5(CellFM PC8) 두 축만 유의.'
+- path: reports/umap_tsne_c105/pc_deck/figures/u0_raw_7cases.png
+  caption: '|U(0)| 판(공통 y축, |z| = 1.96 기준선 점선): 기준선 위 축만 PC 이름 표기.'
+- path: reports/umap_tsne_c105/pc_deck/figures/scree_7cases.png
+  caption: 7 케이스 scree(분산 %, 공통 y축).
+- path: reports/umap_tsne_c105/pc_deck/figures/venn_sig_C_union.png
+  caption: 유의 축 상위 유전자 겹침 — 층 C(합집합).
+- path: reports/umap_tsne_c105/pc_deck/figures/upset_layerC_core82.png
+  caption: '층 C 핵심 82 유전자 UpSet(22 패턴): ≥4 케이스 공통 유전자.'
+- path: reports/umap_tsne_c105/pc_deck/go/figures/ora_heatmap_top3.png
+  caption: '유의 축 17 × GO/KEGG/Reactome ORA 상위 3: PC1 = 세관 대사, PC5 = 보체·ECM.'
+- path: reports/umap_tsne_c105/pc_deck/figures/risk108_overlap_7cases.png
+  caption: risk108 패널 × PC 축 loading 겹침(7 케이스).
+- path: reports/umap_tsne_c105/pc_deck/pool_filter/pool_filter_check.png
+  caption: '전원 검출 필터 점검: 필터가 예후 유전자를 농축(|z|>2.58 비율 31 % vs 9 %)하지만 295개(90–104)가 빠짐.'
+more_figure_dirs:
+- reports/umap_tsne_c105/pc_deck/figures
+- reports/umap_tsne_c105/pc_deck/go/figures
+- reports/umap_tsne_c105/pc_deck/panp_all/figures
+- reports/umap_tsne_c105/pc_deck/pool_filter
+- reports/umap_tsne_c105/pc_deck/preview
+- reports/umap_tsne_c105/explainer/figures

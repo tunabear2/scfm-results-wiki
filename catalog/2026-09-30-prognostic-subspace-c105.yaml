@@ -1,0 +1,34 @@
+id: 2026-09-30-prognostic-subspace-c105
+title: 'C105 예후 부분공간 4단계: 임상 · 소거 · 모델 간 · 이웃'
+date: 2026-09-30
+theme: structure
+kind: experiment
+question: FM 샘플 임베딩에서 예후 관련 부분만 추출하려면 무엇을 알아야 하는가 (임상 설명력, 소거 사다리, 모델 간 공유/고유, 이웃 구조)
+results:
+- '1 임상: GEO 메타(생검시점·거부 라벨)는 예후 0(단변량 C 0.52/0.53); OOF 점수 조정 HR/SD 3.7~5.0, 거부 밖 76명 C 0.84~0.89 / 안 29명 0.75~0.80'
+- '2 소거: 배치·거부·생검시점 제거 Δ 0; PC1 −0.03~−0.07, PC1–5 −0.09~−0.16; 발현 PC8/16/32 제거 → 0.52~0.70/0.49~0.65/0.47~0.62; 합의 8 차원 보존 시 0.80~0.84'
+- '3 모델 간: 공유부 C 는 기준 열이 결정(scFoundation PC8 0.84~0.85 최고), scFoundation·Geneformer 기준 잔차는 0.46~0.59 → FM 이 예후를 상위 PC 로 압축'
+- '4 이웃: 안정 샘플 r ↔ 이웃 실패 비율 ρ 0.55~0.84(순열 p<0.001); 불일치 쌍 73~86 % 가 e≥0.3 안정 24~33 명, 그들의 거부 비율 45~50 % vs e=0 안정 0~9 %'
+- '판정: 예후 부분공간은 학습 대상이 아니라 scFoundation frozen 상위 8 PC(발현 상위 PC 와 공유하는 부분) 선택으로 끝; C 천장은 "실패 옆 거부 생검" 부분집단이 정함'
+tags:
+- prognostic subspace
+- C105
+- ablation
+- neighborhood
+- scFoundation
+- Cox
+- 6 FM
+sources:
+  doc: docs/PROGNOSTIC_SUBSPACE_C105.md
+  report_dir: reports/prognostic_subspace_c105
+  code: scripts/analysis/prognostic_subspace_c105.py
+  worklog: 2026-09-30 — C105 예후 부분공간 4단계 (사용자 지정 순서 1→2→3→4)
+figures:
+- path: reports/prognostic_subspace_c105/figures/S2_ladder_heatmap.png
+  caption: '소거/보존 사다리 히트맵(25 소거 × 7 arm, Uno C): 배치·임상 제거는 Δ 0, 상위 PC·발현 PC 제거 시 붕괴.'
+- path: reports/prognostic_subspace_c105/figures/S3_crossmodel.png
+  caption: '모델 간 공유/고유 분해: 공유부 C 는 기준 표현이 결정, 고유 잔차는 0.46~0.59.'
+- path: reports/prognostic_subspace_c105/figures/S4_r_vs_e.png
+  caption: 'OOF 순위점수 r vs 이웃 실패 비율 e: 안정 샘플에서 ρ 0.55~0.84.'
+- path: reports/prognostic_subspace_c105/figures/S4_rho_heatmap.png
+  caption: 13 PC50 공간 × 7 점수의 r–e 상관 히트맵(순열 p<0.001 전부).

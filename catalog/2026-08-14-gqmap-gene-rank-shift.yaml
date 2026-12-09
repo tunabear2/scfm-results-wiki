@@ -1,0 +1,19 @@
+id: 2026-08-14-gqmap-gene-rank-shift
+title: "gene-wise quantile mapping(gqmap)의 유전자 축 순위 재배열 실측"
+date: 2026-08-14
+theme: preprocessing
+kind: experiment
+question: "gqmap 은 유전자별 사상이라 샘플 내 유전자 간 대소가 뒤집힐 수 있는데, 실제로 얼마나 뒤집히고 그것은 잡음인가"
+results:
+  - "GSE21374 282 biopsy × 17,180 gene, 참조 GTEx kidney bulk. 샘플 축은 100% 보존(17,180개 전부 매핑 전후 샘플축 Spearman = 1.0) → 유전자별 Cox 헤드는 원리적으로 무영향"
+  - "유전자 축은 대폭 재배열: 유전자축 Spearman 0.384, Kendall τ 0.262 → 무작위 유전자 쌍의 36.9% 가 뒤집힘. 유전자 73% 가 백분위 10%p 이상 이동, 상위 100 유지율 0.363, 상위 2048 은 0.460. 변환 전 일관 정렬된 283,922쌍 중 49,253쌍(17.3%)이 계통적으로 역전"
+  - "재배열은 잡음이 아니라 고정 순열: Δ순위 분산의 98.8% 를 유전자별 평균 이동이 설명, 순수 상수배 변환 gcal 의 Δ순위와 Spearman 0.995 — 실체는 프로브 친화도 재보정(초장쇄 전사체는 올라가고 짧은 고친화 전사체는 내려감)"
+  - "core 3,443 유전자에서 참조 중앙 프로파일과의 Spearman 0.239 → 0.924, 샘플 간 프로파일 유사도는 0.949 → 0.858 로 오히려 감소 → 균질화 우려는 실측으로 기각"
+  - "17,180 중 5,225개(30%)는 GTEx 비영 샘플 <5 라 gcal 로 회귀(분리해 재도 결론 동일). GSE21374 예후에서 gqmap Δ 는 geneformer −0.020 · scgpt +0.001 · sclong −0.003 으로 이득 없음 — array 내부 과제엔 무익, 값어치는 array → RNA-seq 교차 도메인"
+tags: [gqmap, vmap, GSE21374, GTEx, quantile mapping, 유전자 순위, gcal]
+sources:
+  doc: docs/VMAP_GENE_RANK_SHIFT.md
+  report_dir: reports/vmap_gene_rank_shift
+  code: scripts/preprocess/vmap/gene_rank_shift.py
+  worklog: "2026-08-14 — gene-wise quantile mapping 의 유전자 축 순위 재배열 실측"
+figures: []

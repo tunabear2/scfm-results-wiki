@@ -1,0 +1,20 @@
+id: 2026-08-27-public-survival-datasets-survey
+title: "공개 신장이식 event-time 데이터 전수 조사"
+date: 2026-08-27
+theme: data
+kind: data
+question: "GSE21374 외에 (관측시간, 사건) 쌍이 붙어 있는 공개 신장이식 데이터가 있는가"
+results:
+- "GEO eutils + 샘플 characteristics 필드 전수 대조로 263 시리즈를 조사 — (시간, 사건) 쌍이 실린 것은 GSE21374 · GSE112927 둘뿐"
+- "GSE112927(GoCAR 이식시점 전혈 RNA-seq, n=235, 사건 30)은 조직·기술·시간원점이 모두 달라 외부 검증셋이 아니라 별도 태스크"
+- "1순위 권고는 새 데이터가 아니라 GSE21374 전체로 확장(105명/30사건 → 221명/42사건) — all_biopsies h5ad 가 이미 있고 비용 0"
+tags:
+- GEO
+- GSE21374
+- GSE112927
+- 생존 라벨
+- 데이터 조사
+sources:
+  doc: docs/PUBLIC_SURVIVAL_DATASETS.md
+  worklog: "2026-08-27 — 공개 신장이식 event-time 데이터 전수 조사"
+figures: []

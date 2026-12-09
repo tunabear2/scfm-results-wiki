@@ -1,0 +1,48 @@
+id: 2026-09-28-umap-tsne-c105
+title: 'C105 UMAP/t-SNE: PANP intensity vs 6 FM gene embedding (유전자 집합·검출 패턴 분해, 7 케이스 판)'
+date: 2026-09-28
+updated: 2026-10-07
+theme: structure
+kind: experiment
+question: CLS/풀링 없이 평탄화한 6 FM gene_ctx 임베딩의 샘플 지도는 PANP 발현 지도와 얼마나 같고, 예후·거부 라벨이 군집으로 보이는가
+results:
+- 어느 arm 도 event/rejection/year 군집 없음(실루엣 ≤0.12, kNN 우연 +0.03~0.09). FM 유전자 임베딩 지도 vs PANP 지도 kNN@10 겹침 0.47~0.66·CKA 0.75~0.91(scLong 최고, CellFM 최저)
+- '유전자 집합 효과(A_all↔A_common kNN 0.54~0.61, CKA 0.80~0.85)와 표현 효과(A_common↔B: scFoundation 0.77/0.96·Geneformer 0.74/0.96·scLong 0.66·scGPT 0.65·scBERT 0.58·CellFM 0.57)를 분리'
+- 'kNN 그래프 깨진 간선 비율 B: scLong 15 %·scFoundation 17 %·scBERT 20 %·scGPT 23 %·Geneformer 25 %·CellFM 34 % (A_common 만으로도 18~24 %)'
+- PANP log1p 거리 ↔ 검출 패턴 Hamming 0.989 — arm A 지도 자체가 검출 패턴 지도. scLong 평탄화 거리 ↔ Hamming 0.87, 다른 5 모델 0.72~0.77
+- '전원 검출 유전자(4,965) 한정판: PANP 거리↔Hamming 0.99→0.79, scBERT 겹침 0.58→0.79·scLong 0.66→0.71; 상승은 유전자 수가 아니라 0 점프 제거 때문'
+- '7 케이스 판(10-07, PC50 점수 입력): 라벨 군집 없음 재확인(실루엣 ≤0.14); PC50 kNN vs intensity scBERT 0.77·scF 0.76·GF 0.72·scLong 0.71·scGPT 0.65·CellFM 0.57, CKA 0.89~0.96'
+tags:
+- UMAP
+- t-SNE
+- gene_ctx
+- PANP
+- C105
+- kNN
+- CKA
+- 6 FM
+sources:
+  doc: docs/UMAP_TSNE_C105_PANP_VS_GENECTX.md
+  report_dir: reports/umap_tsne_c105
+  code: scripts/analysis/umap_tsne_c105_panp_vs_genectx.py
+  worklog: '2026-09-28 — C105 UMAP/t-SNE: PANP intensity vs 6 FM gene embedding (사용자 요청)'
+figures:
+- path: reports/umap_tsne_c105/figures/main_UMAP.png
+  caption: '주 격자 UMAP: PANP(A) 와 6 FM gene_ctx(B) 지도를 event·rejection 으로 색칠 — 어느 arm 도 라벨 군집 없음.'
+- path: reports/umap_tsne_c105/figures/decomposition_geneset_vs_representation.png
+  caption: A_all↔A_common(유전자 집합 효과) vs A_common↔B(표현 효과) 분해.
+- path: reports/umap_tsne_c105/figures/similarity_to_Acommon.png
+  caption: 같은 유전자로 제한한 PANP(A_common) 기준 6 FM 지도의 유사도(유클리드 kNN/CKA).
+- path: reports/umap_tsne_c105/figures/A_knn_edges_kept_vs_broken.png
+  caption: 'PANP kNN5 그래프를 FM 지도 위에: 유지(회색)/깨짐(주황) 간선. 깨진 비율 scLong 15 % ~ CellFM 34 %.'
+- path: reports/umap_tsne_c105/figures/similarity_present_only.png
+  caption: '전원 검출 유전자(4,965) 한정판 유사도: scBERT 0.58→0.79, scLong 0.66→0.71.'
+- path: reports/umap_tsne_c105/figures/present_only_UMAP.png
+  caption: 전원 검출 유전자만 쓴 UMAP 격자(검출 패턴 배제판).
+- path: reports/umap_tsne_c105/seven_cases/figures/grid_UMAP.png
+  caption: 7 케이스(intensity + 6 FM) PC50 점수 입력 UMAP 격자.
+- path: reports/umap_tsne_c105/seven_cases/figures/similarity_to_intensity.png
+  caption: '7 케이스 판: intensity 대비 PC50 kNN 겹침 scBERT 0.77 ~ CellFM 0.57, CKA 0.89~0.96.'
+more_figure_dirs:
+- reports/umap_tsne_c105/figures
+- reports/umap_tsne_c105/seven_cases/figures

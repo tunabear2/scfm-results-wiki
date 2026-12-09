@@ -1,0 +1,34 @@
+id: 2026-11-24-sc-stability-sclens-scice
+title: "sc_stability: scLENS/scICE 를 임베딩 계측기로 적용 (PC 신호 수 · 군집 시드 안정성)"
+date: 2026-11-24
+theme: structure
+kind: experiment
+question: "학회에서 본 scLENS(PC 수 선택)·scICE(시드 안정성) 방법으로 재면 FM 임베딩은 raw 발현보다 신호 차원·군집 안정성이 나은가"
+results:
+  - "PC 신호 수: 자체 MP+TW 가 공식 scLENS RMT 수와 N≤M 전 행렬에서 정확히 일치. 발현: 엘보 6~13 · MP 125~417 · scLENS 섭동 후 강건 138(49k)/234(82k). 임베딩(순열 최대): scBERT·scLong 4~7, scGPT 15~37, Geneformer 20~73, CellFM ≈30, scFoundation 22~74"
+  - "k → in_ARR AUROC(선형 헤드): 발현 엘보 0.75 < 16 0.78 < 50 0.79 < MP 0.81 = PCA 없음 0.82. 임베딩은 대체로 둔감, scLong 은 신호 수(4)로 자르면 0.61 로 붕괴 → 엘보 PC 금지"
+  - "시드 안정성(자체, 20 시드 × 12 해상도): 10 표현 전부 IC ≥ 1.007(안정 없음). 평균 IC CellFM 1.18 < raw82k 1.31 < scGPT human 1.33 … scGPT kidney 1.51 < scGPT 1.65 < scLong 1.95. 덱 res 1.0 군집은 시드 간 ARI 0.60~0.75"
+  - "scICE 공식(Julia): 안정 군집 수 scLENS→scICE 13 > CellFM 13 > scFoundation 10 > raw PCA50 6~8 ≈ scGPT human 8 ≈ Geneformer 6 > scGPT kidney 6 > scBERT 4 > scGPT 49k 4 > scLong 1"
+  - "결론: scGPT 임베딩은 raw 보다 군집 구조가 덜 안정. 'FM 이 세포 집단 구조를 더 뚜렷하게 준다' 는 서사는 성립하지 않음(CellFM·scFoundation 만 raw 상회)"
+tags: [scLENS, scICE, RMT, Marchenko-Pastur, Leiden, 시드 안정성, 6 FM, E-MTAB-12051, KPMP]
+sources:
+  doc: docs/SC_STABILITY_SCLENS_SCICE.md
+  report_dir: work/results/sc_stability
+  code: scripts/analysis/sc_stability
+  worklog: "2026-11-24 — sc_stability: 학회(scLENS/scICE) 방법을 임베딩 계측기로 적용"
+figures:
+  - path: work/results/sc_stability/summary/fig_ic_own.png
+    caption: "자체 구현 시드 안정성: 표현별 해상도에 따른 IC(inconsistency). 10 표현 모두 IC ≥ 1.007 로 안정한 해상도가 없다."
+  - path: work/results/sc_stability/summary/fig_ic_scice_julia.png
+    caption: "scICE 공식(Julia) 결과: 표현 13종의 군집 수별 IC 곡선(빨간 점선 = 안정 문턱 1.005). 문턱 아래에 머무는 군집 수 범위가 표현마다 다르다(scLENS→scICE·CellFM 이 가장 넓고 scLong 은 1)."
+  - path: work/results/sc_stability/summary/fig_pcsel_spectrum.png
+    caption: "PC 신호 수 선택: 6 행렬(ARR_panp, SC_emtab, scGPT·Geneformer 임베딩)의 고유값 스펙트럼과 순열 최대(null max)·MP+TW 문턱. 패널 제목에 k_permmax / k_mp / elbow 수."
+  - path: work/results/sc_stability/summary/fig_rep_compare82k.png
+    caption: "같은 82,662 세포의 표현별 비교(raw PCA50 / raw scLENS 234 PC / scGPT kidney CLS / scGPT kidney→scLENS 22 PC / scGPT human): 출처·세포유형 UMAP, Leiden, 20 시드 세포별 일치도, 군집 수별 IC. 시드 쌍 ARI raw 0.75·scLENS 0.82·scGPT kidney 0.60·human 0.72."
+  - path: work/results/sc_stability/summary/fig_seed_param_reps82k.png
+    caption: "시드·파라미터에 따른 군집 변동: raw / scGPT kidney / scGPT human / scLENS raw 비교."
+  - path: work/results/sc_stability/summary/fig_seed_param_raw82k.png
+    caption: "raw 82k 1 표현의 시드·파라미터 변동 상세."
+  - path: work/results/sc_stability/summary/fig_rep_compare82k_full.png
+    caption: "표현 비교 그림의 전체판(_full)."
+more_figure_dirs: [work/results/sc_stability/summary, reports/sc_cluster_v2]

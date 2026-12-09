@@ -1,0 +1,19 @@
+id: 2026-11-26-transplant-pbmc-public-data
+title: "이식 PBMC 공개 데이터 6종 다운로드 + 5종 FM 입력 전처리"
+date: 2026-11-26
+updated: 2026-11-27
+theme: data
+kind: data
+question: "사용자 지정 accession 6종(PRJEB60962, OMIX004645, PRJNA1132505, GSE46102, GSE271408, GSE145408)을 받아 FM 임베딩 추출 직전 h5ad 까지 만들 수 있는가"
+results:
+  - "다운로드: GSE46102(폐이식 BOS PBMC HT-12, 76MB), GSE145408(신장이식 CTOT-09 PBMC Affy, 110MB), GSE271408(심장이식 CAV PBMC scRNA 40샘플 134,984세포, 15.6GB), PRJEB60962(신장이식 거부 종단 PBMC 10x+HTO, 601GB), PRJNA1132505(간이식 TCR 224 run, 1.3TB). OMIX004645 는 controlled-access 로 불가"
+  - "전처리 산출(data/processed/transplant_pbmc): GSE46102 60 × 30,913(detection p≤0.01 로 0 집합), GSE145408 36 × 21,325(RMA + PANP, 0 비율 0.71), GSE271408 134,984 × 25,805, PRJEB60962 Divat 62,771 세포 × 36,591(30 샘플) + allcells 250,518 + Transwell 10,309"
+  - "PRJNA1132505 는 TCR-β amplicon(TRBC 17 %, ACTB/GAPDH 0)이라 발현 아님 → 제외"
+  - "PRJEB60962 파이프라인: kallisto bus 10xv3 + bustools → emptyDrops → HTO 3방법(HTODemux/MULTIseqDemux/hashedDrops) 합의 singlet. RNA_A/B 는 같은 GEM 라이브러리 재시퀀싱이라 병합. TotalSeq-B HTO 는 바코드 번역표 적용 후 겹침 744→25,661/25,951"
+  - "268 run fastq 변환 spot 수 268/268 일치. ENA 는 ~100KB/s → NCBI SRA S3 ODP 미러 10 병렬 ≈ 100MB/s"
+tags: [PBMC, PRJEB60962, GSE271408, GSE46102, GSE145408, kallisto, HTO demux, SRA]
+sources:
+  doc: data/processed/transplant_pbmc/README.md
+  code: scripts/preprocess/transplant_pbmc_20261127
+  worklog: "2026-11-26 — 이식 PBMC 공개 데이터 6종 다운로드 (사용자 지정 accession)"
+figures: []

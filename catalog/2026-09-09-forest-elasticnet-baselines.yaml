@@ -1,0 +1,23 @@
+id: 2026-09-09-forest-elasticnet-baselines
+title: "6 FM 포레스트에 기준선 2개 (ElasticNet 전 유전자 + 108 패널)"
+date: 2026-09-09
+theme: benchmark
+kind: experiment
+question: "Adapted CLS / GEP 108 패널 / GEP 전 유전자 세 readout × 6 FM 의 C-index 는 ElasticNet-Cox 기준선 두 개(전 유전자, 같은 108 패널)와 비교해 어디에 놓이는가"
+results:
+  - "기준선 Uno C(105명/event 30, B2000): ElasticNet 전 유전자 0.799 [0.721, 0.867], 108 패널 0.841 [0.778, 0.899]"
+  - "GEP 108 패널 6 FM 0.846~0.866 은 모두 108 패널 ElasticNet 밴드 안"
+  - "GEP 전 유전자는 Geneformer 0.837 외 0.764~0.800, Adapted CLS 는 0.671~0.791"
+  - "두 밴드의 간격(+0.042)이 유전자 선택의 몫이고, FM 임베딩의 추가 이득은 밴드 안에 머문다(9/7 결론 유지)"
+tags: [ElasticNet, GEP, Adapted CLS, risk108, GSE21374, Uno C, forest]
+sources:
+  report_dir: results/evaluation/T1_risk108
+  code: scripts/report/cindex_forest_gep_vs_cls.py
+  worklog: "2026-09-09 — 6 FM 포레스트에 기준선 2개 (ElasticNet 전 유전자 + 108 패널)"
+figures:
+  - path: docs/figures/cindex_forest_adapted_vs_gep3_ref2.png
+    caption: "Adapted CLS / GEP 108 패널 / GEP 전 유전자 × 6 FM 의 Uno C 포레스트에 ElasticNet 기준선 2개의 95% CI 밴드(전 유전자 파란 점선 0.799, 108 패널 보라 쇄선 0.841)를 겹친 그림. GEP 108 패널은 전부 108 패널 밴드 안."
+  - path: docs/figures/cindex_forest_adapted_vs_gep3_ref2_harrell_c.png
+    caption: "같은 그림의 Harrell C 판."
+  - path: docs/figures/cindex_forest_adapted_vs_gep3.png
+    caption: "기준선을 ElasticNet 하나만 둔 원 프리셋(adapted_vs_gep3) 포레스트 — 비교용."

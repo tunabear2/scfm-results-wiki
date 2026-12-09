@@ -1,0 +1,20 @@
+# scFM 예후 연구 — 작업·결과 지도
+
+작업 타이틀 ↔ 결과 figure 를 짝지어 찾아보는 개인 위키 (MkDocs Material).
+원본 자료는 `/home/tunabear2/DW` 에 있고, 여기에는 목록(catalog)과 웹용으로 줄인 그림 사본만 둔다.
+
+## 구조
+- `catalog/*.yaml` — 작업 1건 = 파일 1개. 형식은 `catalog/_SCHEMA.md`. **고치는 곳은 여기뿐.**
+- `build_site.py` — catalog → `docs/` + `mkdocs.yml` 생성 (둘 다 생성물, 직접 수정 금지)
+- `theme/` — 사이트 설정 원본(`mkdocs.base.yml`)과 스타일(`extra.css`)
+
+## 쓰는 법
+```bash
+.venv/bin/python build_site.py     # catalog 반영
+.venv/bin/mkdocs serve -a 0.0.0.0:8000   # 미리보기 (ssh -L 8000:localhost:8000 로 접속)
+.venv/bin/mkdocs gh-deploy --force      # https://tunabear2.github.io/scfm-results-wiki/ 에 게시
+```
+
+## 새 작업 추가
+1. `catalog/<날짜>-<slug>.yaml` 작성 (제목, 질문, 핵심 결과, 대표 figure 경로+캡션)
+2. `build_site.py` 재실행

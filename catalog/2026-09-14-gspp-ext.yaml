@@ -1,0 +1,31 @@
+id: 2026-09-14-gspp-ext
+title: 'GSPP-ext: 거부반응 외부 코호트에서 공유 w 를 먼저 배우고 GSE21374 에 고정'
+date: 2026-09-14
+updated: 2026-09-15
+theme: survival
+kind: experiment
+question: 표본이 많은 외부 거부반응 코호트(GPL570 11 시리즈 509장)에서 (w, β^rej) 를 배워 GSE21374 예후에 전이하면 코호트 내 PC1 고정 w 보다 나은가
+results:
+- 외부 코퍼스 georej 509 × 21,355(거부반응 205 vs 정상 304, 라벨은 evidence 규칙표로 재정의); Stage A 6 FM LOGO AUROC 평균 0.936~0.950, 셔플 w 0.465~0.526
+- '1차 ext − pc1: C105 우세 0/6, C153 2/6(scFoundation +0.022, CellFM +0.018); ext − raw ridge 열세 11/12'
+- scLong·scBERT·Geneformer 는 ext = pc1 = extshuf 가 ±0.002 — w 가 무엇이든 예측이 같다. 유전자별 환자 중심화 문맥 벡터 PC1 설명비율 중앙 scLong 0.91·scBERT 0.72·scGPT 0.46·CellFM 0.44·scFoundation 0.37·Geneformer 0.30 (변동이 거의 한 방향이라 ridge β 가 w 를 흡수)
+- 'risk108 패널로만 w 를 배운 판: Stage A LOGO AUROC 0.876~0.917, extrisk − pc1 우세 0/12 → 패널로 좁혀도 w 방향 무의미 결론 그대로'
+- 'expand 어댑터 백본 판: LOGO AUROC 0.899~0.939, ext(expand) − ext(frozen) 12 쌍 판정 불가(|Δ| ≤ 0.016) → 어댑터도 결론 불변'
+- '주의(09-28 발견): 이 항목의 Adam 기반 `gspp_fixw_cox` ext/pc1 열은 전 fold step 1 선택(β 미학습) 함정 — 닫힌형 ridge 재검은 gspp-ext-bfit 항목 참조'
+tags:
+- GSPP-ext
+- georej
+- 거부반응
+- shared-w
+- gene_ctx
+- GSE21374
+- risk108
+- 6 FM
+sources:
+  doc: docs/GSPP_EXT_RESULTS.md
+  report_dir: reports/gspp_ext_w_inspect
+  code: fm/gepw.py
+  worklog: '2026-09-14/15 — GSPP-ext: 거부반응 코호트에서 공유 w 를 먼저 배우고 GSE21374 에 고정 (GSPP 후속)'
+figures:
+- path: reports/gspp_ext_w_inspect/w_ext_6models.png
+  caption: 외부 거부반응 코호트에서 학습한 공유 방향 w(‖w‖=1) 의 좌표별 값과 유효차원을 6 모델에 대해 그린 그림.

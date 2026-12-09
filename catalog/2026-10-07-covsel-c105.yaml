@@ -1,0 +1,25 @@
+id: 2026-10-07-covsel-c105
+title: '공변량 선택 실험 (covsel): FM PC 축으로 고른 유전자 vs PANP PCA · 단변량 선택'
+date: 2026-10-07
+theme: survival
+kind: experiment
+question: FM 유의 PC 축 loading 으로 고른 유전자 100개가 전 유전자·랜덤·PANP PCA·단변량 선택보다 예후 Cox 공변량으로 나은가
+results:
+- 'C105 CV: 선택 100 (0.822~0.828) > 전 유전자 0.810 > 랜덤 0.783; FM 축 선택 = PANP PCA 선택 동률 최선(scGPT·scLong·합의 82), 3 모델 열세'
+- 'Minnesota 48: 전 유전자 0.868 최고, 라벨 없는 선택 0.85~0.87 > 단변량 0.826'
+- '외부 거부 509: 합의 82·Geneformer 0.736 ≥ 전 유전자 0.730 > PANP PCA 0.688, scLong 0.452 붕괴'
+- '안정성 Jaccard: PANP PCA 0.46 > FM 0.23~0.25 = 단변량 0.23 (예상 반대)'
+tags:
+- covariate selection
+- PC loading
+- C105
+- Minnesota48
+- georej
+- Cox
+- 6 FM
+sources:
+  doc: docs/COVSEL_C105.md
+  report_dir: reports/umap_tsne_c105/covsel
+  code: scripts/analysis/covsel_experiment.py
+  worklog: 2026-09-30 — C105 예후 부분공간 4단계 ((10-07) 공변량 선택 실험)
+figures: []

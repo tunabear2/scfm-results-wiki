@@ -1,0 +1,25 @@
+id: 2026-09-21-ctxpc-upper
+title: 'rank-K shared-W 상한 검사: 유전자별 문맥 PC 점수 r 개 → ridge Cox (ctxpc_ridge_cox)'
+date: 2026-09-21
+theme: survival
+kind: experiment
+question: 공유 방향을 K>1 개로 늘린 rank-K shared-W 가 K=1 을 넘을 여지가 있는지, W 학습 없이 유전자별 문맥 PC 점수 r 개로 상한을 본다
+results:
+- 192 arm(r{1,2,4,8} × basis{pca,rand} × scale{std,raw} × 6 FM × C105/C153), 카나리 192/192
+- 'pca·raw r=8−r=1: 유의 우세는 C105 scFoundation +0.019 뿐이고 C153 에서 재현 안 됨(−0.001); 11/12 판정 불가, scLong 완전 평평'
+- 'pca·std: scBERT·scLong·CellFM(C153) r=4·8 유의 열세(최대 −0.127); rand 대조: r≥4 에서 pca−rand ≈ 0'
+- 최선 r 상한 − 발현 ridge(0.854/0.855) 12/12 ≤ 0(유의 열세 3), − K=1 shared-w pc1 12/12 판정 불가
+- '결론: 이 텐서 위에서 K∈{2,4,8} shared-W 는 K=1 을 넘을 수 없다 → K 스윕 불필요'
+tags:
+- shared-W
+- rank-K
+- gene_ctx
+- ridge Cox
+- C105
+- C153
+- 6 FM
+sources:
+  doc: docs/CTXPC_UPPER_RESULTS.md
+  code: scripts/run_ctxpc_upper.sh
+  worklog: '2026-09-21 — rank-K shared-W 상한 검사: 유전자별 문맥 PC 점수 r 개 → ridge Cox (`ctxpc_ridge_cox`)'
+figures: []

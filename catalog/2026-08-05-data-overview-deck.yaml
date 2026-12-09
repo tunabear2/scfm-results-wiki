@@ -1,0 +1,41 @@
+id: 2026-08-05-data-overview-deck
+title: "모델링 데이터 구성 발표 공통 자료 (data_overview)"
+date: 2026-08-05
+theme: data
+kind: deck
+question: "예후 예측 발표에 매번 쓸 데이터 구성(PROMAD·KPMP·GTEx v8 + E-MTAB-12051)을 원본에서 직접 세면 어떤 그림인가"
+results:
+- "h5ad·inventory 를 다시 열어 donor/환자 단위로 재집계: KPMP donor 질환 분포 CKD 37 / AKI 14 / 정상 26, E-MTAB 환자별 생검 시점 6일~7,709일(중앙 76일), GTEx 허혈시간 중앙 740분, PROMAD 중복 등재 GSE 6개(60 ds ≠ 53 GSE)"
+- "산출: CSV 12종 + 그림 7종 + 모델링_데이터_구성.pptx 12장"
+- "발표에서 짚을 3가지: 사건 시점 라벨은 GSE21374 하나뿐(PROMAD 안에도 있어 Stage 1 코퍼스에서 제외 필요), KPMP·GTEx 는 이식 코호트가 아님, E-MTAB 의 sampling_time_point 는 생존시간이 아니라 생검 시점 공변량"
+- "PROMAD 유전자 축은 미결: 전체 교집합 483 / 등장 ≥45 ds 15,529 / GPL570 동질 서브셋 23,521(샘플 1,828)"
+tags:
+- 데이터 구성
+- PROMAD
+- KPMP
+- GTEx
+- E-MTAB-12051
+- GSE21374
+- 발표 덱
+sources:
+  report_dir: reports/data_overview
+  code: scripts/report/data_overview.py
+  worklog: "2026-08-05 — 모델링 데이터 구성 발표 공통 자료"
+figures:
+- path: reports/data_overview/figures/d1_scale.png
+  caption: "네 데이터의 규모 비교(단위가 달라 자릿수만 본다)."
+- path: reports/data_overview/figures/d2_promad_composition.png
+  caption: "PROMAD 구성."
+- path: reports/data_overview/figures/d4_promad_geneaxis.png
+  caption: "PROMAD 유전자 축 선택지(전체 교집합 483 / ≥45 ds 15,529 / GPL570 서브셋 23,521)."
+- path: reports/data_overview/figures/d5_kpmp.png
+  caption: "KPMP donor 단위 질환 분포(CKD 37 / AKI 14 / 정상 26), 막대 내 세포 수 직접 라벨."
+- path: reports/data_overview/figures/d7_emtab.png
+  caption: "E-MTAB-12051 환자별 생검 시점(6일~7,709일, 중앙 76일)."
+- path: reports/data_overview/figures/d6_gtex.png
+  caption: "GTEx v8 kidney 건강 기준선 구성."
+- path: reports/data_overview/figures/d3_promad_platform.png
+  caption: "PROMAD 플랫폼 이질성."
+more_figure_dirs:
+- reports/data_overview/figures
+- reports/data_overview/preview

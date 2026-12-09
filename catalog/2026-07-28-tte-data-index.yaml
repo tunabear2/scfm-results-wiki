@@ -1,0 +1,18 @@
+id: 2026-07-28-tte-data-index
+title: "time-to-event 모델링용 데이터 인덱스 확정 (data/modeling 5종)"
+date: 2026-07-28
+theme: data
+kind: data
+question: "선정 5종(PROMAD·KPMP·GTEx v8 kidney·GSE21374·E-MTAB-12051) 중 생존(time-to-event) 지도학습에 쓸 수 있는 데이터는 무엇이고, 코퍼스 간 누수는 없는가"
+results:
+  - "사건 시점 라벨(survival_time + event)을 가진 데이터는 GSE21374 하나뿐. 주 분석 first_biopsy: 105환자 / event 30(28.6%) / censored 75 / 생존 중앙값 777일. 민감도 all_biopsies: 282샘플 221환자 / event 51(18.1%) / 중앙값 700일"
+  - "나머지 4종은 라벨 없는 코퍼스: PROMAD 60ds / 5,952샘플(병리 클래스), KPMP scRNA 225,177셀 77 donor(disease), GTEx v8 kidney 89, E-MTAB-12051 16환자 / 53,630셀(Rejection 4 : NR 12)"
+  - "함정: E-MTAB-12051 sampling_time_point 은 생검 시점 공변량(6일~7,709일)이지 생존시간이 아님. PROMAD 안에 GSE21374 중복 포함(252×19,049). rejection__GSE47755 는 100% NaN. PROMAD 전처리판에는 GSM 샘플 ID 가 없음"
+  - "PROMAD 53개 GSE 중 41개가 로컬 data/other 에도 있음(h5ad 사본 28종 + CEL 만 13종). 로컬 RMA 판이 샘플이 더 많음(GSE36059 403 vs 316, GSE147089 224 vs 198)"
+  - "평가 코호트 간접 누수 실측 — 없음: GSE21374 주 코호트 105샘플 대 GSE36059 최대 r 0.9869, GSE147089 최대 r 0.9509, r>0.99 는 0/105. PROMAD 전 60개 교집합 유전자는 481개뿐(플랫폼 커버리지 차이), 실용 축은 ≥45~50 파일 등장 임계(15,877~14,603개) 또는 GPL570 서브셋 23,521 유전자"
+tags: [GSE21374, PROMAD, KPMP, GTEx, E-MTAB-12051, 데이터 인덱스, 누수 점검]
+sources:
+  doc: data/MODELING.md
+  code: data/build_data_index.py
+  worklog: "2026-07-28 — time-to-event 모델링용 데이터 인덱스 확정"
+figures: []

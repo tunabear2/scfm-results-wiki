@@ -1,0 +1,26 @@
+id: 2026-08-12-pseudobulk-vs-bulk
+title: "scRNA pseudobulk 대 GTEx bulk 발현 범위 비교"
+date: 2026-08-12
+theme: preprocessing
+kind: experiment
+question: "KPMP scRNA(225,177 cells / 도너 77명)를 pseudobulk 로 접으면 GTEx kidney cortex bulk 와 같은 눈금이 되는가"
+results:
+- "깊이를 맞추기 전에는 답할 수 없다: 0 비율 세포 단위 94.54% → 도너 pseudobulk 29.20%, GTEx 18.68% — pseudobulk 라이브러리가 7.5배 얕기 때문(786만 vs 5,868만)"
+- "GTEx 를 786만으로 이항 다운샘플하면 0 비율 28.75% vs 29.20%, 검출 유전자 20,123 vs 20,382 — 사실상 구분 불가"
+- "스케일도 같다: log-log 직교(TLS) 기울기 0.942, sd 비 0.952; OLS 0.782 는 압축이 아니라 회귀 감쇠"
+- "남은 불일치(Spearman 0.893, |log2FC|>2 가 9.1%)는 세포 조성: podocyte(PODXL·SYNPO)·기질(BGN·PDGFRB·LAMA5) 결손, 세뇨관 상피(ESRRG·ERBB4) 과다 — 10x 해리 편향"
+- "주의: 도너별 pseudobulk 깊이 불균등(normal 26명 6.3배, 77명 전체 35.3배); GTEx 를 KPMP 의 건강 대조로 대체 금지"
+tags:
+- pseudobulk
+- KPMP
+- GTEx
+- depth
+- 다운샘플
+- TLS 기울기
+sources:
+  report_dir: reports/pseudobulk_vs_bulk
+  code: scripts/report/pseudobulk_vs_bulk.py
+  worklog: "2026-08-12 — scRNA pseudobulk 대 GTEx bulk 발현 범위 비교"
+figures:
+- path: reports/pseudobulk_vs_bulk/figures/overview.png
+  caption: "4패널 요약: A 0 비율(깊이를 맞추면 28.75% vs 29.20%), B 깊이를 맞춘 뒤 유전자별 중앙값 CPM 누적분포가 포개짐, C 유전자별 산점도(TLS 기울기 0.94, Spearman 0.893), D 남은 불일치 상·하위 유전자(podocyte·기질 결손, 세뇨관 상피 과다)."

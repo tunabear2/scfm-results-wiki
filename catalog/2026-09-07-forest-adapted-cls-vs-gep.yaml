@@ -1,0 +1,39 @@
+id: 2026-09-07-forest-adapted-cls-vs-gep
+title: "6 FM Adapted CLS vs GEP C-index 포레스트"
+date: 2026-09-07
+theme: survival
+kind: experiment
+question: "기존 6 FM adapted CLS arm 과 GEP arm 을 한 그림에 놓으면 GEP 의 우위는 임베딩 덕인가 유전자 선택 덕인가"
+results:
+- "Uno C: risk108 패널 GEP 는 6 FM 모두 0.846~0.866, Adapted CLS 는 0.671~0.791"
+- "그러나 같은 108 패널의 PCA16-Cox 0.866 · PCAcv 0.850 · ElasticNet 0.841 · 무작위 E 0.843~0.862 — ElasticNet 대비 쌍 Δ 는 6 FM 모두 +0.006~+0.024 에 CI 가 0 포함 → 격차의 주인은 유전자 선택이지 임베딩이 아니다"
+- "전 유전자 GEP(T1_genecox)는 Geneformer 0.837 만 두드러지고 나머지 0.764~0.800; PCA 없는 GEP-ridge 는 0.744~0.802"
+- "같은 입력(PANP CPM log1p)·같은 ridge 헤드: Geneformer-v2 CLS 0.791 / GEP 0.805, CellFM 0.671 / 0.758, scFoundation 0.751 / 0.768, scGPT 0.779 / 0.745, scBERT 0.746 / 0.709, scLong 0.701 / 0.704"
+- "09-03 의 \"0 이 찍힌 행렬에서 GEP 붕괴(0.847→0.576)\"는 ridge 헤드에선 재현되지 않음 — 붕괴는 PCA(k) 절단이 0-비율 축을 앞 성분으로 잡는 데서 왔다는 해석"
+tags:
+- GEP
+- Adapted CLS
+- risk108
+- C-index forest
+- 6 FM
+- GSE21374
+- ridge
+sources:
+  report_dir: docs/figures
+  code: scripts/report/cindex_forest_gep_vs_cls.py
+  worklog: "2026-09-07 — 6 FM Adapted CLS vs GEP C-index 포레스트"
+figures:
+- path: docs/figures/cindex_forest_adapted_vs_gep.png
+  caption: "기본 프리셋(Uno C): Adapted CLS(0.671~0.791) vs risk108 GEP(0.846~0.866), 모델별 묶음·색=readout."
+- path: docs/figures/cindex_forest_adapted_vs_gep_ridge.png
+  caption: "같은 ridge 헤드 셋: Adapted CLS / GEP log2RMA / GEP PANP CPM log1p — Geneformer·scFoundation·CellFM 은 GEP PANP 가 CLS 를 넘고 scGPT·scBERT 는 진다."
+- path: docs/figures/cindex_forest_adapted_vs_gep3.png
+  caption: "GEP 를 108 패널 / 전 유전자 두 행으로 나눈 판: 전 유전자 GEP 는 Geneformer(0.837)만 두드러진다."
+- path: docs/figures/cindex_forest_adapted_vs_gep_allgene.png
+  caption: "Adapted CLS vs 전 유전자 GEP(T1_genecox) 판."
+- path: docs/figures/cindex_forest_gep_vs_cls.png
+  caption: "readout3 프리셋: 같은 디렉터리(T1_gep_vs_cls)에서 frozen CLS / adapted CLS / GEP-ridge 를 같은 헤드로 비교."
+- path: docs/figures/cindex_forest_adapted_vs_gep_harrell_c.png
+  caption: "기본 프리셋의 Harrell C 보조 판."
+more_figure_dirs:
+- docs/figures

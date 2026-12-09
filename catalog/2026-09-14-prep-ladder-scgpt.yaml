@@ -1,0 +1,26 @@
+id: 2026-09-14-prep-ladder-scgpt
+title: 'scGPT 전처리 3 arm 사다리: raw log2 / 고정 임계 zero / PANP CPM'
+date: 2026-09-14
+theme: preprocessing
+kind: experiment
+question: frozen scGPT CLS + ridge 에서 입력의 0 집합만 바꾸면(raw log2 · 고정 임계 zero · PANP CPM) 예후 C-index 가 어떻게 달라지는가
+results:
+- 'Uno C seed rank 앙상블: raw log2 0.784 / 고정 임계 zero 0.755 / PANP CPM 0.819'
+- B−C(고정 임계 − PANP) −0.063 [−0.121, −0.011] 유의 열세, A−C(raw − PANP) −0.040 [−0.099, +0.018] 판정 불가; 3×3 seed 평균 B−C −0.072 · A−C −0.045
+- 고정 임계가 dense 보다 나빴다(점추정) — 사다리는 단조가 아니고 "어떤 0 을 만드나" 가 관건
+- '기전: PANP 샘플별 0 비율(sd 0.036)이 사건(ρ −0.26)·위험점수(ρ −0.47)와 얽힘, 고정 임계 0 비율은 sd 0.009 상수'
+- scGPT 는 분위 binning 이라 이 사다리는 0 집합 축만 시험 — 값 축은 scFoundation/CellFM 에서 별도 필요
+tags:
+- scGPT
+- PANP
+- zeroing
+- CLS
+- ridge Cox
+- GSE21374
+sources:
+  doc: docs/PREP_LADDER_SCGPT.md
+  code: scripts/run_prep_ladder_scgpt.sh
+  worklog: 2026-09-14 — 포스터 초록 방향(BI 학회 2곳) + scGPT 전처리 3 arm 사다리
+figures:
+- path: docs/figures/prep_ladder_scgpt.png
+  caption: 'scGPT frozen CLS + ridge 의 전처리 3 arm(raw log2 / 고정 임계 zero / PANP CPM) Uno C: 0.784 / 0.755 / 0.819, 고정 임계가 가장 낮다.'

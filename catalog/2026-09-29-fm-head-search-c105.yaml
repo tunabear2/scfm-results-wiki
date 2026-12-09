@@ -1,0 +1,43 @@
+id: 2026-09-29-fm-head-search-c105
+title: 'FM 임베딩 × Cox 헤드 탐색: C105 PANP 발현 ridge 기준선 넘기'
+date: 2026-09-29
+updated: 2026-09-30
+theme: benchmark
+kind: experiment
+question: C105 에서 6 FM 임베딩(frozen, block-expansion) 위 Cox 헤드를 어떻게 조절하면 같은 샘플의 PANP 발현 ridge Cox 를 넘는가
+results:
+- seed 0 탐색 327 arm(변환 14 × 헤드 6 × 임베딩 14 + 앙상블) → 사전 고정 arm 만 seed 1·2 확인
+- scFoundation frozen → 8~10 PC 백색화 → ridge 가 0.854/0.857/0.859 로 발현 기준선 B1(0.813/0.809/0.809)을 +0.04~0.05, 3 seed 30/30 우세, CI 0 제외
+- 나머지 5 FM 은 어떤 변환·헤드로도 동률 이하; block-expansion 은 6 모델 중 5 에서 손해(Geneformer 0.81→0.78, scBERT 0.79→0.74); EN/RSF/GBS/DeepSurv 는 ridge 아래; concat·앙상블(0.83~0.84)은 scFoundation 단독 아래
+- '기전: scFoundation 예후 축이 PC6(분산 4.3 %, |z| 4.7) 저분산 자리 → 절단 + 백색화가 해법. 같은 헤드를 발현에 걸면 안 오름(panp pcaw8 0.80)'
+- '한계: late153 3 seed 에서 Δ +0.00~+0.02(CI 0 포함), main105→Minnesota48 전이 0.813 vs 0.815 → 분할 재표집엔 견디나 표본 교체엔 안 견딤. "FM > 발현" 일반화 불가'
+tags:
+- head search
+- scFoundation
+- PCA whitening
+- ridge Cox
+- C105
+- C153
+- PANP
+- 6 FM
+sources:
+  doc: docs/FM_HEAD_SEARCH_C105.md
+  report_dir: reports/fm_head_search_c105
+  code: scripts/analysis/fm_head_search_c105.py
+  worklog: '2026-09-29/30 — FM 임베딩 × Cox 헤드 탐색: C105 PANP 발현 ridge 기준선 넘기 (사용자 goal)'
+figures:
+- path: docs/figures/scfoundation_pc50_spectrum.png
+  caption: 'scFoundation frozen 임베딩 PC50 스펙트럼: 예후 신호가 저분산 축 PC6(분산 4.3 %)에 있다.'
+- path: reports/fm_head_search_c105/slides/figs/z_per_pc.png
+  caption: 'PC 축별 단변량 Cox score |z| 스펙트럼: PC6 4.66.'
+- path: reports/fm_head_search_c105/slides/figs/cindex_per_pc.png
+  caption: PC 축별 C-index(왼쪽 105명 in-sample, 오른쪽 top-k PC 사다리 pooled OOF Uno + 헤드 탐색 pcaw8).
+- path: reports/fm_head_search_c105/slides/figs/var_share.png
+  caption: PC 별 분산 몫(%) 상위 12 PC — 예후 축 PC6 는 4.3 % 의 저분산 자리.
+- path: reports/fm_head_search_c105/slides/figs/z_share.png
+  caption: 'PC 별 Cox score 검정 |z| (β = 0) 12-PC 판: PC6 4.66 · PC1 3.72 · PC3 3.31.'
+- path: reports/fm_head_search_c105/slides/figs/genes_geneformer.png
+  caption: 'OOF 위험점수와 유전자 발현의 Pearson 상관 상위 유전자(Geneformer): 손상↑ · 세관 대사↓.'
+more_figure_dirs:
+- reports/fm_head_search_c105/slides/figs
+- reports/fm_head_search_c105/slides/preview

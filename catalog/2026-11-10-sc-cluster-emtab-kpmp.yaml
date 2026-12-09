@@ -1,0 +1,32 @@
+id: 2026-11-10-sc-cluster-emtab-kpmp
+title: "이식 vs 비이식 단일세포 클러스터링: scGPT CLS vs raw (E-MTAB-12051 × KPMP, sc_cluster)"
+date: 2026-11-10
+theme: singlecell
+kind: experiment
+question: "동결 scGPT CLS 임베딩이 이식(E-MTAB-12051 16명)과 비이식(KPMP 건강 16명) 세포를 raw 발현보다 잘 구분하는가"
+results:
+  - "v2 = 이식 49,323 + 비이식 33,339 = 82,662 세포(QC: 유전자 ≥200·UMI ≥500·MT <50 %), 공통 symbol 19,578"
+  - "출처 kNN 순도 raw 0.975 / scGPT kidney 0.922 / human 0.981, silhouette 0.122 / 0.295 / 0.194. 한 출처 ≥90 % 군집 세포 비율 81 % / 43 % / 92 %"
+  - "동결 scGPT 에서도 이식·비이식은 분리되지만 raw 도 똑같이(더 깨끗하게) 분리 → 'FM 이 구분해 냈다' 가 아니라 'FM 표현이 차이를 보존한다' 로 써야 함"
+  - "kidney 체크포인트만 공유 세포유형(B·T·골수계·PT)을 데이터셋 너머로 붙임(KPMP 세포 이웃 중 이식 17~24 %, raw 3~7 %). 거부 vs 비거부는 세포 수준에서 약함(silhouette ≤0.04)"
+  - "부수 발견: scGPT value_binning() 이 세포 전체에 rng 하나를 이어 써서 입력 파일의 세포 구성이 바뀌면 같은 세포 임베딩이 1−cos 평균 8e-4·최대 5e-3 달라짐. 비영 유전자 수 구간 청크로 82,662 세포 9분/체크포인트"
+tags: [scGPT, CLS, E-MTAB-12051, KPMP, UMAP, Leiden, raw vs embedding]
+sources:
+  doc: docs/SC_CLUSTER_EMTAB_KPMP.md
+  report_dir: reports/sc_cluster_v2
+  code: scripts/analysis/sc_cluster
+  worklog: "2026-11-10 — 서울대 덱 \"our study\" 보강: 이식 vs 비이식 단일세포 scGPT CLS vs raw 클러스터링"
+figures:
+  - path: reports/sc_cluster_v2/fig0_slide_raw_vs_scgpt_kidney_vs_scgpt_human.png
+    caption: "슬라이드용 요약 UMAP: 행 = 표현(raw / scGPT kidney / scGPT human), 열 = 출처 / 거부 라벨(회색 비이식·파랑 NR·빨강 거부). 세 표현 모두 이식·비이식이 분리된다."
+  - path: reports/sc_cluster_v2/fig1_umap_raw_vs_scgpt_kidney_vs_scgpt_human.png
+    caption: "UMAP 상세: 출처 · 거부 3군 · 아형(ABMR/TCMR/DSA±/living/stone) · Leiden."
+  - path: reports/sc_cluster_v2/fig4_mixing_by_celltype_raw_vs_scgpt_kidney_vs_scgpt_human.png
+    caption: "KPMP 세포유형별 '이웃 중 이식 세포 비율'. kidney 체크포인트만 B·T·골수계·PT 를 데이터셋 너머로 섞는다(17~24 % vs raw 3~7 %)."
+  - path: reports/sc_cluster_v2/fig3_cluster_composition_raw_vs_scgpt_kidney_vs_scgpt_human.png
+    caption: "Leiden 군집별 출처·거부 구성. 한 출처 ≥90 % 군집 세포 비율 raw 81 % / kidney 43 % / human 92 %."
+  - path: reports/sc_cluster_v2/fig2_patient_celltype_raw_vs_scgpt_kidney_vs_scgpt_human.png
+    caption: "환자(색조 = 라벨군, 명도 = 이식 후 일수) · KPMP 세포유형 UMAP."
+  - path: reports/sc_cluster_v2/fig5_kpmp_donor_umap_raw_vs_scgpt_kidney_vs_scgpt_human.png
+    caption: "KPMP 공여자별 UMAP(세 표현 비교)."
+more_figure_dirs: [reports/sc_cluster_v2, reports/sc_cluster_v1]

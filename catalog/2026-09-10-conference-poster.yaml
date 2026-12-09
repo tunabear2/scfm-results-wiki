@@ -1,0 +1,44 @@
+id: 2026-09-10-conference-poster
+title: '학회 포스터 A0 (v1~v6) + 초록 v2: sc-FM 을 레거시 microarray 예후 모델링에 연결'
+date: 2026-09-10
+updated: 2026-09-15
+theme: decks
+kind: deck
+question: 6 single-cell FM 을 microarray 에 적용한 신장이식 예후 벤치마크를 학회 포스터(A0, 영어) 한 장과 초록으로 어떻게 정리할 것인가
+results:
+- '포스터 수치(출처 T1_expand): adapted CLS Uno C 0.671~0.791, GEP(kcv) 0.764~0.837, 최고 Geneformer-V2 GEP 0.837 (0.775–0.888); ElasticNet-Cox 0.799 (0.721–0.867); 앙상블 fm4gep 0.830; label-shuffle 0.421'
+- '사전학습 vs random init(scGPT, PANP CPM): 쌍 Δ +0.135/+0.188/+0.178, 3 시드 CI 모두 0 제외'
+- '위험군 KM(GEP Geneformer kcv, OOF 중앙값 분할): HR 14.2 (4.3–47.2), 사건 27 vs 3'
+- v5 부터 "두 gap"(modality / representation) 프레임워크로 재구성, 제목 "Bridging Single-Cell Foundation Models and Legacy Transcriptomics for Prognostic Modeling"; 103 유전자 ridge 0.854 를 참조선으로 두고 "at the level of, not above" 로 표기, learned w ≈ PC1(|Δ| ≤ 0.012)
+- v6 는 세 증거 구조(사전학습 vs 랜덤 · readout 비교 · 위험군 KM), 초록 v2 는 "matched / numerically exceeded" 표현; NUMBERS_CHECK 92 검사 불일치 0
+tags:
+- poster
+- GSE21374
+- GEP
+- shared-w
+- C-index
+- python-pptx
+- 6 FM
+sources:
+  report_dir: reports/poster
+  code: scripts/report/poster_figures.py
+  worklog: 2026-09-10 — 학회 포스터 v1 (A0 세로 · 영어 · python-pptx)
+figures:
+- path: reports/poster/preview/slide_01.png
+  caption: '포스터 A0 전체 미리보기(최종 v6 레이아웃): Motivation → Framework → Evidence 1·2·3 → Conclusion.'
+- path: reports/poster/figures/fig_forest_main.png
+  caption: '주 forest: 6 FM × {sample embedding, Strategy 1 GEP, Strategy 2 shared-w} + 기준선의 Uno C, 103 유전자 ridge 참조선 포함.'
+- path: reports/poster/figures/fig_readout_delta.png
+  caption: 'FM 별 readout 쌍 Δ(S1−A / S2−A / S2−S1): readout 선택이 어댑터 fine-tuning 보다 큰 효과.'
+- path: reports/poster/figures/fig_pretrain_vs_random.png
+  caption: 'scGPT 사전학습 vs random init: 쌍 Δ +0.13~0.19, 3 시드 CI 모두 0 제외.'
+- path: reports/poster/figures/fig_prep_ladder.png
+  caption: scGPT 전처리 사다리(raw log2 / 고정 임계 zero / PANP CPM) Uno C 0.784 / 0.755 / 0.819.
+- path: reports/poster/figures/fig_km_riskgroup.png
+  caption: 'GEP Geneformer kcv OOF 중앙값 분할 위험군 KM: HR 14.2 (4.3–47.2), 사건 27 vs 3.'
+- path: reports/poster/figures/fig_overview.png
+  caption: 두 gap(modality · representation) 프레임워크 개요 다이어그램.
+- path: reports/poster/figures/fig_ft_strategy.png
+  caption: frozen vs block-expansion 어댑터 6 모델 비교.
+more_figure_dirs:
+- reports/poster/figures

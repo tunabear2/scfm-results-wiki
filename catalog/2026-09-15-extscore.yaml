@@ -1,0 +1,26 @@
+id: 2026-09-15-extscore
+title: 'extscore: 외부 거부반응 코호트의 고정 (w, β) 점수 + 스칼라 1개 — 여러 축 검증, 웜스타트, 난수 대조'
+date: 2026-09-15
+updated: 2026-09-21
+theme: survival
+kind: experiment
+question: 외부 거부반응 코호트에서 배운 (w, β^rej) 고정 점수(extscore)는 무엇을 담고 있으며 FM 이 발현 위에 더하는 것이 있는가
+results:
+- extscore(0.79~0.82)는 FM 없이 같은 외부 코호트 발현으로 배운 extexpr(0.791/0.798/0.802)와 구분되지 않는다(extscore−extexpr 우세 1/12). 6 FM extscore 상호 Spearman 0.945, 앙상블 이득 없음
+- 코호트 내 103 유전자 ridge(0.860/0.858/0.876) 대비 열세 7/12; 바닥이 높다 — 라벨 없는 발현 PC2 0.745/0.731/0.716, 셔플 라벨 외부 점수 0.607~0.779
+- '긍정: 목표 코호트 파라미터 0(외부 μ, a=+1)으로도 FM 0.79~0.827 — 진짜 고정 점수. 외부 β 상위 CXCL11·GBP2·GBP1·PLA1A·CXCL9/10·TAP1; 조직학 거부 라벨 자체 예후력은 C 0.53~0.55 라 조직학 재현이 아님'
+- '웜스타트(09-16): 외부 w 초기화 이득 0/12, β 웜스타트는 불안정(scGPT 0.311/0.332 로 붕괴), extscore 대비 우세 0/12 → 가장 안정적 사용법은 "외부 (w,β) 고정 + 스칼라 1개"'
+- '완전 난수 대조(09-21): 난수 (w,β) 판 C 0.35~0.77(시드 평균 0.51~0.67), extscore − rand 는 12/12 유의 우세(+0.21~+0.38) → extscore 의 0.79~0.82 는 외부에서 배운 β^rej 의 정보'
+tags:
+- extscore
+- extexpr
+- georej
+- 거부반응
+- GSPP-ext
+- GSE21374
+- 6 FM
+sources:
+  doc: docs/EXTSCORE_RESULTS.md
+  code: fm/tools/extscore_tests.py
+  worklog: 2026-09-15 — 포스터 초록 v2 + 포스터 v6 (### 2026-09-15 추가 3 — extscore 확장)
+figures: []

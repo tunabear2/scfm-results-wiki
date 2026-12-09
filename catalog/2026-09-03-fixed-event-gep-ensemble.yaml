@@ -1,0 +1,37 @@
+id: 2026-09-03-fixed-event-gep-ensemble
+title: "사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블"
+date: 2026-09-03
+theme: survival
+kind: experiment
+question: "표본을 늘리지 않고(T1 = 105명/event 30) ElasticNet-Cox 를 넘는 arm 을 만들 수 있는가"
+results:
+- "조합류 천장: 등가중 순위평균 FM4 Harrell 0.8377(ElasticNet 0.8074); 16 arm 볼록결합 in-sample 상한 Uno C 0.8243 인데 등가중 FM4 가 이미 0.8188 → 스태킹·융합 축은 닫힘"
+- "GEP(X @ E → PCA(k) → Cox, FM 을 유전자 축의 사전으로 사용): 비-FM 은 ≈0.82 에 수렴(ElasticNet 0.8194, pcacv 0.8222)하는데 Geneformer GEP 만 0.8471; gep−pcacv = +0.032 [−0.010, +0.081]"
+- "순열검정: 유전자 순열 0.7974 ± 0.0175, 무작위 가우시안 0.8058 ± 0.0142 — 진짜 E(0.8468)가 40회 추첨 전부를 넘는다(각 p = 0.048)"
+- "한계: GEP 는 0 이 찍힌 행렬에서 무너진다 — log2rma 0.8468 → zeroedlog2 0.6018 → PANP CPM 0.5760 (앞선 주성분이 샘플별 0 비율과 |ρ| 0.59~0.77). 단 09-07 후속에서 전 차원 ridge 헤드로는 이 붕괴가 재현되지 않음"
+- "판정: 사전등록 규칙(Δ 95% CI 가 0 제외)을 만족한 arm 은 없음. gep_cox__geneformer_kcv Δ Uno C = +0.037 [−0.015, +0.097], 분할 시드 5/5 에서 ElasticNet 우세(부호검정 p = 0.031). scGPT 절단 제거는 오히려 악화(topk 0.7795, msl 12000 0.7351), 시드 5개 앙상블 0.8242"
+tags:
+- GEP
+- 앙상블
+- ElasticNet-Cox
+- Geneformer
+- 순열검정
+- GSE21374
+- bench.py
+sources:
+  doc: docs/FIXED_EVENT_ARMS.md
+  report_dir: results/evaluation/T1_expand
+  code: fm/bench.py
+  worklog: "2026-09-03 — 사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블"
+figures:
+- path: results/evaluation/T1_expand/figures/cindex_forest.png
+  caption: "T1_expand 평가 디렉터리의 Uno C forest(09-04 생성): ElasticNet 밴드 대비 FM·GEP·앙상블 arm."
+- path: results/evaluation/T1_expand/figures/paired_delta_uno_c.png
+  caption: "ElasticNet-Cox 대비 쌍 부트스트랩 Δ Uno C(09-04 생성)."
+- path: results/evaluation/T1_expand/figures/km_Gene-embedding_projection.png
+  caption: "Gene-embedding projection(GEP) arm 의 위험군 KM 곡선."
+- path: results/evaluation/T1_expand/figures/cindex_forest_harrell_c.png
+  caption: "같은 arm 들의 Harrell C forest(보조 지표)."
+more_figure_dirs:
+- results/evaluation/T1_expand/figures
+- results/evaluation/T1_genecox/figures

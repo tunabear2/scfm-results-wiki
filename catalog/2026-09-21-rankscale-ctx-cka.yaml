@@ -1,0 +1,25 @@
+id: 2026-09-21-rankscale-ctx-cka
+title: 순위 보존 값 변환 · 0 집합 사다리 vs gene_ctx 임베딩 CKA
+date: 2026-09-21
+theme: sensitivity
+kind: experiment
+question: PANP CPM 입력을 bulk 눈금(GTEx 순서통계)으로 갈아끼우는 순위 보존 값 변환이나 0 집합 변경이 6 FM gene_ctx 임베딩을 얼마나 바꾸는가
+results:
+- '값 눈금 변환(A 현행 CPM 정수 vs B1 순위→GTEx 사다리) debiased CKA: scGPT 0.999 · CellFM 0.997 · scLong 0.992 · Geneformer 0.987 · scFoundation 0.984 · scBERT 0.901 (재실행 바닥 1.000, 순열 귀무 0)'
+- B1·B2 ≥ 0.991(동점 난수 깨기 무해); B3(동점 0 강제 계단화)는 Geneformer 0.79·scFoundation 0.67·scBERT 0.35
+- '결론: 값 눈금 변환은 이 6 모델에서 임베딩을 새로 만드는 축이 아니다(scBERT 만 0.90)'
+- '0 집합 사다리 R(raw, 0 없음)·T(log2<5)·A(PANP): R·A CKA scGPT 0.833 · scBERT 0.877 · scFoundation 0.963 · scLong 0.988 · Geneformer 0.991 · CellFM 0.999 → 0 집합 > 값 눈금'
+- scGPT gene_ctx 는 시퀀스 구성에 불변(절단 바닥 R·R_seed1 1.000) — 유전자 벡터는 자기 bin 으로 결정
+tags:
+- CKA
+- gene_ctx
+- PANP
+- GTEx
+- value mapping
+- zero set
+- 6 FM
+sources:
+  doc: docs/RANKSCALE_CTX_CKA.md
+  code: scripts/analysis/rankscale_cka
+  worklog: 2026-09-15 — 포스터 초록 v2 + 포스터 v6 (### 2026-09-21 — 순위 보존 값 변환 vs gene_ctx 임베딩 CKA)
+figures: []

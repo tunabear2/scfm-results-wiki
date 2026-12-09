@@ -1,0 +1,25 @@
+id: 2026-09-15-cka-embedding-variants
+title: "임베딩 종류별 CKA (frozen/adapter · 시드 · arm · 모델 · event)"
+date: 2026-09-15
+theme: structure
+kind: experiment
+question: "GSE21374 105 샘플에서 만들어 둔 임베딩 625개는 frozen/adapter·시드·전처리 arm·모델·event 여부에 따라 기하가 얼마나 다른가"
+results:
+- "추정량 문제: 기존 phase3a 의 CKA 는 biased — n=105·d=512 독립 가우시안이 biased 0.828 / debiased −0.001. 이후 모든 수치는 debiased(unbiased HSIC) 주값"
+- "frozen vs adapter 34쌍: 비트 동일 0쌍이나 기하는 모델×arm 속성 — sclong·scgpt panp147·geneformer emb_adapter 0.99~1.00, scfoundation emb_adapter 0.611, geneformer emb_expand 0.342, cellfm emb_adapter 0.054(파괴)"
+- "시드 = 시퀀스 예산: scGPT msl 1200/4096/8192/12000 → 0.520/0.891/0.985/1.000, CellFM pad 2048/4096/8192/12000 → 0.079/0.084/0.298/1.000 (절단이 사라지면 시드 잡음도 사라짐)"
+- "모델 간: scFoundation↔Geneformer 0.909, scGPT↔Geneformer 0.849; scLong 은 어느 FM(최대 0.383)보다 PCA16(0.600)에 가깝다; 평균벡터가 에너지의 99.99%(CellFM)"
+- "event 라벨 KTA: Geneformer 0.143 > PCA16 0.108 > scFoundation 0.106 > scBERT 0.093 > scGPT 0.077 > scLong 0.059 > CellFM 0.024(유일한 비유의) — PCA16 기준선이 6 FM 중 4개보다 높다"
+tags:
+- CKA
+- debiased HSIC
+- adapter
+- 시드 잡음
+- 6 FM
+- GSE21374
+- KTA
+sources:
+  doc: docs/CKA_EMBEDDING_VARIANTS.md
+  code: scripts/analysis/cka.py
+  worklog: "2026-09-15 — 임베딩 종류별 CKA (frozen/adapter · 시드 · arm · 모델 · event)"
+figures: []

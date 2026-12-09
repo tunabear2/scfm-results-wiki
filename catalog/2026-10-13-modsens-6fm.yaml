@@ -1,0 +1,50 @@
+id: 2026-10-13-modsens-6fm
+title: 'modsens: 모달리티(array · bulk · sc) × depth · 0 비율 → 6 FM gene_ctx 민감도 (+ 같은 값·다른 문맥, 덱 2종)'
+date: 2026-10-13
+updated: 2026-10-27
+theme: sensitivity
+kind: experiment
+question: microarray 를 sc-FM 에 넣어 문맥 유전자 임베딩을 읽을 때 depth 와 0 비율이 모달리티별로 어떻게 작용하는가
+results:
+- 'anchor 에서 모달리티 차이의 본체: array/bulk 의 유전자 문맥 벡터는 샘플 간 변동이 sc 의 1/10 (ctxswap cosd ≤0.05 vs sc 0.1~0.8); scFoundation·scLong 은 array 에서 유전자 기하 랭크 2(sc 17~20)'
+- '실수 depth: scGPT·Geneformer·scBERT·scLong 비트 동일(15/15), scFoundation ≤0.011, CellFM 은 행합 <1e5 에서 round 붕괴. 정수 depth: 손상 = 0 집합 변화, di_1e4 에서 scGPT CKA 0.58·scBERT 0.30·scFoundation 0.67·Geneformer 0.73, D ≥1e6 은 6/6 ≈ anchor'
+- '0 비율(array): scGPT 연속 민감(q.5 0.120, q.9 0.469 ≈ c_shuf 0.438); Geneformer 는 q ≤.7 까지 불변; scFoundation q ≤.5 ctxswap 안; scBERT q ≥.9 에서 붕괴(CKA 0.41/0.32); scLong·CellFM 불변이나 각각 랭크-1·정적'
+- '대조군: 섞인 문맥에 같은 변환을 걸어도 효과 크기 동일(scGPT z 0.256 vs 0.295) → 전처리 효과는 기계적, "생물학 보존" 근거로 못 씀. ARR 변위 ↔ |t| 무상관(|ρ| ≤0.2)'
+- '같은 값·다른 문맥(10-14): array 에서 |Δlog| ≤ 0.1 유전자의 cosd 는 재실행 바닥(scGPT 0.021·scBERT 0.004·scFoundation 0.021·scLong 0.002) → array 의 ctxswap 은 거의 전부 값 차이; sc 는 같은 값이어도 0.10~0.26. ARR 값 샘플 간 |Δlog1p| 중앙 0.020 vs SC 0.565(28 배)'
+- '처방: 실수 depth·행합 ≥1e5(CellFM), 정수는 D ≥1e6; 0 규칙은 코호트 간 동일하게 고정; 허용 플로어 Geneformer ~75 %·scFoundation ≤50 %. 런 수는 meta.json 기준 348(문서의 342 는 집계 오류), gene_ctx 평가 SC 는 12 환자 × 2 세포 = 24'
+tags:
+- modsens
+- gene_ctx
+- depth
+- zero fraction
+- GSE21374
+- GTEx
+- E-MTAB-12051
+- 6 FM
+sources:
+  doc: docs/MODSENS_6FM.md
+  report_dir: reports/modsens_6fm
+  code: scripts/analysis/modsens
+  worklog: '2026-10-13 modsens: 모달리티(array·bulk·sc) × depth·0 비율 → 6 FM gene_ctx 민감도'
+figures:
+- path: reports/modsens_6fm/figures/anchor_modality.png
+  caption: '변환 전 세 모달리티 비교: 문맥교체(ctxswap)·샘플 간 변동·유효랭크 × 모달리티 — array/bulk 변동은 sc 의 1/10.'
+- path: reports/modsens_6fm/figures/depth_zero_cka.png
+  caption: 실수 depth / 정수 depth / 0 비율 arm 의 CKA 요약 한 장.
+- path: docs/figures/modsens_zero_ctx_cka.png
+  caption: '0 비율(z_q) arm 별 gene_ctx CKA: scGPT 연속 민감, Geneformer q ≤.7 불변, scBERT q ≥.9 붕괴.'
+- path: docs/figures/modsens_depth_int_ctx_cka.png
+  caption: '정수 depth(di_D) arm 별 gene_ctx CKA: D ≥1e6 은 6/6 ≈ anchor, di_1e4 에서 손상.'
+- path: docs/figures/modsens_ctx_controls.png
+  caption: '대조군(c_shuf 등): 섞인 문맥에서도 변환 효과 크기 동일 → 전처리 효과는 기계적.'
+- path: reports/modsens_6fm/figures/spectrum.png
+  caption: '유전자 행렬 특이값 스펙트럼 ARR vs SC: array 에서 scFoundation·scLong 은 랭크 2 로 납작(PC1 88 % vs sc 51 %).'
+- path: reports/modsens_6fm/figures/de_relation.png
+  caption: 'ARR: 임베딩 변위 ↔ |t|·발현, d′ 보존, 앵커 d′ ↔ 발현 t — 변위와 DE 무상관.'
+- path: reports/professor_briefing/figures/modsens_sd_split.png
+  caption: '유전자별 샘플 간 값 sd 삼분위 비교(10-27): ARR/BULK 는 상위 sd 유전자만 움직이고(scFoundation 0.02→0.22) SC 는 하위=상위 → sc 변동은 문맥.'
+more_figure_dirs:
+- reports/modsens_6fm/figures
+- docs/figures
+- reports/modsens_6fm/preview
+- reports/modsens_6fm/preview_design

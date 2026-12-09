@@ -1,0 +1,18 @@
+id: 2026-11-30-geo-kidney-tx-survey-list
+title: "GEO 신장이식 시리즈 전수 조사 목록 파일화 + 슬라이드 (GSE112927 테스트 배경)"
+date: 2026-11-30
+theme: data
+kind: data
+question: "2026-08-27 GEO 전수 조사(263 시리즈)를 목록 엑셀과 '목록 + 화살표' 슬라이드로 남겨 왜 GSE21374·GSE112927 만 생존 테스트에 쓰는지 설명"
+results:
+  - "같은 esearch 질의 3개 재실행 → 270개 = 당시 263 + 2026-08-27 이후 등록 6 + 색인 변동 1"
+  - "(시간, 사건) 쌍을 가진 시리즈는 GSE21374·GSE112927 둘뿐"
+  - "산출: GEO_kidney_transplant_series_list.xlsx(요약/전체 270/시간+사건 2/질의), GEO_kidney_transplant_list.pptx 3장(표지, 270개 격자 + 화살표 2개, GSE21374 vs GSE112927 비교)"
+  - "함정: 'time to graft' 구절을 NCBI 가 MeSH 로 풀어 3,611개로 폭발 → [All Fields] 구절 검색으로 고정. 목록은 GEO 텍스트 검색 그대로라 무관한 시리즈도 포함"
+tags: [GEO, 전수 조사, GSE21374, GSE112927, 생존 데이터, esearch]
+sources:
+  doc: docs/PUBLIC_SURVIVAL_DATASETS.md
+  report_dir: reports/geo_survival_survey_20261130
+  code: scripts/analysis/geo_survival_survey_20261130
+  worklog: "2026-11-30 — GEO 신장이식 시리즈 전수 조사 목록 파일화 + 슬라이드"
+figures: []

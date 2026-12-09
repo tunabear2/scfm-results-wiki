@@ -1,0 +1,36 @@
+id: 2026-12-01-gse112927-cluster
+title: "GSE112927 235명 raw vs 6 FM 임베딩 클러스터링 · 라벨별 UMAP (v1 + 전유전자 v2)"
+date: 2026-12-01
+theme: structure
+kind: experiment
+question: "GSE112927 전혈 235명에서 임상 라벨(이식편 소실·ACR)이 raw 발현 또는 6 FM 임베딩 공간에서 군집을 이루는가"
+results:
+  - "임상 라벨은 어떤 표현에서도 군집을 이루지 않음: 이식편 소실 5-NN 균형 정확도 0.49~0.53, ACR≤6m 0.49~0.60, silhouette 전부 |s|<0.07"
+  - "raw 의 주 구조는 기술 배치(두 섬: 라이브러리 크기·글로빈·lncRNA 적재)이고 사건이 배치에 치우침: 섬 A 23/122(19 %) vs 섬 B 7/113(6 %) → 생존 과제에서 set/배치 보정 필수"
+  - "scGPT·Geneformer 임베딩은 글로빈·코호트 구조를 거의 지우고(scGPT set 5-NN 0.35~0.38), scBERT·scLong·CellFM·scFoundation 은 글로빈 3분위를 따라 군집(ARI 0.22~0.30)"
+  - "v2(전유전자 CLS 3 + ctx found-평균 6 + raw 2): 임상 라벨 군집 없음은 그대로. scGPT CLS 만 달라짐 — 4096 절단판 set 5-NN 0.38 → 전유전자판 0.55(raw 0.52). CellFM 은 길이를 늘려도 글로빈 결합(ARI 0.31)"
+  - "사전 확인: 글로빈 리드 중앙 52 %(1~91 %), 성별 추정 M 165 / F 70. 데이터 요약 슬라이드 1장(ACR/Borderline 90 · None 145, 소실 30/205)"
+tags: [GSE112927, UMAP, Leiden, 6 FM, 글로빈, 배치, graft loss]
+sources:
+  doc: reports/gse112927_cluster/README.md
+  report_dir: reports/gse112927_cluster
+  code: scripts/analysis/gse112927_cluster
+  worklog: "2026-12-01 — GSE112927 235명 raw vs 6 FM 임베딩 클러스터링, 라벨별 UMAP"
+figures:
+  - path: reports/gse112927_cluster/compare_grid.png
+    caption: "v1 비교 격자: 행 = 13 표현(raw 2 + FM 11), 열 = Leiden / set / graft loss / ACR≤6m / 글로빈. 임상 라벨은 어디서도 뭉치지 않고 글로빈·배치가 구조를 만든다."
+  - path: reports/gse112927_cluster/metrics_heatmap.png
+    caption: "v1 지표 heatmap: 표현별 5-NN 균형 정확도·silhouette·Leiden-라벨 ARI."
+  - path: reports/gse112927_cluster/umap_raw_allgenes.png
+    caption: "raw 발현 UMAP 3×3(Leiden, set, graft loss, ACR, 성별, 추적일, 글로빈 비율, pseudoaligned %). 두 섬 = 기술 배치."
+  - path: reports/gse112927_cluster/umap_raw_noglobin.png
+    caption: "글로빈 10 유전자 제거 후 raw UMAP. 글로빈-군집 결합은 0.32→0.14 로 줄지만 배치 두 섬은 남는다."
+  - path: reports/gse112927_cluster/umap_scgpt_cell.png
+    caption: "scGPT CLS(4096 절단) UMAP: 글로빈·코호트 구조를 거의 지운다."
+  - path: reports/gse112927_cluster_v2/compare_grid.png
+    caption: "v2 비교 격자(전유전자 CLS · ctx found-평균 · raw)."
+  - path: reports/gse112927_cluster_v2/metrics_heatmap.png
+    caption: "v2 지표 heatmap. scGPT CLS 의 set 5-NN 이 전유전자판에서 0.55 로 올라간다(절단판 0.38)."
+  - path: reports/gse112927_cluster_v2/umap_scgpt_cls.png
+    caption: "scGPT 전유전자 CLS UMAP(v2)."
+more_figure_dirs: [reports/gse112927_cluster, reports/gse112927_cluster_v2]

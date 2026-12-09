@@ -1,0 +1,25 @@
+id: 2026-09-14-ctxgep
+title: '문맥판 GEP (ctxgep_cox): 발현 × 문맥 유전자 임베딩 합 vs 정적 GEP + 103 유전자 문맥 cos 프로파일'
+date: 2026-09-14
+updated: 2026-09-15
+theme: survival
+kind: experiment
+question: 정적 유전자 임베딩 E 대신 샘플별 문맥 임베딩 z_ig 로 GEP(p_i = Σ x_ig·z_ig)를 만들면 예후 예측이 좋아지는가
+results:
+- '문맥 X@Z < 정적 X@E: 103 유전자 6/6 음(유의 열세 3), 전 유전자 5/6 음(유의 열세 3); 발현 ridge 103 대비 12/12 음(유의 열세 9)'
+- 유일 예외 Geneformer 전 유전자 +0.046 유의 우세(0.838, ridge 와 동률)
+- '기전: 같은 샘플 안 문맥 유전자 벡터 평균 cos 0.57~0.96(Geneformer 만 0.175), 정적 E 는 0.00~0.15 → Σ x z 가 (Σx)·공통벡터로 붕괴, 유전자 정체성 소실. l2 정규화 무효'
+- '103 유전자 cos 프로파일(C105): 샘플 안 타유전자 cos 중앙 CellFM 0.97·scGPT 0.91·scFoundation 0.81·scBERT 0.77·scLong 0.64·Geneformer 0.18; 환자 간 동일유전자 cos 0.93~1.00; 정적 E 와 cos 은 Geneformer 만 0.56, 나머지 ≤0.17'
+- '선행 질문 정리: 유전자 선택 축 ≈ +0.05, GEP 축 ≈ 0 (전 유전자 GEP vs 발현 ridge: Geneformer +0.046 [−0.004, +0.101] 경계선, 103 유전자 GEP vs ElasticNet +0.006~+0.024 전부 CI 0 포함)'
+tags:
+- ctxgep_cox
+- GEP
+- gene_ctx
+- risk108
+- C105
+- 6 FM
+sources:
+  doc: docs/CTXGEP_RESULTS.md
+  code: scripts/run_ctxgep.sh
+  worklog: 2026-09-14 — 포스터 초록 방향(BI 학회 2곳) + scGPT 전처리 3 arm 사다리
+figures: []

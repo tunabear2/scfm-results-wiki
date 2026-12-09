@@ -1,0 +1,18 @@
+id: 2026-11-30-gene-rank-arr-bulk
+title: "gene_ctx 상위 유전자의 성격: 마이크로어레이·bulk × 6 FM (gene_rank_arr_bulk)"
+date: 2026-11-30
+theme: structure
+kind: experiment
+question: "6 FM 에 마이크로어레이/bulk 를 넣어 얻은 gene context 임베딩에서 상위 유전자를 남기면 그 성격이 데이터셋에 따라 다른가"
+results:
+  - "기준이 성격을 결정: S1(평균 거리) = 발현량(ρ ≤0.61, 리보솜·MT·MALAT1), S2(문맥 이동량) = 모델이 못 배운 희귀 유전자(lncRNA·KIR·OR, 모델 간 Jaccard 0.02 = 무작위), S3(샘플 간 변동) = 데이터셋 생물학(ARR: 케모카인·보체·IFN / BULK: SLC 수송·대사, ARR↔BULK Jaccard 0.02~0.28)"
+  - "S3_label(거부/비거부 분리): 6 모델 공통 IFN-γ·항원제시·allograft rejection·NK(FDR 항 67~428, 매칭 대조 ≈0). DE |t| 상위와 Jaccard 0.19~0.47. PANP 는 우주 절반·신호 약화(scGPT 428→14)"
+  - "거부 AUROC(PCA50+로지스틱): 전 유전자 발현 0.747. S1/S2 상위 300 ctx 0.70/0.69 = 매칭 무작위 0.71. S3_disp 상위 300 ctx 0.76(> 무작위 0.72)이나 같은 유전자 raw 발현 0.79 가 더 높음"
+  - "샘플별 S1/S2 상위는 거의 고정 패널(패널 안 0.58~0.97). 도메인 적응엔 S3 상위 = 봐야 할 유전자, S2 상위 = 임베딩이 사실상 없는 유전자"
+tags: [gene_ctx, 유전자 순위, GSE21374, GTEx, 6 FM, enrichment, 도메인 적응]
+sources:
+  doc: work/gene_rank_arr_bulk/summary.md
+  report_dir: work/gene_rank_arr_bulk/results
+  code: scripts/analysis/gene_rank_arr_bulk
+  worklog: "2026-11-30 — gene_ctx 상위 유전자의 성격: 마이크로어레이·bulk × 6 FM"
+figures: []

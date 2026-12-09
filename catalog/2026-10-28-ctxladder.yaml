@@ -1,0 +1,30 @@
+id: 2026-10-28-ctxladder
+title: "문맥 유전자 임베딩 전처리 사다리(ctxladder, E-A) + 셔플 null(E-C) + 세미나 그림"
+date: 2026-10-28
+theme: preprocessing
+kind: experiment
+question: "0 집합(raw 0 % / cut-off 36.7 % / PANP 53.6 %) 전처리 레버가 문맥 유전자 임베딩 → shared-w ridge Cox 예후 수치로도 이어지는가 (GSE21374 C105, 6 FM)"
+results:
+  - "문맥 유전자 readout 은 0 집합에 거의 반응하지 않는다. learned Uno C raw/cutoff/panp: Geneformer 0.837/0.787/0.824, scGPT 0.814/0.830/0.835, scFoundation 0.855/0.829/0.811, scBERT 0.818/0.829/0.823, scLong 0.842/0.849/0.836, CellFM 0.820/0.816/0.802"
+  - "panp−raw 쌍 Δ 는 6 중 5 가 CI 0 포함(−0.018~+0.022), scFoundation 만 −0.044. cutoff−panp 는 Geneformer 만 유의(+0.038)"
+  - "같은 scGPT 의 CLS 사다리(0.784/0.755/0.819)와 대비: 전처리 레버는 샘플 임베딩에서만 작동하고 유전자 축 readout 은 전처리에 강건. 전 arm 이 발현 ridge 103(0.854) 아래(CI 0 포함 15/18)"
+  - "셔플 null 20판: rawrisk 0.464 ± 0.094, sharedw_pc1 6 FM 0.495~0.524 (bench N1 통과)"
+  - "세 모달리티 원시값 분포: E-MTAB 0 비율 96.6 %·비영의 67 % 가 1·UMI 중앙 1,576, GTEx 0 46.3 %·depth 6.2e7, array depth CV 3.2 %(depth 개념 부재)"
+tags: [gene_ctx, shared-w, ridge Cox, PANP, cut-off, GSE21374, 6 FM, 셔플 null]
+sources:
+  doc: docs/CTXLADDER_RESULTS.md
+  report_dir: reports/seminar_20261104/figures
+  code: scripts/analysis/ctxladder
+  worklog: "2026-10-28 — 11/4 세미나 준비: 문맥 임베딩 전처리 사다리(E-A) · 셔플 null(E-C) · 그림 4종"
+figures:
+  - path: reports/seminar_20261104/figures/fig_ctx_ladder.png
+    caption: "문맥 유전자 임베딩 전처리 사다리: 6 FM × raw/cut-off/PANP 의 shared-w ridge Cox Uno C. 0 집합을 바꿔도 거의 움직이지 않는다(쌍 Δ 6 중 5 가 CI 0 포함)."
+  - path: reports/seminar_20261104/figures/fig_forest_c105_c153.png
+    caption: "gepw arm 의 C105 vs C153 쌍 forest (두 코호트 구성에서의 재현)."
+  - path: reports/seminar_20261104/figures/fig_raw_value_distributions_3mod.png
+    caption: "세 모달리티 원시값 분포(GSE21374 log2 RMA / GTEx 89 reads / E-MTAB 53,630 UMI): 값 구간 비율·검출 유전자·depth. E-MTAB 은 0 이 96.6 %."
+  - path: reports/seminar_20261104/figures/fig_raw_value_distributions_array_panp.png
+    caption: "array 의 PANP 적용 전후 값 분포."
+  - path: reports/seminar_20261104/figures/fig_raw_value_distributions_bulk.png
+    caption: "GTEx bulk 89 샘플의 원시값 분포(0 46.3 %, depth 6.2e7)."
+more_figure_dirs: [reports/seminar_20261104/figures]

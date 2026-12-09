@@ -1,0 +1,29 @@
+id: 2026-12-01-depth-scalar-deck
+title: "발표 덱: 'depth 자체는 임베딩을 움직이지 않는다' (depth_scalar 6 FM) + depth_vs_sparsity 결과 덱"
+date: 2026-12-01
+theme: decks
+kind: deck
+question: "depth 스칼라 효과 0 결과(depth_vs_sparsity)를 설계+결과 한 페이지씩, 6 모델 전부로 발표 슬라이드에 정리"
+results:
+  - "paper/decks/depth_scalar_20261201/depth_scalar_6FM_20261201.pptx 9장(2판; 네이티브 차트 5개 + 발표자 노트), 데이터는 reports/depth_vs_sparsity 그대로(재계산 없음)"
+  - "핵심 슬라이드: 총합(depth 스칼라)만 바꾸면 6 모델 ≤0.006 / 같은 10배 격차라도 비영 집합이 바뀌면 실제 SC 수준 / depth 를 낮추면 커지는 거리의 본체는 추출 잡음 / 값 절대 크기 무관"
+  - "결론 슬라이드: depth 는 스칼라로는 보이지 않고 0 집합을 통해서만 작용한다"
+  - "별도로 reports/depth_vs_sparsity/deck/depth_vs_sparsity_6FM.pptx 11장(실험 1~4 설계+결과, 미리보기 PNG 없음)"
+tags: [덱, depth, gene_ctx, 6 FM, depth_vs_sparsity]
+sources:
+  doc: paper/WORKLOG.md
+  report_dir: paper/decks/depth_scalar_20261201
+  code: paper/decks/depth_scalar_20261201/build_deck.py
+  worklog: "2026-12-01 — paper/decks: depth 스칼라 효과 0 발표 덱 10장"
+figures:
+  - path: paper/decks/depth_scalar_20261201/preview/slide_04.png
+    caption: "총합(depth 스칼라)만 바꾸면 임베딩은 1비트도 안 움직인다(설계 + 6 모델 결과)."
+  - path: paper/decks/depth_scalar_20261201/preview/slide_05.png
+    caption: "같은 10배 격차라도 비영 집합이 바뀌면 실제 SC 수준으로 벌어진다."
+  - path: paper/decks/depth_scalar_20261201/preview/slide_06.png
+    caption: "depth 를 낮추면 거리가 커지지만 그 본체는 추출 잡음이다(6 모델 2×3)."
+  - path: paper/decks/depth_scalar_20261201/preview/slide_07.png
+    caption: "값의 절대 크기도 무관 — 모델은 상대 변화만 본다."
+  - path: paper/decks/depth_scalar_20261201/preview/slide_08.png
+    caption: "결론: depth 는 스칼라로는 보이지 않고 0 집합을 통해서만 작용한다."
+more_figure_dirs: [paper/decks/depth_scalar_20261201/preview]
