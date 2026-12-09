@@ -10,12 +10,12 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: teal
+      primary: white
       accent: teal
       toggle: {icon: material/weather-night, name: 어두운 화면}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: teal
+      primary: black
       accent: teal
       toggle: {icon: material/weather-sunny, name: 밝은 화면}
   features:
