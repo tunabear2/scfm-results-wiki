@@ -1,0 +1,4205 @@
+<!DOCTYPE html><html lang="ko" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="작업 타이틀과 결과 figure 를 짝지어 정리한 개인 연구 기록">
+      
+      
+      
+        <link rel="canonical" href="https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-03-fixed-event-gep-ensemble.html">
+      
+      
+        <link rel="prev" href="2026-09-05-genecox-fm-prior.html">
+      
+      
+        <link rel="next" href="2026-07-22-m0-m1-survival-engine.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블 - scFM 예후 연구 — 작업·결과 지도</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#30-gep-l6" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../../index.html" title="scFM 예후 연구 — 작업·결과 지도" class="md-header__button md-logo" aria-label="scFM 예후 연구 — 작업·결과 지도" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            scFM 예후 연구 — 작업·결과 지도
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal" aria-label="어두운 화면" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="어두운 화면" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal" aria-label="밝은 화면" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="밝은 화면" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tunabear2/scfm-results-wiki" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  홈
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../timeline.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  타임라인
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../gallery.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Figure 갤러리
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tags.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  태그
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../benchmark/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  예후 예측 벤치마크
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  생존(Cox) 모델링
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../sensitivity/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  입력 민감도 계측
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../structure/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  임베딩 구조·해부
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../preprocessing/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  입력 전처리·변환
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../singlecell/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  단일세포 분석
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../data/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  데이터·코호트
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../decks/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  발표 자료
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="scFM 예후 연구 — 작업·결과 지도" class="md-nav__button md-logo" aria-label="scFM 예후 연구 — 작업·결과 지도" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    scFM 예후 연구 — 작업·결과 지도
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tunabear2/scfm-results-wiki" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../timeline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    타임라인
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Figure 갤러리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    태그
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../benchmark/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    예후 예측 벤치마크
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    예후 예측 벤치마크
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-11-26-paper-dir-fig1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    논문용 디렉토리 paper/ 생성 · 6 FM 코드 동결 · Fig. 1 초안(고정 벤치마크 개요)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-11-13-fixed-bench-6fm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    고정 벤치마크(fixed_bench): 6 FM × 고정 데이터 × 고정 MLP 헤드 재실행 + ATW2026 덱 v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-09-29-fm-head-search-c105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FM 임베딩 × Cox 헤드 탐색: C105 PANP 발현 ridge 기준선 넘기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-09-15-panel-cls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    패널 arm: risk 패널 유전자를 우선/단독으로 넣은 CLS (scGPT · Geneformer)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-09-09-forest-elasticnet-baselines.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 FM 포레스트에 기준선 2개 (ElasticNet 전 유전자 + 108 패널)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-09-02-km-panel-gse21374.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE21374 KM 2패널 그림 (Panel A 코호트 105명 / Panel B 위험군)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-08-27-reporting-guide-calibration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    평가 결과 표현 가이드 (REPORTING_GUIDE) + FM/DL calibration slope 보고 불가 발견
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-08-14-vmap-e2e.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    end-to-end 첫 완주: adapt → embed → prognosis → predict (vmap_e2e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-08-04-fm-continual-learning-side-adapter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fm/ continual learning 전환: 백본 동결 + Expandable side-adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-07-27-fm-independent-impl.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6개 FM 독립 구현 (fm/ 모델당 py 1개) + 공식 구현·논문 대조
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-07-27-fm-backbone-vendoring-equivalence.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FM 백본 이식(vendoring) 동등성 검증: 패키지본 vs 이식본
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark/2026-07-27-fm-adapt-continued-pretraining.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6개 FM continued-pretraining (adapt) 추가·전체 실행 + weight decay·scLong lr 함정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    생존(Cox) 모델링
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    생존(Cox) 모델링
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-12-08-ctxscalar-cox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gene_ctx → 유전자당 스칼라 → Cox (ctxscalar_cox, GSE21374 C105, 5 FM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-12-03-pseudosc-cox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    성능 검증 우선: raw vs pseudo-cell Cox C-index (pseudosc_cox)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-28-gspp-ext-bfit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSPP-ext (b): 외부 w 고정 · β 코호트 재학습 — Adam step-1 함정 → 닫힌형 ridge arm (gspp_fixw_ridge_cox)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-21-gspp-ext-learning-curve.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSPP-ext 학습곡선: 외부 509장 10/30/50/70 % 부표본 → extscore (전 유전자 · risk108 · 마스크 판)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-10-07-covsel-c105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    공변량 선택 실험 (covsel): FM PC 축으로 고른 유전자 vs PANP PCA · 단변량 선택
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-29-gspp-ext-value-weight.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    발현값 가중 판: 문맥 공변량 s_ig × 발현값 (whole vs risk108)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-22-gspp-rankr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSPP rank-R: 공유 w 를 R 개로, 다양성 제약 · 예후 부분공간 검증
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-21-ctxpc-upper.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rank-K shared-W 상한 검사: 유전자별 문맥 PC 점수 r 개 → ridge Cox (ctxpc_ridge_cox)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-15-extscore.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    extscore: 외부 거부반응 코호트의 고정 (w, β) 점수 + 스칼라 1개 — 여러 축 검증, 웜스타트, 난수 대조
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-14-gspp-ext.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSPP-ext: 거부반응 외부 코호트에서 공유 w 를 먼저 배우고 GSE21374 에 고정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-14-ctxgep.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문맥판 GEP (ctxgep_cox): 발현 × 문맥 유전자 임베딩 합 vs 정적 GEP + 103 유전자 문맥 cos 프로파일
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-10-gspp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSPP: 전 유전자 문맥 임베딩 × 공유 w, (w, β) 동시 Cox 학습
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-08-gep-vs-shared-w.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GEP vs contextual shared-w 파이프라인 (fm/gepw.py) + 6 FM gene_ctx readout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-07-forest-adapted-cls-vs-gep.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 FM Adapted CLS vs GEP C-index 포레스트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-07-ctxgene-cox-scbert.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문맥 유전자 임베딩 Cox (ctxgene): 설계 → 구현 → scBERT 1차 결과
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-05-genecox-fm-prior.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    유전자 수준 Cox 계열 (β = E w + δ): 전 유전자 유지 + FM gene-embedding prior (genecox)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="2026-09-03-fixed-event-gep-ensemble.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 결과
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        결과 figure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        출처
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-07-22-m0-m1-survival-engine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M0(GSE21374 생존 코호트·데이터 계약) + M1(생존 엔진) + PCA+Cox 기준선
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../sensitivity/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력 민감도 계측
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    입력 민감도 계측
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-12-02-refdist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    refdist: cos 거리 기준 범위 재측정 (GSE112927 235 · GTEx 89 · E-MTAB 53,630 세포 × 6 FM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-12-01-detcell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    detcell: 결정적 가상 cell 로 6 FM 의 발현 차이 검출 범위 (K × μ) + 실제 bulk π̂ 검증 arm + 덱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-11-30-depth-vs-sparsity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    임베딩 민감성: 낮은 depth(추출 잡음) vs 희소성(0 집합) 분리 + 값 절대 크기 (depth_vs_sparsity)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-11-30-ctx-ruler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gene-context 민감도 자(ctx_ruler) 1차: 문맥 성분 비율 + R² + debiased CKA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-11-26-valuediff-scgpt-trunc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValueDiff 식 유전자 토큰 선택이 scGPT 절단에서 무작위/발현상위보다 나은가 (결론: 아니다)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-10-27-pseudocell-deconv.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    microarray → SC depth 랜덤 분해(pseudo-cell) 임베딩 cos 거리 비교 (pseudocell_deconv)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-10-13-modsens-6fm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    modsens: 모달리티(array · bulk · sc) × depth · 0 비율 → 6 FM gene_ctx 민감도 (+ 같은 값·다른 문맥, 덱 2종)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-10-08-inputsens-6fm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력 성질 → 6 FM 임베딩 민감도 지도 (inputsens) + 보고 덱 + 0 대신 상수 채움 실험
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/2026-09-21-rankscale-ctx-cka.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    순위 보존 값 변환 · 0 집합 사다리 vs gene_ctx 임베딩 CKA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../structure/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    임베딩 구조·해부
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    임베딩 구조·해부
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-12-01-gse112927-cluster.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE112927 235명 raw vs 6 FM 임베딩 클러스터링 · 라벨별 UMAP (v1 + 전유전자 v2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-11-30-gene-rank-arr-bulk.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gene_ctx 상위 유전자의 성격: 마이크로어레이·bulk × 6 FM (gene_rank_arr_bulk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-11-24-sc-stability-sclens-scice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sc_stability: scLENS/scICE 를 임베딩 계측기로 적용 (PC 신호 수 · 군집 시드 안정성)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-22-cellfm-ctx-static.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CellFM gene_ctx 정적성 점검 · 스펙트럼/쌍거리/결과 연관 · gene-PC1 vs 같은 유전자 발현
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-10-01-pc-axis-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCA 축 분석 덱 (C105, 7 케이스): PC loading · Cox score U(0)/|z| · 유의 축 겹침 · GO/ORA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-28-umap-tsne-c105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C105 UMAP/t-SNE: PANP intensity vs 6 FM gene embedding (유전자 집합·검출 패턴 분해, 7 케이스 판)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-30-prognostic-subspace-c105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C105 예후 부분공간 4단계: 임상 · 소거 · 모델 간 · 이웃
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-21-domain-ctx-cka.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모달리티별 gene_ctx 도메인 CKA: microarray · bulk · single-cell · pseudobulk 안/사이
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-21-ft-genectx-cka.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    frozen vs fine-tuned(expand 어댑터) gene_ctx 임베딩 CKA (6 FM × C153)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-21-embedding-anatomy-c105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 FM 샘플 임베딩 해부 (C105): 구조 · 배치 · 예후 · 예후 방향 w
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-16-cka-testsets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    여러 테스트셋 CKA (모달리티 × 모델 × 라벨)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure/2026-09-15-cka-embedding-variants.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    임베딩 종류별 CKA (frozen/adapter · 시드 · arm · 모델 · event)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../preprocessing/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력 전처리·변환
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    입력 전처리·변환
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-10-28-ctxladder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문맥 유전자 임베딩 전처리 사다리(ctxladder, E-A) + 셔플 null(E-C) + 세미나 그림
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-10-13-array-fm-input-convention.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    array → FM 입력 규약 v2 (PANP 0 집합 + 1e7 정수) · scFoundation bulk+F 전환 · embed 기본 readout gene_ctx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-09-14-prep-ladder-scgpt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    scGPT 전처리 3 arm 사다리: raw log2 / 고정 임계 zero / PANP CPM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-08-14-vmap-refcmp-gse147089.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gqmap 참조 코호트 정면 비교 + GSE147089 독립 검증 (전날 결론 정정)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-08-14-gqmap-gene-rank-shift.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gene-wise quantile mapping(gqmap)의 유전자 축 순위 재배열 실측
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-08-13-vmap-value-mapping.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    microarray 비영 값 변환 탐색 (vmap, in-silico array 짝 벤치마크)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-08-12-pseudobulk-vs-bulk.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    scRNA pseudobulk 대 GTEx bulk 발현 범위 비교
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preprocessing/2026-07-28-gse21374-gene-axis-zeroed-log2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE21374 유전자 축 분리(symbol/Ensembl) + zeroed_log2 arm + 6개 FM 입력 규약 실측
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../singlecell/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    단일세포 분석
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    단일세포 분석
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singlecell/2026-11-10-sc-cluster-emtab-kpmp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    이식 vs 비이식 단일세포 클러스터링: scGPT CLS vs raw (E-MTAB-12051 × KPMP, sc_cluster)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../data/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터·코호트
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    데이터·코호트
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-12-01-gse112927-embed-6fm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE112927 235 샘플 × 6 FM 전유전자 gene_ctx + CLS 추출
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-11-30-gse112927-data-requant.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE112927 (pretransplant 전혈 RNA-seq 235명, graft-loss time-to-event) 다운로드 · kallisto 재정량 · STAR 재매핑 비교
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-11-30-geo-kidney-tx-survey-list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GEO 신장이식 시리즈 전수 조사 목록 파일화 + 슬라이드 (GSE112927 테스트 배경)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-11-26-transplant-pbmc-public-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    이식 PBMC 공개 데이터 6종 다운로드 + 5종 FM 입력 전처리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-10-21-subsample-v1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    임베딩 테스트용 고정 서브샘플 v1 (Louvain 군집 × 검출수 구간 층화) + DenAdel 2026 방식 벤치마크
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-10-21-embed-timing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    세포 수 vs 6 FM gene_ctx 추출 시간
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-10-15-embedding-archives.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    임베딩 보관 아카이브: modsens48 · BULK 89 · SC 1,600 · ARR 105 raw/PANP · SC 400
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-08-27-public-survival-datasets-survey.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    공개 신장이식 event-time 데이터 전수 조사
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-08-05-promad-geo-recollection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROMAD 폐기하고 GEO 직접 재수집 (promad_geo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-08-05-data-overview-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모델링 데이터 구성 발표 공통 자료 (data_overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/2026-07-28-tte-data-index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    time-to-event 모델링용 데이터 인덱스 확정 (data/modeling 5종)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../decks/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    발표 자료
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    발표 자료
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-12-01-depth-scalar-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    발표 덱: 'depth 자체는 임베딩을 움직이지 않는다' (depth_scalar 6 FM) + depth_vs_sparsity 결과 덱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-11-11-atw2026-part2-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATW2026 교수님 발표 덱 Part II('Our research') 재구성 (v2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-29-snu-seminar-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    교수님 서울대 세미나(11/4) 영어 발표 덱 47장 (snu_seminar_20261104)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-28-lab-seminar-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11/4 랩 세미나 덱 'sc-FM 에 microarray 를 적용해 가는 과정 → 결과' (28장)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-26-professor-briefing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    교수님 브리핑 덱 보강: 초기 scGPT 분류·도메인 전이 기록 복원 그래프 + forest 브리핑판
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-25-professor-briefing-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    교수님 브리핑 덱 35장 (professor_briefing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-21-labmeeting-modality-diversity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    랩미팅 덱: 모달리티별 유전자 임베딩 샘플 간 다양성
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-20-annual-report-ku.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연차실적계획서 1세부 고려대 항목 정리 덱 + 보강 실험 2종 (통합 점수체계 · 바이오마커 후보)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-19-journal-club-denadel2026.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    저널미팅 figure 설명 덱 (DenAdel et al. 2026, Nat Methods — scFM 사전학습 데이터 크기)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-12-u0-svd-explainer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U(0)/SVD 설명 덱: 평균 뺀 SVD = PCA → Cox 부분우도 β=0 score test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-12-snu-lecture-fm-history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    서울대 강연 덱: Foundation Model 히스토리 (35장)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-10-08-prognosis-summary-timeline-deck.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    예후 연구 총정리 덱: 타임라인 슬라이드 시안
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-09-29-readout-transition-slide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    정기 회의 슬라이드 1장: CLS embedding → gene embedding 예후 예측 전환 다이어그램
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-09-10-conference-poster.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    학회 포스터 A0 (v1~v6) + 초록 v2: sc-FM 을 레거시 microarray 예후 모델링에 연결
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decks/2026-08-19-zero-handling-nonzero-mapping-slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zero-handling 후보 5가지 / Non-zero value mapping 후보 5계열 슬라이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 결과
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        결과 figure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        출처
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션">
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../index.html" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    홈
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="index.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    생존(Cox) 모델링
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:elasticnet-cox" class="md-tag">ElasticNet-Cox</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:gep" class="md-tag">GEP</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:gse21374" class="md-tag">GSE21374</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:geneformer" class="md-tag">Geneformer</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:benchpy" class="md-tag">bench.py</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:순열검정" class="md-tag">순열검정</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:앙상블" class="md-tag">앙상블</a>
+      
+    
+  </nav>
+
+
+  
+  
+
+
+<h1 id="30-gep-l6">사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블<a class="headerlink" href="#30-gep-l6" title="Permanent link">¶</a></h1>
+<p class="rf-meta"><span>2026-09-03</span><span><a href="index.html">생존(Cox) 모델링</a></span><span>실험</span><span>figure 4장</span></p>
+
+<div class="admonition question">
+<p class="admonition-title">질문</p>
+<p>표본을 늘리지 않고(T1 = 105명/event 30) ElasticNet-Cox 를 넘는 arm 을 만들 수 있는가</p>
+</div>
+<h2 id="_1">핵심 결과<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<ul>
+<li>조합류 천장: 등가중 순위평균 FM4 Harrell 0.8377(ElasticNet 0.8074); 16 arm 볼록결합 in-sample 상한 Uno C 0.8243 인데 등가중 FM4 가 이미 0.8188 → 스태킹·융합 축은 닫힘</li>
+<li>GEP(X @ E → PCA(k) → Cox, FM 을 유전자 축의 사전으로 사용): 비-FM 은 ≈0.82 에 수렴(ElasticNet 0.8194, pcacv 0.8222)하는데 Geneformer GEP 만 0.8471; gep−pcacv = +0.032 [−0.010, +0.081]</li>
+<li>순열검정: 유전자 순열 0.7974 ± 0.0175, 무작위 가우시안 0.8058 ± 0.0142 — 진짜 E(0.8468)가 40회 추첨 전부를 넘는다(각 p = 0.048)</li>
+<li>한계: GEP 는 0 이 찍힌 행렬에서 무너진다 — log2rma 0.8468 → zeroedlog2 0.6018 → PANP CPM 0.5760 (앞선 주성분이 샘플별 0 비율과 |ρ| 0.59~0.77). 단 09-07 후속에서 전 차원 ridge 헤드로는 이 붕괴가 재현되지 않음</li>
+<li>판정: 사전등록 규칙(Δ 95% CI 가 0 제외)을 만족한 arm 은 없음. gep_cox__geneformer_kcv Δ Uno C = +0.037 [−0.015, +0.097], 분할 시드 5/5 에서 ElasticNet 우세(부호검정 p = 0.031). scGPT 절단 제거는 오히려 악화(topk 0.7795, msl 12000 0.7351), 시드 5개 앙상블 0.8242</li>
+</ul>
+<h2 id="figure">결과 figure<a class="headerlink" href="#figure" title="Permanent link">¶</a></h2>
+<figure class="rf-key"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k01_cindex_forest.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble" data-description="Fig 1. T1_expand 평가 디렉터리의 Uno C forest(09-04 생성): ElasticNet 밴드 대비 FM·GEP·앙상블 arm."><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k01_cindex_forest.webp" alt="Fig 1. T1_expand 평가 디렉터리의 Uno C forest(09-04 생성): ElasticNet 밴드 대비 FM·GEP·앙상블 arm." loading="lazy"></a><figcaption>Fig 1. T1_expand 평가 디렉터리의 Uno C forest(09-04 생성): ElasticNet 밴드 대비 FM·GEP·앙상블 arm.</figcaption></figure>
+<p class="rf-src">원본: <code>results/evaluation/T1_expand/figures/cindex_forest.png</code></p>
+
+<figure class="rf-key"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k02_paired_delta_uno_c.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble" data-description="Fig 2. ElasticNet-Cox 대비 쌍 부트스트랩 Δ Uno C(09-04 생성)."><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k02_paired_delta_uno_c.webp" alt="Fig 2. ElasticNet-Cox 대비 쌍 부트스트랩 Δ Uno C(09-04 생성)." loading="lazy"></a><figcaption>Fig 2. ElasticNet-Cox 대비 쌍 부트스트랩 Δ Uno C(09-04 생성).</figcaption></figure>
+<p class="rf-src">원본: <code>results/evaluation/T1_expand/figures/paired_delta_uno_c.png</code></p>
+
+<figure class="rf-key"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k03_km_Gene-embedding_projection.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble" data-description="Fig 3. Gene-embedding projection(GEP) arm 의 위험군 KM 곡선."><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k03_km_Gene-embedding_projection.webp" alt="Fig 3. Gene-embedding projection(GEP) arm 의 위험군 KM 곡선." loading="lazy"></a><figcaption>Fig 3. Gene-embedding projection(GEP) arm 의 위험군 KM 곡선.</figcaption></figure>
+<p class="rf-src">원본: <code>results/evaluation/T1_expand/figures/km_Gene-embedding_projection.png</code></p>
+
+<figure class="rf-key"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k04_cindex_forest_harrell_c.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble" data-description="Fig 4. 같은 arm 들의 Harrell C forest(보조 지표)."><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/k04_cindex_forest_harrell_c.webp" alt="Fig 4. 같은 arm 들의 Harrell C forest(보조 지표)." loading="lazy"></a><figcaption>Fig 4. 같은 arm 들의 Harrell C forest(보조 지표).</figcaption></figure>
+<p class="rf-src">원본: <code>results/evaluation/T1_expand/figures/cindex_forest_harrell_c.png</code></p>
+
+<details class="note">
+<summary>나머지 figure 25장</summary>
+<p></p><div class="rf-grid">
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m01_brier_curve.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/brier_curve.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m01_brier_curve.t.webp" alt="results/evaluation/T1_expand/figures/brier_curve.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/brier_curve.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m02_calibration.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/calibration.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m02_calibration.t.webp" alt="results/evaluation/T1_expand/figures/calibration.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/calibration.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m03_decision_curve_ElasticNet-Cox.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/decision_curve_ElasticNet-Cox.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m03_decision_curve_ElasticNet-Cox.t.webp" alt="results/evaluation/T1_expand/figures/decision_curve_ElasticNet-Cox.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/decision_curve_ElasticNet-Cox.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m04_km_ElasticNet-Cox.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_ElasticNet-Cox.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m04_km_ElasticNet-Cox.t.webp" alt="results/evaluation/T1_expand/figures/km_ElasticNet-Cox.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_ElasticNet-Cox.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m05_km_cohort.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_cohort.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m05_km_cohort.t.webp" alt="results/evaluation/T1_expand/figures/km_cohort.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_cohort.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m06_km_cohort_panelA.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_cohort_panelA.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m06_km_cohort_panelA.t.webp" alt="results/evaluation/T1_expand/figures/km_cohort_panelA.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_cohort_panelA.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m07_km_panel_CellFM.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_panel_CellFM.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m07_km_panel_CellFM.t.webp" alt="results/evaluation/T1_expand/figures/km_panel_CellFM.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_panel_CellFM.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m08_km_panel_Geneformer-v2.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_panel_Geneformer-v2.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m08_km_panel_Geneformer-v2.t.webp" alt="results/evaluation/T1_expand/figures/km_panel_Geneformer-v2.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_panel_Geneformer-v2.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m09_km_panel_scBERT.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_panel_scBERT.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m09_km_panel_scBERT.t.webp" alt="results/evaluation/T1_expand/figures/km_panel_scBERT.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_panel_scBERT.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m10_km_panel_scFoundation.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_panel_scFoundation.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m10_km_panel_scFoundation.t.webp" alt="results/evaluation/T1_expand/figures/km_panel_scFoundation.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_panel_scFoundation.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m11_km_panel_scGPT.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_panel_scGPT.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m11_km_panel_scGPT.t.webp" alt="results/evaluation/T1_expand/figures/km_panel_scGPT.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_panel_scGPT.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m12_km_panel_scLong.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/km_panel_scLong.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m12_km_panel_scLong.t.webp" alt="results/evaluation/T1_expand/figures/km_panel_scLong.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/km_panel_scLong.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m13_paired_delta_harrell_c.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/paired_delta_harrell_c.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m13_paired_delta_harrell_c.t.webp" alt="results/evaluation/T1_expand/figures/paired_delta_harrell_c.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/paired_delta_harrell_c.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m14_predicted_survival.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/predicted_survival.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m14_predicted_survival.t.webp" alt="results/evaluation/T1_expand/figures/predicted_survival.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/predicted_survival.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m15_time_dependent_auc.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_expand/figures/time_dependent_auc.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m15_time_dependent_auc.t.webp" alt="results/evaluation/T1_expand/figures/time_dependent_auc.png" loading="lazy"></a><figcaption>results/evaluation/T1_expand/figures/time_dependent_auc.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m16_brier_curve.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/brier_curve.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m16_brier_curve.t.webp" alt="results/evaluation/T1_genecox/figures/brier_curve.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/brier_curve.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m17_calibration.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/calibration.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m17_calibration.t.webp" alt="results/evaluation/T1_genecox/figures/calibration.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/calibration.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m18_cindex_forest.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/cindex_forest.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m18_cindex_forest.t.webp" alt="results/evaluation/T1_genecox/figures/cindex_forest.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/cindex_forest.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m19_cindex_forest_harrell_c.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/cindex_forest_harrell_c.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m19_cindex_forest_harrell_c.t.webp" alt="results/evaluation/T1_genecox/figures/cindex_forest_harrell_c.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/cindex_forest_harrell_c.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m20_km_Gene-embedding_projection.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/km_Gene-embedding_projection.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m20_km_Gene-embedding_projection.t.webp" alt="results/evaluation/T1_genecox/figures/km_Gene-embedding_projection.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/km_Gene-embedding_projection.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m21_km_cohort.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/km_cohort.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m21_km_cohort.t.webp" alt="results/evaluation/T1_genecox/figures/km_cohort.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/km_cohort.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m22_paired_delta_harrell_c.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/paired_delta_harrell_c.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m22_paired_delta_harrell_c.t.webp" alt="results/evaluation/T1_genecox/figures/paired_delta_harrell_c.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/paired_delta_harrell_c.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m23_paired_delta_uno_c.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/paired_delta_uno_c.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m23_paired_delta_uno_c.t.webp" alt="results/evaluation/T1_genecox/figures/paired_delta_uno_c.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/paired_delta_uno_c.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m24_predicted_survival.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/predicted_survival.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m24_predicted_survival.t.webp" alt="results/evaluation/T1_genecox/figures/predicted_survival.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/predicted_survival.png</figcaption></figure>
+<figure class="rf-thumb"><a class="glightbox" href="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m25_time_dependent_auc.webp" data-gallery="2026-09-03-fixed-event-gep-ensemble-more" data-description="results/evaluation/T1_genecox/figures/time_dependent_auc.png"><img src="../../assets/fig/2026-09-03-fixed-event-gep-ensemble/m25_time_dependent_auc.t.webp" alt="results/evaluation/T1_genecox/figures/time_dependent_auc.png" loading="lazy"></a><figcaption>results/evaluation/T1_genecox/figures/time_dependent_auc.png</figcaption></figure>
+</div><p></p>
+</details>
+<h2 id="_2">출처<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>위치 (DW 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>문서</td>
+<td><code>docs/FIXED_EVENT_ARMS.md</code></td>
+</tr>
+<tr>
+<td>결과 디렉토리</td>
+<td><code>results/evaluation/T1_expand</code></td>
+</tr>
+<tr>
+<td>코드</td>
+<td><code>fm/bench.py</code></td>
+</tr>
+<tr>
+<td>WORKLOG 항목</td>
+<td><code>2026-09-03 — 사건 30건 고정에서 이기기: 유전자 임베딩 투영(GEP) · L6 앙상블</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.top", "navigation.path", "toc.follow", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
