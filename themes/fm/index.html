@@ -11,7 +11,7 @@
       
       
       
-        <link rel="next" href="../rejection/index.html">
+        <link rel="next" href="embed.html">
       
       
         
@@ -370,6 +370,10 @@
           
         
       
+        
+      
+        
+      
     
     
     
@@ -405,6 +409,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
@@ -418,6 +427,62 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="embed.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    임베딩 추출
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="finetune.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    블록 확장 (copy block) fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -438,6 +503,8 @@
       
         
           
+        
+      
         
       
     
@@ -472,6 +539,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
@@ -485,6 +557,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rejection/mlp_classifier.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLP classifier test 코드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -505,6 +605,8 @@
       
         
           
+        
+      
         
       
     
@@ -539,6 +641,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
@@ -552,6 +659,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../survival/cox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cox 생존 예측 테스트 코드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -743,6 +878,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        코드
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -769,7 +923,11 @@
 
 <h1 id="fm">FM 구현<a class="headerlink" href="#fm" title="Permanent link">¶</a></h1>
 <p>FM 별 스크립트 · 이식 · 임베딩 추출 · 구현 검증</p>
-<p>아직 항목이 없습니다.</p>
+<h2 id="_1">코드<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<div class="rf-themes">
+<a class="rf-theme" href="embed.html"><strong>임베딩 추출</strong><span>6개 FM 은 모델당 파일 1개(`fm/&lt;모델&gt;.py`)이고, `embed` 서브커맨드로 h5ad 에서 임베딩을 뽑는다. 아래 코드는 각 파일에서 embed 가 실제로 부르는 부분(입력 로딩 · 전처리 · 백본 로드 · 인코딩)만 추린 것이다.</span><em>코드 7개</em></a>
+<a class="rf-theme" href="finetune.html"><strong>블록 확장 (copy block) fine-tuning</strong><span>백본은 동결하고 마지막 블록의 복제본을 붙여 그 블록만 학습한다. `adapt` 서브커맨드(`--ft-mode adapter --adapter-kind block`)이고, 라벨 없이 각 모델의 원래 사전학습 목적함수로 이어 학습한다.</span><em>코드 7개</em></a>
+</div>
 
 
 
