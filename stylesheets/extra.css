@@ -39,3 +39,7 @@
 [data-md-color-scheme="default"] .md-tabs__link--active, [data-md-color-scheme="default"] .md-nav__link--active { color: #00796b; }
 .md-typeset h1 { color: var(--md-default-fg-color); font-weight: 700; }
 .md-typeset h2 { font-weight: 600; }
+.rf-flow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.6rem 0 1rem}
+.rf-flow span{border:1px solid var(--md-default-fg-color--lightest);border-radius:.3rem;padding:.2rem .55rem;font-size:.72rem}
+.rf-flow b{color:var(--md-default-fg-color--light);font-weight:400}
+.md-typeset details.example pre>code{max-height:32rem}
