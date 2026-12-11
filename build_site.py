@@ -229,8 +229,8 @@ def _ast_nodoc(src: str, keep_module_doc: bool) -> str:
 
 
 def strip_python(src: str) -> str:
-    """# 주석과 docstring 제거. __doc__ 를 쓰는 파일은 모듈 docstring 을 남긴다. AST 가 같지 않으면 중단."""
-    keep_mod = "__doc__" in src
+    """# 주석과 docstring 제거. docstring 을 뺀 AST 가 같지 않으면 중단."""
+    keep_mod = False  # 모듈 docstring 도 지운다 (__doc__ 를 도움말로 쓰는 파일은 도움말 문구만 빠진다)
     lines = src.split("\n")
     cuts: dict[int, int] = {}
     for tok in tokenize.generate_tokens(io.StringIO(src).readline):
@@ -362,7 +362,7 @@ def modality_page(m: dict) -> tuple[str, int]:
             lines = body.split("\n")
             note = f" — {c['note']}" if c.get("note") else ""
             title = f"{src.name}{note} ({len(lines)}줄)".replace('"', "'")
-            L += [f'??? example "{title}"', "", f'    <p class="rf-src">DW 기준 경로: <code>{esc(c["path"])}</code></p>', "",
+            L += [f'??? example "{title}"', "",
                   f"    ````{LANG.get(src.suffix.lower(), 'text')}"]
             L += ["    " + ln.replace("\t", "    ") for ln in lines] + ["    ````", ""]
             n += 1
