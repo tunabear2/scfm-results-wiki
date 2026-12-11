@@ -34,4 +34,3 @@ theme 목록:
 - preprocessing  : microarray/bulk → FM 입력 변환 — PANP, zeroing, value mapping(vmap), 전처리 사다리
 - singlecell     : 단일세포 클러스터링·이식 PBMC/조직 데이터 분석
 - data           : 데이터 수집·코호트 구성·정량 파이프라인(GEO 조사, 다운로드, STAR/kallisto)
-- decks          : 발표 덱·포스터·보고서(랩미팅, 세미나, 학회)

@@ -39,7 +39,6 @@ THEMES = {
     "preprocessing": ("입력 전처리·변환", "microarray/bulk → FM 입력: PANP · zeroing · value mapping"),
     "singlecell": ("단일세포 분석", "단일세포 클러스터링, 이식 PBMC·조직 데이터"),
     "data": ("데이터·코호트", "GEO 조사, 다운로드, 정량 파이프라인, 코호트 구성"),
-    "decks": ("발표 자료", "랩미팅 · 세미나 · 학회 덱과 포스터"),
 }
 KINDS = {"experiment": "실험", "deck": "발표 자료", "data": "데이터", "method": "방법·구현"}
 
