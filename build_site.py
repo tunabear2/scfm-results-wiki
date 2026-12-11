@@ -35,16 +35,9 @@ MAX_ROWS = 100  # 표 1개당 행 상한
 ROW_ID_COLS = {"sample_id", "patient_id", "sample", "patient", "gsm", "cell", "cell_id", "barcode", "subject", "subject_id"}
 
 THEMES = {
-    "transfer": ("도메인 전이·거부반응 분류", "array ↔ scRNA 전이, 거부반응 분류 실험 (2026-05 ~ 07, 생존 모델링 이전 단계)"),
-    "fm": ("FM 구현·검증", "FM 별 스크립트, 이식, 버그, 임베딩 추출 검증"),
-    "finetune": ("Fine-tuning·헤드 설계", "frozen 대비 full FT · side-adapter · 블록 확장, 분류·Cox 헤드를 바꿔 가며 한 실험"),
-    "benchmark": ("예후 예측 벤치마크", "6 FM 예후 예측 성능, 고정 벤치마크, 기준선 비교"),
-    "survival": ("생존(Cox) 모델링", "GEP · GSPP · shared-w · extscore · pseudo-cell Cox 등 생존 모델 방법"),
-    "sensitivity": ("입력 민감도 계측", "입력 성질(depth · 희소성 · 모달리티)이 임베딩을 얼마나 움직이는가"),
-    "structure": ("임베딩 구조·해부", "CKA · UMAP/t-SNE · 예후 부분공간 · 안정성 · 유전자 순위"),
-    "preprocessing": ("입력 전처리·변환", "microarray/bulk → FM 입력: PANP · zeroing · value mapping"),
-    "singlecell": ("단일세포 분석", "단일세포 클러스터링, 이식 PBMC·조직 데이터"),
-    "data": ("데이터·코호트", "GEO 조사, 다운로드, 정량 파이프라인, 코호트 구성"),
+    "fm": ("FM 구현", "FM 별 스크립트 · 이식 · 임베딩 추출 · 구현 검증"),
+    "rejection": ("장기 이식 거부반응 classifier test", "거부반응 분류기 실험"),
+    "survival": ("장기 이식 생존 예측 테스트", "이식 후 생존(graft loss) 예측 실험"),
 }
 KINDS = {"experiment": "실험", "deck": "발표 자료", "data": "데이터", "method": "방법·구현"}
 
@@ -154,8 +147,8 @@ def load() -> list[dict]:
         t["date"] = str(t.get("date", ""))[:10]
         t["updated"] = str(t["updated"])[:10] if t.get("updated") else None
         if t.get("theme") not in THEMES:
-            problems.append(f"{f.name}: theme '{t.get('theme')}' 없음 → data 로 처리")
-            t["theme"] = "data"
+            problems.append(f"{f.name}: theme '{t.get('theme')}' 없음 → 건너뜀")
+            continue
         t["kind"] = t.get("kind") if t.get("kind") in KINDS else "experiment"
         t["results"] = [str(r) for r in (t.get("results") or [])]
         t["tags"] = [str(x) for x in (t.get("tags") or [])]
@@ -273,8 +266,6 @@ def table(tasks: list[dict], up: str, here_theme: str | None = None) -> list[str
 
 def main() -> None:
     tasks = load()
-    if not tasks:
-        sys.exit("catalog/ 에 항목이 없습니다")
     if DOCS.exists():
         shutil.rmtree(DOCS)
     (DOCS / "stylesheets").mkdir(parents=True)
@@ -308,52 +299,30 @@ def main() -> None:
         ts = by_theme.get(key, [])
         d = DOCS / "themes" / key
         d.mkdir(parents=True, exist_ok=True)
-        L = [f"# {name}", "", desc, "", f"작업 {len(ts)}건 · 대표 figure {sum(len(t['placed']) for t in ts)}장 · 결과 표 {sum(len(t['tables']) for t in ts)}개", ""]
-        L += ['<div class="rf-cards">'] + [card(t, "../../", key) for t in ts] + ["</div>", ""]
+        L = [f"# {name}", "", desc, ""]
+        if ts:
+            L += [f"작업 {len(ts)}건 · 대표 figure {sum(len(t['placed']) for t in ts)}장 · 결과 표 {sum(len(t['tables']) for t in ts)}개", ""]
+            L += ['<div class="rf-cards">'] + [card(t, "../../", key) for t in ts] + ["</div>", ""]
+        else:
+            L += ["아직 항목이 없습니다.", ""]
         (d / "index.md").write_text("\n".join(L))
 
     # 홈
-    L = ["---", "hide:", "  - toc", "---", "", "# scFM 예후 연구 — 작업·결과 지도", "",
-         "작업 타이틀과 결과 figure 를 짝지어 모아 둔 곳입니다. 논문 figure 후보를 고르거나 다음 계획을 세울 때 여기서 찾습니다.", "",
-         f"작업 **{len(tasks)}건** · 대표 figure **{n_fig}장** · 결과 표 **{sum(len(t['tables']) for t in tasks)}개** · 기간 {min(t['date'] for t in tasks)} – {max(t['updated'] or t['date'] for t in tasks)}", "",
-         "[전체 타임라인](timeline.md){ .md-button .md-button--primary } [Figure 갤러리](gallery.md){ .md-button } [태그로 찾기](tags.md){ .md-button }", "",
-         "## 주제별", "", '<div class="rf-themes">']
+    L = ["---", "hide:", "  - toc", "  - navigation", "---", "", "# scFM 예후 연구 — 작업·결과 기록", "",
+         "연구하면서 한 작업과 결과물을 모아 두고 나중에 다시 찾아보는 곳입니다.", ""]
+    if tasks:
+        L += [f"작업 **{len(tasks)}건** · 대표 figure **{n_fig}장** · 결과 표 **{sum(len(t['tables']) for t in tasks)}개** · 기간 {min(t['date'] for t in tasks)} – {max(t['updated'] or t['date'] for t in tasks)}", ""]
+    L += ['<div class="rf-themes">']
     for key, (name, desc) in THEMES.items():
         ts = by_theme.get(key, [])
         L.append(f'<a class="rf-theme" href="themes/{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>작업 {len(ts)}건</em></a>')
-    L += ["</div>", "", "## 최근 작업", "", '<div class="rf-cards">'] + [card(t, "") for t in tasks[:9]] + ["</div>", ""]
+    L += ["</div>", ""]
+    if tasks:
+        L += ["## 최근 작업", "", '<div class="rf-cards">'] + [card(t, "") for t in tasks[:9]] + ["</div>", ""]
     (DOCS / "index.md").write_text("\n".join(L))
 
-    # 타임라인
-    L = ["# 전체 타임라인", "", "마지막 작업일 기준 최신순.", ""]
-    months = defaultdict(list)
-    for t in tasks:
-        months[(t["updated"] or t["date"])[:7]].append(t)
-    for m in sorted(months, reverse=True):
-        L += [f"## {m}", ""] + table(months[m], "") + [""]
-    (DOCS / "timeline.md").write_text("\n".join(L))
-
-    # 갤러리
-    L = ["---", "hide:", "  - toc", "---", "", "# Figure 갤러리", "",
-         f"대표 figure {n_fig}장. 그림을 누르면 크게 보이고, 아래 제목을 누르면 해당 작업으로 갑니다.", ""]
-    for key, (name, _) in THEMES.items():
-        ts = [t for t in by_theme.get(key, []) if t["placed"]]
-        if not ts:
-            continue
-        L += [f"## {name}", "", '<div class="rf-grid">']
-        for t in ts:
-            for fg, (full, thumb) in t["placed"]:
-                L.append(
-                    f'<figure class="rf-thumb"><a class="glightbox" href="{esc(full)}" data-gallery="g-{key}" '
-                    f'data-description="{esc(t["title"] + " — " + fg["caption"])}"><img src="{esc(thumb)}" alt="" loading="lazy"></a>'
-                    f'<figcaption><a href="themes/{key}/{t["id"]}.html">{esc(t["title"])}</a><br>{esc(fg["caption"])}</figcaption></figure>'
-                )
-        L += ["</div>", ""]
-    (DOCS / "gallery.md").write_text("\n".join(L))
-
-    (DOCS / "tags.md").write_text("# 태그로 찾기\n\n모델 · 데이터셋 · 기법 이름별 작업 목록.\n\n<!-- material/tags -->\n")
-
-    nav = [{"홈": "index.md"}, {"타임라인": "timeline.md"}, {"Figure 갤러리": "gallery.md"}, {"태그": "tags.md"}]
+    # 큰 목차는 주제 3개뿐 (타임라인 · 갤러리 · 태그 페이지는 만들지 않는다). 홈은 사이트 제목을 누르면 간다.
+    nav = []
     for key, (name, _) in THEMES.items():
         items = [f"themes/{key}/index.md"] + [{t["title"]: f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
         nav.append({name: items})

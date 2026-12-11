@@ -32,14 +32,10 @@ tables:                             # 결과 표 (선택). CSV/TSV 를 작업 �
     source: runs/…/prognosis.json   # 선택: wiki:tables 표의 원자료 위치
 ```
 
-theme 목록:
-- transfer       : array ↔ scRNA 도메인 전이·거부반응 분류 실험 (2026-05 ~ 07, 생존 모델링 이전)
-- fm             : FM 별 스크립트·이식·버그·임베딩 추출 검증
-- finetune       : fine-tuning·헤드 설계 — frozen 대비 full FT / side-adapter / 블록 확장, 분류·Cox 헤드 비교
-- benchmark      : 6 FM 예후 예측 벤치마크, 헤드 탐색, 고정 벤치마크, frozen/finetune 비교
-- survival       : 생존(Cox) 모델링 방법 — GEP/GSPP/shared-w/extscore/pseudosc_cox/ctxscalar 등
-- sensitivity    : 입력 성질 → 임베딩 민감도 계측 — inputsens, modsens, depth/sparsity, detcell, refdist, pseudo-cell 분해
-- structure      : 임베딩 구조·해부 — CKA, UMAP/t-SNE, 예후 부분공간, anatomy, 안정성(scLENS/scICE), 유전자 순위
-- preprocessing  : microarray/bulk → FM 입력 변환 — PANP, zeroing, value mapping(vmap), 전처리 사다리
-- singlecell     : 단일세포 클러스터링·이식 PBMC/조직 데이터 분석
-- data           : 데이터 수집·코호트 구성·정량 파이프라인(GEO 조사, 다운로드, STAR/kallisto)
+theme 목록 (2026-12-11 부터 3개):
+- fm         : FM 구현 — FM 별 스크립트·이식·임베딩 추출·구현 검증
+- rejection  : 장기 이식 거부반응 classifier test
+- survival   : 장기 이식 생존 예측 테스트
+
+`catalog/_parked/` — 주제를 3개로 줄이면서 빼 둔 예전 항목 145건(옛 theme 10종). 사이트에 나오지 않는다.
+다시 실으려면 theme 을 위 3개 중 하나로 고쳐 `catalog/` 로 옮긴다.
