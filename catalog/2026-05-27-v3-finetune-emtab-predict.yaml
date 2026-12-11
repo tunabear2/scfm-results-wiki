@@ -1,7 +1,7 @@
 id: 2026-05-27-v3-finetune-emtab-predict
 title: v3 finetune 실행 (none, msl 8000, 17,704 gene) + E-MTAB 예측 + v5 스크립트
 date: '2026-05-27'
-theme: transfer
+theme: finetune
 kind: experiment
 question: microarray 로 미세조정한 scGPT(v3)가 E-MTAB-12051 환자 16명의 거부를 맞히는가
 results:

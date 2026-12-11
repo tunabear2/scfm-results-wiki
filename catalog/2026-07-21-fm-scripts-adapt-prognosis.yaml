@@ -1,13 +1,14 @@
 id: 2026-07-21-fm-scripts-adapt-prognosis
 title: fm_scripts 모델별 폴더화 + 6 모델 adapt 분기 + prognosis 스크립트 + 실데이터 rejection 예측 실행
 date: '2026-07-21'
-theme: benchmark
+theme: finetune
 kind: experiment
 question: 6개 FM 을 같은 adapt+prognosis 틀로 돌리면 거부 예측 성능 순서는 어떻게 되는가
 results:
 - in-domain OOF Geneformer 0.8088 > scFoundation 0.7620 > CellPLM 0.7403 > scGPT 0.7196 > scBERT 0.5606 > CellFM 0.5096
 - 버그 4(expm1 +inf, mask, batch 1, sample-key).
 tags:
+- fine-tuning
 - 6 FM
 - Geneformer
 - scFoundation

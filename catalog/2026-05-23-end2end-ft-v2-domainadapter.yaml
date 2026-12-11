@@ -1,7 +1,7 @@
 id: 2026-05-23-end2end-ft-v2-domainadapter
 title: End-to-end FT v2 (DomainAdapter + per-fold pos_weight) — 2026-05-23~24
 date: '2026-05-23'
-theme: transfer
+theme: finetune
 kind: experiment
 question: DomainAdapter 와 fold 별 pos_weight 를 넣으면 scRNA 테스트 성능이 오르는가
 results:

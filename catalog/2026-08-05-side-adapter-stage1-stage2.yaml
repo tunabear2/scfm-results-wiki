@@ -1,0 +1,36 @@
+id: 2026-08-05-side-adapter-stage1-stage2
+title: side-adapter Stage 1 실행 + Stage 2 결과 (5개 모델)
+date: '2026-08-05'
+updated: '2026-08-10'
+theme: finetune
+kind: experiment
+question: 백본을 동결하고 side-adapter 만 학습(SC + 외부 array)하면 GSE21374 생존 예측이 frozen 보다 좋아지는가
+results:
+- 'Stage 1 코퍼스: E-MTAB-12051 SC 53,630 세포/16명 + GSE147089 array 224 (GSE36059 제거 → 재등재 누수 없음). 5/6 완료, scLong 은 10시간/epoch 라 중단'
+- 5개 모두 백본 이동 텐서 0 (설계 목표 달성). 전부 마지막 epoch 가 best — 수렴 전
+- '드리프트: 기준(cos>0.9 & kNN@10>0.7) 통과는 Geneformer·scBERT 뿐. CellFM(CKA 0.083)·scFoundation(cos 0.190)은 표현 붕괴'
+- 'pooled OOF C (선형 헤드) frozen → adapter: scGPT 0.772→0.711, Geneformer 0.813→0.839, scBERT 0.820→0.807, CellFM 0.585→0.697, scFoundation 0.821→0.841 — 어느 것도 CI 가 분리되지 않고 PCA-16 기준선(0.826)과도 겹친다'
+- '드리프트와 c-index 가 어긋난다: CellFM 은 표현이 무너졌는데 c-index 는 올랐다 (사건 30건에서 CI 폭과 같은 크기)'
+tags:
+- fine-tuning
+- side-adapter
+- continual learning
+- drift
+- Cox head
+- GSE21374
+- E-MTAB-12051
+sources:
+  doc: fm/WORKLOG.md
+  report_dir: archive/results_by_date/2026-08-05_side_adapter_stage1_stage2
+  code: scripts/run_stage1_adapter.sh
+  worklog: fm/WORKLOG 2026-08-05~10 — Stage 1 어댑터 실행 + Stage 2 결과 (5개 모델)
+tables:
+- path: wiki:tables/2026-08-05_side_adapter_pooled_oof.csv
+  source: runs/<model>/prog_emb_adapter_{frozen,adapter}_*/prognosis.json
+  caption: Cox 헤드 3종별 frozen vs side-adapter pooled OOF C (환자 단위 5×5 CV, 95% CI).
+- path: wiki:tables/2026-08-05_side_adapter_drift.csv
+  source: runs/<model>/emb_adapter/drift_report.json
+  caption: 어댑터를 붙인 임베딩과 frozen 임베딩의 차이 (GSE21374 105 샘플, 같은 프로세스·같은 토큰).
+- path: wiki:tables/2026-08-05_side_adapter_stage1.csv
+  source: runs/<model>/stage1_adapter/adapt_report.json
+  caption: 'Stage 1 side-adapter 학습 요약: 학습 파라미터 비율 0.3~0.5 %, 백본 이동 0.'

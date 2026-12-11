@@ -19,3 +19,6 @@ sources:
   code: archive/embed/eval_benchmark.py
   worklog: SESSIONS 07-20 (벤치마크); embed/WORKLOG §10
 figures: []
+tables:
+- path: archive/results_by_date/2026-07-20_fm_multidataset_benchmark/results.csv
+  caption: 데이터셋 × 모델별 임베딩 품질 지표 (dead dim, kNN 정확도, silhouette, LOGO AUROC).

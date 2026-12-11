@@ -1,0 +1,26 @@
+id: 2026-09-01-cox-head-redesign
+title: Cox 헤드 재설계 (ridge 기본 · λ nested CV · L-BFGS · Harrell + Uno 병기) + 전수조사 결함 8건
+date: '2026-09-01'
+theme: finetune
+kind: method
+question: 사건 30건 코호트에서 Cox 헤드의 규제·최적화·평가 지표를 어떻게 정해야 수치를 믿을 수 있는가
+results:
+- '새 규약: ridge 기본(StandardScaler → LinearCox), pca16_ridge, adapter64, legacy 4종. λ 는 nested CV 로만 고른다'
+- '선형 Cox + ridge 는 볼록이라 L-BFGS 로 완전 수렴시킨다: AdamW 는 300 / 3,000 / 30,000 epoch 에서 0.80716 / 0.80745 / 0.80735 로 배회, L-BFGS 는 0.80716 을 0.04초에'
+- 'Harrell C 와 Uno C(IPCW) 병기: 105명 중 75명이 검열이라 Harrell 이 낙관 편향 (실측 차 0.036)'
+- '조용한 결함 8건 수정: Breslow 동점 처리 누락(손실 0.202 오차), Uno C 가 sksurv 와 불일치(0.032 → 1e-9), --penalty fixed 최종 모델에 λ 미전달 등'
+- 'KM 기준선이 out-of-fold 가 아니었던 결함 수정: 기준선 IBS 0.1779 → 0.1793'
+- 옛 숫자를 비트 단위로 재현하지는 못한다 (0.8036 → 0.8189) — 규제 적용 방식과 조기중단 기준이 달라졌다
+tags:
+- fine-tuning
+- Cox head
+- ridge
+- nested CV
+- L-BFGS
+- Uno C
+- Harrell C
+sources:
+  doc: fm/WORKLOG.md
+  report_dir: archive/results_by_date/2026-09-01_cox_head_redesign
+  code: fm/bench.py
+  worklog: fm/WORKLOG 2026-09-01 — Cox 헤드 재설계 + 전수조사

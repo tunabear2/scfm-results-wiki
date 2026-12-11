@@ -1,7 +1,7 @@
 id: 2026-05-31-sc2array-v11-v12-finetune
 title: v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma
 date: '2026-05-31'
-theme: transfer
+theme: finetune
 kind: experiment
 question: MLM 이어학습이나 미세조정 범위를 바꾸면 sc→array 예후 전이가 좋아지는가
 results:

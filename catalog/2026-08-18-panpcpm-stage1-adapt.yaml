@@ -1,0 +1,49 @@
+id: 2026-08-18-panpcpm-stage1-adapt
+title: PANP+CPM 입력으로 side-adapter 재학습 (epoch 3배) + 하류 평가
+date: '2026-08-18'
+updated: '2026-08-26'
+theme: finetune
+kind: experiment
+question: 입력을 PANP+CPM 으로 맞추고 epoch 을 3배로 늘리면 side-adapter 가 frozen 을 이기는가
+results:
+- 기존 adapt 산출물은 전부 PANP 이전 입력이었고 12개 run 중 11개가 epoch 상한에서 끝나 있었다 → PANP+CPM array 로 adapter 모드 재학습, epoch 3배, 총 157.7 h
+- PANP CPM 은 6 모델 전부 counts 로 판정 → legacy 우회 플래그 전부 제거(스케일 게이트 6/6), adapt 와 embed 전처리 일치
+- 백본 이동 0 (6/6). 그래도 6/6 이 마지막 epoch 에서 best (수익 체감 구간)
+- '드리프트: CellFM 은 표현이 재구성됨 (linear CKA 0.158, kNN k10 0.138), 나머지 5개는 CKA 0.78 이상'
+- '하류(T1_panpcpm) paired Δ Uno C, adapter − frozen: scGPT +0.006 / Geneformer −0.003 / CellFM −0.017 / scFoundation −0.040 / scLong −0.041 / scBERT −0.048 [−0.090, −0.009] p 0.019 → 6/6 개선 없음'
+- '한계: SC : array 스텝비 238 : 1 이라 PANP array 는 adapt 스텝의 0.4 % — adapt 단계의 PANP 기여는 분리 측정하지 못한다'
+tags:
+- fine-tuning
+- side-adapter
+- PANP
+- CPM
+- drift
+- Uno C
+- GSE21374
+- 6 FM
+sources:
+  doc: reports/panpcpm_stage1/README.md
+  report_dir: reports/panpcpm_stage1
+  code: scripts/run_stage1_adapter_panpcpm.sh
+  worklog: fm/WORKLOG 2026-08-18 — Stage 1 adapt 를 PANP+CPM array 로 재실행
+figures:
+- path: results/evaluation/T1_panpcpm/figures/cindex_forest.png
+  caption: PANP+CPM 입력의 frozen · side-adapter 12 arm 과 기준선의 Uno C 포레스트. scFoundation·Geneformer frozen(0.807·0.799)이 ElasticNet-Cox(0.799)와 같은 자리이고, adapter arm 은 대체로 같은 모델의 frozen 아래에 있다.
+- path: results/evaluation/T1_panpcpm/figures/paired_delta_uno_c.png
+  caption: ElasticNet-Cox 대비 Δ Uno C (같은 부트스트랩 표본). FM arm 중 우세 0, CellFM frozen·adapter 만 열세 확정, 나머지는 CI 가 0 을 포함.
+more_figure_dirs:
+- results/evaluation/T1_panpcpm/figures
+tables:
+- path: wiki:tables/2026-08-18_panpcpm_stage1_adapt.csv
+  source: reports/panpcpm_stage1/summary.json
+  caption: Stage 1 재학습 요약 (실행 순서대로). 6/6 이 마지막 epoch 에서 best, 백본 이동 0.
+- path: wiki:tables/2026-08-18_panpcpm_drift.csv
+  source: reports/panpcpm_stage1/summary.json
+  caption: 어댑터 드리프트 (Stage 2 Cox 헤드가 받는 105×d 임베딩, frozen 대비).
+- path: wiki:tables/2026-08-18_T1_panpcpm_performance.csv
+  source: results/evaluation/T1_panpcpm/metrics/performance_summary.csv
+  caption: 'T1_panpcpm 표준 평가: arm 별 Uno C · Harrell C · iAUC · IBS, Uno C 내림차순.'
+- path: wiki:tables/2026-08-18_T1_panpcpm_delta_vs_elasticnet.csv
+  source: results/evaluation/T1_panpcpm/model_comparisons/paired_delta.csv
+  caption: ElasticNet-Cox 대비 paired Δ Uno C (부트스트랩 2000).
+  digits: 4

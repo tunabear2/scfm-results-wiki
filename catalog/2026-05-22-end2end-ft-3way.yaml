@@ -1,7 +1,7 @@
 id: 2026-05-22-end2end-ft-3way
 title: End-to-end FT 3-way (last-n=2 / none / full) — 2026-05-22~23
 date: '2026-05-22'
-theme: transfer
+theme: finetune
 kind: experiment
 question: scGPT 를 어디까지 풀어 학습해야(전부 / 마지막 2층 / 동결) array→sc 거부 분류가 좋아지는가
 results:

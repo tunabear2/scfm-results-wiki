@@ -1,0 +1,19 @@
+arm,Δ Uno C (arm − ElasticNet-Cox),95% CI,p (양측),판정
+scfoundation__prog_emb_panpcpm_frozen_ad64,+0.0120,-0.0663–0.0929,0.783,판정 불가
+geneformer_v2__prog_emb_panpcpm_frozen_ad64,+0.0111,-0.0763–0.0931,0.785,판정 불가
+geneformer_v2__prog_emb_panpcpm_adapter_ad64,+0.0080,-0.0830–0.0938,0.841,판정 불가
+mlp_cox,+0.0001,-0.0599–0.0676,0.974,판정 불가
+pca16_cox,-0.0106,-0.0676–0.0508,0.71,판정 불가
+rsf,-0.0193,-0.0858–0.0444,0.555,판정 불가
+scfoundation__prog_emb_panpcpm_adapter_ad64,-0.0279,-0.1158–0.0653,0.563,판정 불가
+scbert__prog_emb_panpcpm_frozen_ad64,-0.0297,-0.1254–0.0660,0.545,판정 불가
+scgpt__prog_emb_panpcpm_adapter_ad64,-0.0428,-0.1342–0.0527,0.36,판정 불가
+scgpt__prog_emb_panpcpm_frozen_ad64,-0.0493,-0.1467–0.0524,0.327,판정 불가
+sclong__prog_emb_panpcpm_frozen_ad64,-0.0739,-0.1786–0.0265,0.158,판정 불가
+scbert__prog_emb_panpcpm_adapter_ad64,-0.0779,-0.1880–0.0249,0.158,판정 불가
+sclong__prog_emb_panpcpm_adapter_ad64,-0.1145,-0.2431–0.0009,0.054,판정 불가
+cellfm__prog_emb_panpcpm_frozen_ad64,-0.1454,-0.2545–-0.0391,0.008,열세
+cellfm__prog_emb_panpcpm_adapter_ad64,-0.1627,-0.2749–-0.0516,0.006,열세
+clinical_cox,-0.2924,-0.4261–-0.1612,0.0,열세
+km,-0.3004,-0.3672–-0.2213,0.0,열세
+shuffle,-0.3740,-0.5039–-0.2432,0.0,열세

@@ -1,0 +1,27 @@
+id: 2026-07-30-zeroedmm-frozen-survival
+title: GSE21374 zeroedmm → 6 FM 보존 우선 전처리 + frozen 생존 결과
+date: '2026-07-30'
+theme: finetune
+kind: experiment
+question: 보존 우선 처방으로 바꾼 array 입력에서, frozen 임베딩 + 선형 Cox 헤드만으로 6 FM 이 PCA 기준선을 넘는가
+results:
+- '처방: 2^x−1 → π̂ → log1p(π̂×L′) (보존 우선). GSE21374 첫 생검 105명 / 사건 30, 환자 단위 5×5 CV'
+- 'frozen pooled OOF C: scFoundation 0.8603 / scGPT 0.8472 / Geneformer 0.8464 / scBERT 0.8421 / PCA-16 0.8151 / CellFM 0.6957 / scLong 0.6306'
+- 셔플 라벨 대조는 7개 모두 0.49~0.50
+- 이후 Cox 헤드·C-index 규약이 바뀌어(09-01 재설계, Uno C 병기) 뒤 실험의 수치와 직접 비교할 수 없다
+tags:
+- fine-tuning
+- frozen
+- linear Cox
+- zeroedmm
+- GSE21374
+- 6 FM
+sources:
+  doc: docs/GSE21374_zeroedmm_pipeline.md
+  report_dir: archive/results_by_date/2026-07-30_zeroedmm_preserve_first_frozen
+  code: scripts/run_zeroedmm.sh
+  worklog: docs/METHODS_gse21374_zeroedmm.md §9
+tables:
+- path: wiki:tables/2026-07-30_frozen_pooled_oof.csv
+  source: runs/survival/*.json
+  caption: frozen 임베딩 + 선형 Cox 의 pooled OOF C-index (PCA-16 기준선 포함), C 내림차순.

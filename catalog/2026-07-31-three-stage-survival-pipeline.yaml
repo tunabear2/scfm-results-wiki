@@ -1,0 +1,33 @@
+id: 2026-07-31-three-stage-survival-pipeline
+title: 3-Stage 생존 파이프라인 (외부 adapt → GSE21374 Cox → predict)
+date: '2026-07-31'
+theme: finetune
+kind: experiment
+question: backbone 을 외부 이식 array 코퍼스로 적응시킨 뒤 GSE21374 에서 Cox 헤드를 학습하면 frozen 보다 좋아지는가, 새 코호트 예측까지 성립하는가
+results:
+- '구성: Stage 1 = GSE36059 + GSE147089 로 continued pretraining(full FT, 데이터셋 균등 interleave) → Stage 2 = GSE21374 Cox 헤드(선형 / 병목 64 어댑터) → Stage 3 = predict'
+- '기록 수치(pooled OOF, frozen / self-adapt / stage1): scBERT 0.807/0.820/0.830, Geneformer 0.838/…, PCA16 0.826. full FT 는 scGPT 0.766→0.717, scFoundation 0.808→0.669 로 하락'
+- 'Breslow 기저위험 시프트 불일치 버그 수정: c-index 는 12개 전부 무변경, IBS 는 전 모델 개선 (scGPT 0.1679→0.1532, scBERT 0.1544→0.1304, scLong 0.1982→0.1608)'
+- GSE36059 410개 중 281개가 GSE21374 재등재(주 코호트 104/105) → 이 Stage 1 은 transductive 라 독립 추정치가 아니다
+- 최종 모델 epoch 은 train c-index 가 아니라 pooled OOF 곡선 + 1-SE 규칙으로 고른다 (train 기준이면 in-sample 0.989 vs OOF 0.787)
+tags:
+- fine-tuning
+- full FT
+- continued pretraining
+- Cox head
+- Breslow
+- GSE21374
+- GSE36059
+- 6 FM
+sources:
+  doc: fm/WORKLOG.md
+  report_dir: archive/results_by_date/2026-07-31_three_stage_survival_pipeline
+  code: scripts/run_adapted_pipeline.sh
+  worklog: fm/WORKLOG 2026-07-31 — 3-Stage 생존 파이프라인
+tables:
+- path: wiki:tables/2026-07-31_three_stage_pooled_oof.csv
+  source: runs/<model>/prog_*/prognosis.json
+  caption: 모델 × arm 의 pooled OOF C · 시간의존 AUC · IBS. 서버에 남아 있는 prognosis.json 에서 집계한 값이라 위 기록 수치와 일부 다르다.
+- path: wiki:tables/2026-07-31_stage1_external_adapt.csv
+  source: runs/<model>/stage1_external/adapt_report.json
+  caption: Stage 1 외부 코퍼스 full FT 의 학습 설정과 best epoch. 6개 중 4개가 마지막 epoch 에서 best.

@@ -17,3 +17,15 @@ sources:
   code: scripts/analysis/valuediff_scgpt_trunc
   worklog: "2026-11-26 — ValueDiff 식 유전자 토큰 선택이 scGPT 절단에서 무작위/발현상위보다 나은가 (결론: 아니다)"
 figures: []
+tables:
+- path: work/valuediff_scgpt_trunc/summary_arms.csv
+  digits: 5
+  columns:
+  - arm
+  - cls_cos_med_trunc
+  - one_minus_cos_med_trunc
+  - knn_ret_mean_trunc
+  - ctx_cka_deb_med_trunc
+  - ctx_gene_cos_med_trunc
+  - ctx_cka_pooled
+  caption: '절단 arm 별 요약 (절단된 세포 기준): CLS cos, kNN 유지율, gene_ctx debiased CKA.'

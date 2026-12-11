@@ -1,7 +1,7 @@
 id: 2026-07-01-sc2sc-aggregation-3way
 title: sc→sc 집계단위 3-way (cell / MEAN / MIL, 25환자, 5 seeds)
 date: '2026-07-01'
-theme: transfer
+theme: finetune
 kind: experiment
 question: sc→sc 에서 세포 단위 · 평균 풀링 · MIL 중 어느 집계 단위가 좋은가
 results:
@@ -9,6 +9,7 @@ results:
 - CI 겹침
 - 누수·교란 결함 공통.
 tags:
+- fine-tuning
 - sc→sc
 - 집계 단위
 - MIL

@@ -1,0 +1,25 @@
+모델,Cox 헤드,frozen pooled OOF C,블록 확장 pooled OOF C,차 (확장 − frozen)
+scGPT,ridge (기본),0.778,0.789,+0.011
+scGPT,PCA16 + ridge,0.793,0.768,-0.024
+scGPT,어댑터 64,0.774,0.767,-0.007
+scGPT,legacy (고정 λ + 조기중단),0.808,0.800,-0.009
+Geneformer,ridge (기본),0.806,0.800,-0.006
+Geneformer,PCA16 + ridge,0.832,0.784,-0.048
+Geneformer,어댑터 64,0.823,0.783,-0.040
+Geneformer,legacy (고정 λ + 조기중단),0.803,0.806,+0.003
+scBERT,ridge (기본),0.780,0.760,-0.020
+scBERT,PCA16 + ridge,0.791,0.767,-0.024
+scBERT,어댑터 64,0.775,0.724,-0.052
+scBERT,legacy (고정 λ + 조기중단),0.804,0.750,-0.053
+scFoundation,ridge (기본),0.782,0.779,-0.003
+scFoundation,PCA16 + ridge,0.815,0.819,+0.004
+scFoundation,어댑터 64,0.821,0.799,-0.022
+scFoundation,legacy (고정 λ + 조기중단),0.791,0.814,+0.023
+scLong,ridge (기본),0.760,0.706,-0.054
+scLong,PCA16 + ridge,0.756,0.695,-0.061
+scLong,어댑터 64,0.633,0.628,-0.005
+scLong,legacy (고정 λ + 조기중단),0.688,0.688,+0.000
+CellFM,ridge (기본),0.653,0.679,+0.026
+CellFM,PCA16 + ridge,0.689,0.687,-0.002
+CellFM,어댑터 64,0.644,0.697,+0.054
+CellFM,legacy (고정 λ + 조기중단),0.602,0.610,+0.008

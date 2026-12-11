@@ -2,7 +2,7 @@ id: 2026-09-29-fm-head-search-c105
 title: 'FM 임베딩 × Cox 헤드 탐색: C105 PANP 발현 ridge 기준선 넘기'
 date: 2026-09-29
 updated: 2026-09-30
-theme: benchmark
+theme: finetune
 kind: experiment
 question: C105 에서 6 FM 임베딩(frozen, block-expansion) 위 Cox 헤드를 어떻게 조절하면 같은 샘플의 PANP 발현 ridge Cox 를 넘는가
 results:
@@ -12,6 +12,7 @@ results:
 - '기전: scFoundation 예후 축이 PC6(분산 4.3 %, |z| 4.7) 저분산 자리 → 절단 + 백색화가 해법. 같은 헤드를 발현에 걸면 안 오름(panp pcaw8 0.80)'
 - '한계: late153 3 seed 에서 Δ +0.00~+0.02(CI 0 포함), main105→Minnesota48 전이 0.813 vs 0.815 → 분할 재표집엔 견디나 표본 교체엔 안 견딤. "FM > 발현" 일반화 불가'
 tags:
+- fine-tuning
 - head search
 - scFoundation
 - PCA whitening

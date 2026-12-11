@@ -1,7 +1,7 @@
 id: 2026-05-31-sc2array-v2-3way
 title: v2 encoder-mode 3-way 실행 (sc→array)
 date: '2026-05-31'
-theme: transfer
+theme: finetune
 kind: experiment
 question: sc→array 전이에서 encoder 를 풀수록(full/last_n/freeze) 외부 성능이 오르는가
 results:

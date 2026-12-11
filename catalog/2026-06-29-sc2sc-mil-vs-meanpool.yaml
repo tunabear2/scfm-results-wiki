@@ -1,13 +1,14 @@
 id: 2026-06-29-sc2sc-mil-vs-meanpool
 title: sc→sc Attention-MIL vs Mean-pool (prognosis_sc_mil.py) + 발표 초안 11 슬라이드
 date: '2026-06-29'
-theme: transfer
+theme: finetune
 kind: experiment
 question: sc→sc 환자 분류에서 Attention-MIL 이 평균 풀링보다 나은가
 results:
 - MIL 0.724±0.028 vs MEAN 0.754±0.064
 - 결함 2(GSE195719 누수, NR 13명 중 12명 E_MTAB 교란).
 tags:
+- fine-tuning
 - sc→sc
 - MIL
 - mean pooling

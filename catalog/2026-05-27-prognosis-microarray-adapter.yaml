@@ -1,7 +1,7 @@
 id: 2026-05-27-prognosis-microarray-adapter
 title: prognosis_microarray_adapter.py 작성 (이후 prognosis 계열 엔진)
 date: '2026-05-27'
-theme: transfer
+theme: finetune
 kind: method
 question: 동결 scGPT 위에 microarray→SC 어댑터와 예후 헤드만 학습하는 엔진을 어떻게 구성하는가
 results:
@@ -9,6 +9,7 @@ results:
 - 학습 파라미터 396,802(0.78 %)
 - finetune/predict-bulk/predict-cell.
 tags:
+- fine-tuning
 - scGPT
 - adapter
 - PrognosisHead

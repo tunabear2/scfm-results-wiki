@@ -1,12 +1,13 @@
 id: 2026-06-02-attention-pooling-readout
 title: Attention-pooling readout 변형 (prognosis_microarray_attnpool.py)
 date: '2026-06-02'
-theme: transfer
+theme: finetune
 kind: experiment
 question: CLS 대신 attention pooling readout 을 쓰면 교차 도메인 성능이 오르는가
 results:
 - in-domain OOF 0.7457 → 0.7701(↑) but cross-domain SC 0.667 → 0.562(↓) → 파라미터 없는 CLS 가 robust.
 tags:
+- fine-tuning
 - scGPT
 - attention pooling
 - readout

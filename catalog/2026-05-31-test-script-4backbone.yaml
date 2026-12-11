@@ -1,7 +1,7 @@
 id: 2026-05-31-test-script-4backbone
 title: test_script 4 backbone 정비 + 실학습 (sc 16샘플 → microarray 627)
 date: '2026-05-31'
-theme: transfer
+theme: finetune
 kind: experiment
 question: frozen / MIL / finetune / MIL+finetune 네 구성 중 sc 16샘플 → microarray 627 전이가 되는 것이 있는가
 results:

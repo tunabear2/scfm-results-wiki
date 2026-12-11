@@ -16,3 +16,18 @@ sources:
   report_dir: reports/ctxscalar_cox
   code: scripts/analysis/ctxscalar_cox
 figures: []
+tables:
+- path: reports/ctxscalar_cox/results.csv
+  columns:
+  - input
+  - model
+  - arm
+  - n
+  - d
+  - uno_rep_mean
+  - uno_rep_sd
+  - harrell_fold_mean
+  - uno_pooled_oof
+  - uno_pooled_ci_lo
+  - uno_pooled_ci_hi
+  caption: 입력 × 모델 × arm 별 반복 CV C-index 요약 (Uno 반복 평균·SD, Harrell 폴드 평균, pooled OOF Uno 와 CI).

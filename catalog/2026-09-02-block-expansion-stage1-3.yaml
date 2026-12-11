@@ -1,0 +1,45 @@
+id: 2026-09-02-block-expansion-stage1-3
+title: '블록 확장 Stage 1~3 완주: 유의한 개선 없음 (6 모델 × 60 run)'
+date: '2026-09-02'
+theme: finetune
+kind: experiment
+question: 블록 확장으로 적응시킨 6 FM 이 frozen 과 ElasticNet-Cox 를 이기는가
+results:
+- 블록 확장을 6 모델에 적용해 Stage 1(adapt 146.7 h) → 2(embed + Cox) → 3(표준 평가) 완주. 백본 이동 0
+- 'Stage 3 Uno C: elasticnet_cox 0.799 > mlp_cox 0.795 > Geneformer[확장] 0.791 > pca16_cox 0.785 > scGPT[확장] 0.779 … CellFM[확장] 0.671 / CellFM[frozen] 0.636. shuffle 0.421, km 0.500 (누수 없음)'
+- 'FM 12 arm vs ElasticNet-Cox (부트스트랩 2000): 우세 0 / 판정 불가 9 / 열세 3 (CellFM 2, scLong 확장). 가장 가까운 Geneformer[확장] 이 Δ −0.0052 [−0.0772, +0.0690]'
+- 블록 확장이 frozen 을 유의하게 이긴 모델 0/6. SSL 손실 개선은 c-index 로 이어지지 않는다 (CellFM val loss −77.7 % 인데 열세)
+- 'gate 크기·드리프트로는 하류 성능이 예측되지 않는다: scLong 은 CKA 0.99996 인데 ridge Δ −0.054(최악), Geneformer 는 CKA 0.365 인데 −0.006'
+- per-block 어댑터(0/6) · 블록 확장(0/6) · Cox 헤드 재설계(순위 불변) 세 시도가 같은 자리 — Uno C 0.75~0.80, CI ±0.07~0.09. 남은 설명은 사건 30건이라는 표본 천장
+tags:
+- fine-tuning
+- block expansion
+- ridge Cox
+- Uno C
+- ElasticNet-Cox
+- drift
+- GSE21374
+- 6 FM
+sources:
+  doc: fm/WORKLOG.md
+  report_dir: results/evaluation/T1_expand
+  code: scripts/run_stage1_expand_panpcpm.sh
+  worklog: fm/WORKLOG 2026-09-02 — 블록 확장 Stage 1~3 완주
+figures:
+- path: docs/figures/ft_tests/cindex_forest_09_block_expand.png
+  caption: '블록 확장 적응 arm 6개의 Uno C: Geneformer 0.791 > scGPT 0.779 > scFoundation 0.751 > scBERT 0.746 > scLong 0.701 > CellFM 0.671. CI 가 서로 넓게 겹친다.'
+- path: results/evaluation/T1_expand/figures/cindex_forest.png
+  caption: T1_expand 전체 포레스트 (현행판 — 09-03 이후 추가된 GEP·앙상블 arm 포함). 블록 확장 12 arm 은 'prog_emb_expand_*' 행으로, 전부 ElasticNet-Cox 의 CI 띠 안이거나 그 아래다.
+tables:
+- path: wiki:tables/2026-09-02_T1_expand_performance.csv
+  source: results/evaluation/T1_expand/metrics/performance_summary.csv
+  caption: Stage 3 표준 평가 중 블록 확장 12 arm(frozen · 확장, ridge 헤드)과 기준선만 추림. Uno C 내림차순.
+- path: wiki:tables/2026-09-02_block_expansion_heads.csv
+  source: runs/<model>/prog_emb_expand_{frozen,adapter}_*/prognosis.json
+  caption: Cox 헤드 4종별 frozen vs 블록 확장. prognosis.json 자체 pooled OOF C 라서 위 표의 Uno C 와 값이 다르다.
+- path: wiki:tables/2026-09-02_block_expansion_stage1.csv
+  source: runs/<model>/stage1_expand_panpcpm/adapt_report.json
+  caption: Stage 1 블록 확장 adapt 요약. val loss 변화는 첫 epoch 대비 best. Geneformer·CellFM 은 마지막 epoch 에서 best (상한).
+- path: wiki:tables/2026-09-02_block_expansion_drift.csv
+  source: runs/<model>/emb_expand/drift_report.json
+  caption: 블록 확장 임베딩의 frozen 대비 드리프트 (GSE21374 105 샘플).

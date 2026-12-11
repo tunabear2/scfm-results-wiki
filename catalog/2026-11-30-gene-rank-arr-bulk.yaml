@@ -16,3 +16,8 @@ sources:
   code: scripts/analysis/gene_rank_arr_bulk
   worklog: "2026-11-30 — gene_ctx 상위 유전자의 성격: 마이크로어레이·bulk × 6 FM"
 figures: []
+tables:
+- path: work/gene_rank_arr_bulk/results/A_expression_confound.csv
+  caption: A. 유전자 순위 기준(S1~S3)과 발현량의 상관 — 데이터셋 × 모델.
+- path: work/gene_rank_arr_bulk/results/H_s3label_vs_DE.csv
+  caption: H. S3(label) 상위 유전자와 차등발현(DE) 상위 유전자의 겹침.

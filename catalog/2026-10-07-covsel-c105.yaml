@@ -23,3 +23,10 @@ sources:
   code: scripts/analysis/covsel_experiment.py
   worklog: 2026-09-30 — C105 예후 부분공간 4단계 ((10-07) 공변량 선택 실험)
 figures: []
+tables:
+- path: reports/umap_tsne_c105/covsel/tables/cv_results.csv
+  caption: 공변량 선택 arm 별 C105 내부 CV 결과와 all_genes · panp_pca100 대비 차.
+- path: reports/umap_tsne_c105/covsel/tables/transfer.csv
+  caption: 'main105 에서 적합한 모델의 전이: Minnesota 48 Harrell C 와 외부 거부반응 AUROC.'
+- path: reports/umap_tsne_c105/covsel/tables/transfer_external.csv
+  caption: 외부 거부반응 코호트별 AUROC.

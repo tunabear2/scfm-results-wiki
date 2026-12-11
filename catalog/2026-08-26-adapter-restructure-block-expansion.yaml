@@ -1,0 +1,24 @@
+id: 2026-08-26-adapter-restructure-block-expansion
+title: per-block side-adapter 주입 제거 + 블록 확장(LLaMA Pro 식) 구현
+date: '2026-08-26'
+theme: finetune
+kind: method
+question: per-block side-adapter 가 6/6 에서 이득이 없었을 때, 적응 구조를 어떻게 바꿀 것인가
+results:
+- 'per-block side-adapter 주입 제거: PANP+CPM 재학습에서 6/6 모델이 frozen 대비 하류 Uno C 를 개선하지 못했고, 블록이 가장 많은 CellFM(40개)은 표현이 붕괴 (linear CKA 0.158)'
+- '블록 확장 구현: 마지막 백본 블록의 복제본을 readout 직전에 쌓는다. out = x + gate·(Copy(x) − x), gate = 0 이면 6 모델 모두 비트 단위 항등'
+- post-LN 모델(scGPT · Geneformer · scFoundation encoder)과 CellFM 은 zero-init 만으로는 항등이 아니라서 게이트 보간으로 통째로 감쌌다
+- '구현 중 잡은 조용한 실패 2종: deepcopy 가 requires_grad=False 를 물려받아 gate 1개만 학습 / gate 가 CPU 에 생성'
+- '규모(scGPT 실측): 백본 50,805,249 / 복제 블록 full 1,577,985 (3.11 %). selftest 244개 통과'
+tags:
+- fine-tuning
+- block expansion
+- LLaMA Pro
+- side-adapter
+- gate
+- 6 FM
+sources:
+  doc: fm/WORKLOG.md
+  report_dir: archive/results_by_date/2026-08-26_adapter_restructure_block_expansion
+  code: fm
+  worklog: fm/WORKLOG 2026-08-26 (2) — 블록 확장(block expansion) 구현, 6파일

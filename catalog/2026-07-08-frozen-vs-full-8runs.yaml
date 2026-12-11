@@ -1,7 +1,7 @@
 id: 2026-07-08-frozen-vs-full-8runs
 title: Frozen vs Full 8런 매트릭스 구축·결과 (07-08~09) + 후속 전 cell·zeroed cross (07-13~19)
 date: '2026-07-08'
-theme: transfer
+theme: finetune
 kind: experiment
 question: 백본 동결과 전체 미세조정 중 어느 쪽이 도메인 안 · 도메인 사이에서 유리한가
 results:

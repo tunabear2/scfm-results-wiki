@@ -11,6 +11,7 @@ results:
 - "같은 입력(PANP CPM log1p)·같은 ridge 헤드: Geneformer-v2 CLS 0.791 / GEP 0.805, CellFM 0.671 / 0.758, scFoundation 0.751 / 0.768, scGPT 0.779 / 0.745, scBERT 0.746 / 0.709, scLong 0.701 / 0.704"
 - "09-03 의 \"0 이 찍힌 행렬에서 GEP 붕괴(0.847→0.576)\"는 ridge 헤드에선 재현되지 않음 — 붕괴는 PCA(k) 절단이 0-비율 축을 앞 성분으로 잡는 데서 왔다는 해석"
 tags:
+- fine-tuning
 - GEP
 - Adapted CLS
 - risk108

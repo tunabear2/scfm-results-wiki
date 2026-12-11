@@ -1,0 +1,38 @@
+id: 2026-09-09-finetune-trials-7-8-9-forest
+title: fine-tuning 시험 7·8·9 C-index 포레스트 (full adapt · side-adapter · 블록 확장)
+date: '2026-09-09'
+theme: finetune
+kind: experiment
+question: fine-tuning 시험 세 번(7 full adapt · 8 side-adapter · 9 블록 확장)을 같은 형식으로 나란히 보면 어떤가
+results:
+- '7번 full adapt (T1_fulladapt 신설) Uno C, frozen → full: scGPT 0.734→0.696, scFoundation 0.779→0.630, Geneformer 0.807→0.766, scBERT 0.827→0.812, CellFM 0.597→0.716, scLong 0.638→0.689'
+- '세 방식 통합(18 arm, full / side / block): Geneformer 0.766 / 0.794 / 0.791, scBERT 0.812 / 0.707 / 0.746, scGPT 0.696 / 0.752 / 0.779, scFoundation 0.630 / 0.771 / 0.751 — 모델마다 최선 방식이 다르고 CI 가 넓게 겹친다'
+- '주의: 7번은 transductive(Stage 1 코퍼스에 평가 코호트 104/105 재등재)이고, scGPT 는 7·8번이 구 readout(-2, L2 없음), 9번만 신 readout → 세 그림의 scGPT 를 가로로 잇지 말 것'
+- '7번 수치가 07-31 표(prognosis.json 자체 pooled OOF)와 다른 이유: bench 가 Uno C 를 다시 계산하고, frozen 짝을 08-04 재실행분(prog_frozen_std_ad64)으로 골랐다'
+tags:
+- fine-tuning
+- full FT
+- side-adapter
+- block expansion
+- forest plot
+- Uno C
+- GSE21374
+- 6 FM
+sources:
+  doc: fm/WORKLOG.md
+  report_dir: docs/figures/ft_tests
+  code: fm/bench.py
+  worklog: fm/WORKLOG 2026-09-09 — fine-tuning 시험 7·8·9 의 C-index 포레스트
+figures:
+- path: docs/figures/ft_tests/cindex_forest_07_08_09_combined.png
+  caption: '통합판 18 arm: 모델별로 full · side_adapter · block_adapter 를 묶어 배치 (모델 순서 = 세 시험 평균 Uno C 내림차순). 어느 모델에서도 세 방식의 CI 가 분리되지 않는다.'
+- path: docs/figures/ft_tests/cindex_forest_07_full_adapt.png
+  caption: '7번 full adapt 6 arm: scBERT 0.812 > Geneformer 0.766 > CellFM 0.716 > scGPT 0.696 > scLong 0.689 > scFoundation 0.630.'
+- path: docs/figures/ft_tests/cindex_forest_08_side_adapter.png
+  caption: '8번 side-adapter 6 arm: Geneformer 0.794 > scFoundation 0.771 > scGPT 0.752 > scBERT 0.707 > scLong 0.673 > CellFM 0.630.'
+- path: docs/figures/ft_tests/cindex_forest_09_block_expand.png
+  caption: '9번 블록 확장 6 arm: Geneformer 0.791 > scGPT 0.779 > scFoundation 0.751 > scBERT 0.746 > scLong 0.701 > CellFM 0.671.'
+tables:
+- path: wiki:tables/2026-09-09_T1_fulladapt_performance.csv
+  source: results/evaluation/T1_fulladapt/metrics/performance_summary.csv
+  caption: '7번 full adapt 평가(T1_fulladapt): 모델별 frozen vs full adapt 의 Uno C · Harrell C · iAUC · IBS.'

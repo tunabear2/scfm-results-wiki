@@ -11,6 +11,7 @@ results:
 - "모델 간: scFoundation↔Geneformer 0.909, scGPT↔Geneformer 0.849; scLong 은 어느 FM(최대 0.383)보다 PCA16(0.600)에 가깝다; 평균벡터가 에너지의 99.99%(CellFM)"
 - "event 라벨 KTA: Geneformer 0.143 > PCA16 0.108 > scFoundation 0.106 > scBERT 0.093 > scGPT 0.077 > scLong 0.059 > CellFM 0.024(유일한 비유의) — PCA16 기준선이 6 FM 중 4개보다 높다"
 tags:
+- fine-tuning
 - CKA
 - debiased HSIC
 - adapter

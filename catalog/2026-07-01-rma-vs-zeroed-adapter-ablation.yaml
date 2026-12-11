@@ -8,6 +8,7 @@ results:
 - E-MTAB zeroed/rmaonly kidney2 0.729/0.458
 - --no-adapter zeroed 0.729→0.771 → 어댑터 제거가 전이 개선.
 tags:
+- fine-tuning
 - zeroing
 - RMA
 - adapter ablation
