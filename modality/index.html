@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://tunabear2.github.io/scfm-results-wiki/modality/index.html">
       
       
-        <link rel="prev" href="../themes/survival/cox.html">
+        <link rel="prev" href="../themes/survival/2026-12-03-pseudosc-cox.html">
       
       
         <link rel="next" href="microarray.html">
@@ -606,6 +606,8 @@
       
         
       
+        
+      
     
     
     
@@ -673,6 +675,34 @@
     
   
     Cox 생존 예측 테스트 코드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes/survival/2026-12-03-pseudosc-cox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12-03 raw vs pseudo-cell Cox C-index
   
 
     
@@ -907,8 +937,8 @@
 <h1 id="_1">모달리티<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
 <p>Microarray · Bulk · Single-cell 별 전처리 순서와 코드. 코드는 접혀 있고, 파일 이름을 누르면 펼쳐집니다.</p>
 <div class="rf-themes">
-<a class="rf-theme" href="microarray.html"><strong>Microarray</strong><span>CEL 파일에서 시작해 FM 에 넣는 정수 행렬까지. 현행 규약(v2, 2026-10-14)은 log2 RMA → PANP 0 집합 → 2^x → π̂ → round(π̂ × 1e7).</span><em>코드 9개</em></a>
-<a class="rf-theme" href="bulk.html"><strong>Bulk</strong><span>bulk RNA-seq 은 .sra 에서 다시 정량해 유전자별 raw 정수 카운트를 만들고, 그 값을 그대로 FM 입력으로 쓴다.</span><em>코드 9개</em></a>
+<a class="rf-theme" href="microarray.html"><strong>Microarray</strong><span>CEL 파일에서 시작해 FM 에 넣는 정수 행렬까지. 현행 규약(v2, 2026-10-14)은 log2 RMA → PANP 0 집합 → 2^x → π̂ → round(π̂ × 1e7).</span><em>코드 11개</em></a>
+<a class="rf-theme" href="bulk.html"><strong>Bulk</strong><span>bulk RNA-seq 은 .sra 에서 다시 정량해 유전자별 raw 정수 카운트를 만들고, 그 값을 그대로 FM 입력으로 쓴다.</span><em>코드 11개</em></a>
 <a class="rf-theme" href="singlecell.html"><strong>Single-cell</strong><span>단일세포는 raw UMI 카운트를 그대로 FM 입력으로 쓴다. 전처리는 카운트 행렬을 h5ad 로 만들고, cell QC 를 하고, symbol · Ensembl 축 두 벌을 맞추는 일이다.</span><em>코드 14개</em></a>
 </div>
 
