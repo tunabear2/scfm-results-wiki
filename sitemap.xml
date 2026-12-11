@@ -2,394 +2,666 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/gallery.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/tags.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/timeline.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-20-fm-multidataset-benchmark.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-21-fm-scripts-adapt-prognosis.html</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-27-fm-adapt-continued-pretraining.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-27-fm-backbone-vendoring-equivalence.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-27-fm-independent-impl.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-08-04-fm-continual-learning-side-adapter.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-08-14-vmap-e2e.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-08-27-reporting-guide-calibration.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-09-02-km-panel-gse21374.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-09-09-forest-elasticnet-baselines.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-09-15-panel-cls.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-09-29-fm-head-search-c105.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-11-13-fixed-bench-6fm.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-11-26-paper-dir-fig1.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-06-10-kidney-geo-manifest.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-06-14-kidney-microarray-24-rma.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-06-15-nr-rejection-labeling-19.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-06-17-pbmc-blood-gse17.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-06-30-kpmp-negative-control.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-07-14-snakemake-pipeline.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-07-20-promad-kidney-full.html</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-07-28-tte-data-index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-08-05-data-overview-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-08-05-promad-geo-recollection.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-08-27-public-survival-datasets-survey.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-10-15-embedding-archives.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-10-21-embed-timing.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-10-21-subsample-v1.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-11-26-transplant-pbmc-public-data.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-11-30-geo-kidney-tx-survey-list.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-11-30-gse112927-data-requant.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-12-01-gse112927-embed-6fm.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-07-07-fm-strategy-deck.html</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-08-19-zero-handling-nonzero-mapping-slides.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-09-10-conference-poster.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-09-29-readout-transition-slide.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-08-prognosis-summary-timeline-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-12-snu-lecture-fm-history.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-12-u0-svd-explainer.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-19-journal-club-denadel2026.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-20-annual-report-ku.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-21-labmeeting-modality-diversity.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-25-professor-briefing-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-26-professor-briefing.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-28-lab-seminar-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-10-29-snu-seminar-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-11-11-atw2026-part2-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/decks/2026-12-01-depth-scalar-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/fm/index.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/fm/2026-07-03-geneformer-v2-pipeline.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/fm/2026-07-20-cellfm-torch-port.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/fm/2026-07-20-fm-embedding-scripts-7.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/fm/2026-07-20-scgpt-flashattn-bug.html</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-05-14-gse147089-rma-fix.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-05-20-data-preprocess-audit.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-05-21-bin-values-gene-filter.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-05-26-scgpt-training-data-h5ad.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-05-28-distribution-viz-minmax.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-06-22-minmax-merge6-platform-map.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-07-01-rma-vs-zeroed-adapter-ablation.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-07-05-geneformer-raw-vs-zeroed.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-07-06-scgpt-raw-vs-zeroed.html</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-07-28-gse21374-gene-axis-zeroed-log2.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-08-12-pseudobulk-vs-bulk.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-08-13-vmap-value-mapping.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-08-14-gqmap-gene-rank-shift.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-08-14-vmap-refcmp-gse147089.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-09-14-prep-ladder-scgpt.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-10-13-array-fm-input-convention.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/preprocessing/2026-10-28-ctxladder.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-09-21-rankscale-ctx-cka.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-10-08-inputsens-6fm.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-10-13-modsens-6fm.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-10-27-pseudocell-deconv.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-11-26-valuediff-scgpt-trunc.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-11-30-ctx-ruler.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-11-30-depth-vs-sparsity.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-12-01-detcell.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/sensitivity/2026-12-02-refdist.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/singlecell/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/singlecell/2026-11-10-sc-cluster-emtab-kpmp.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-15-cka-embedding-variants.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-16-cka-testsets.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-21-domain-ctx-cka.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-21-embedding-anatomy-c105.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-21-ft-genectx-cka.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-22-cellfm-ctx-static.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-28-umap-tsne-c105.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-09-30-prognostic-subspace-c105.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-10-01-pc-axis-deck.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-11-24-sc-stability-sclens-scice.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-11-30-gene-rank-arr-bulk.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/structure/2026-12-01-gse112927-cluster.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/index.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-07-22-m0-m1-survival-engine.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-03-fixed-event-gep-ensemble.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-05-genecox-fm-prior.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-07-ctxgene-cox-scbert.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-07-forest-adapted-cls-vs-gep.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-08-gep-vs-shared-w.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-10-gspp.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-14-ctxgep.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-14-gspp-ext.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-15-extscore.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-21-ctxpc-upper.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-21-gspp-ext-learning-curve.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-22-gspp-rankr.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-28-gspp-ext-bfit.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-09-29-gspp-ext-value-weight.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-10-07-covsel-c105.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-12-03-pseudosc-cox.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/survival/2026-12-08-ctxscalar-cox.html</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/index.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-04-scgpt-binary-classification-v1.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-14-fewshot-rejection-head.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-18-benchmark-v2-v5-p60.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-18-domain-shift-7steps.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-18-transformer-dann-augmil.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-20-p60-pipeline.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-22-end2end-ft-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-23-end2end-ft-v2-domainadapter.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-24-domain-transfer-py.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-27-prognosis-microarray-adapter.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-27-v3-finetune-emtab-predict.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-29-sc-to-microarray-v1-v2.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-prognosis-final-archive.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-goal-exp1-18.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v11-v12-finetune.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v2-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v3-benchmark912.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v4-genespace.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v5-readout.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v6-v8-signature.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v9-v10-pure-embedding.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-test-script-4backbone.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-01-adapter8000-predictcell-qc.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-01-emtab-cell-qc.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-01-negative-control-gse39582.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-02-attention-pooling-readout.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-02-kidney-vs-human-backbone.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-02-mc-dropout-sweep.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-10-adapter8000-kidney-sc5-run1-run2.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-16-predictcell-combined25.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-19-union19-logo-intersect18.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-20-batch-adapter-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-23-merged7-to-sc6-predictcell.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-24-msl-1200-to-8000.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-24-pbmc-bc-backbone-gse190329.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-25-four-way-matrix-m1-m4.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-25-sc-to-sc-pooled-balanced.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-29-sc2sc-mil-vs-meanpool.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-01-sc2sc-aggregation-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-02-sc25-frozen-nested-lopo.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-03-adapter-retrybest.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-05-best-micro2sc-3factors.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-08-frozen-vs-full-8runs.html</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>
