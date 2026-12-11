@@ -968,7 +968,6 @@
 <h2 id="1-h5ad-e-mtab-12051">1. 카운트 행렬 → h5ad (E-MTAB-12051)<a class="headerlink" href="#1-h5ad-e-mtab-12051" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>convert_to_h5ad.py — raw counts CSV + SDRF → cell 단위 h5ad (68줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/emtab/convert_to_h5ad.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
@@ -1042,7 +1041,6 @@
 <h2 id="2-cell-qc">2. cell QC<a class="headerlink" href="#2-cell-qc" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>build_sc_qc.py — QC 통과 cell 전부 + 환자당 250 cell 부표본 (25줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/analysis/fixed_bench/build_sc_qc.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="o">,</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span><span class="o">,</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1072,29 +1070,8 @@
 </details>
 <h2 id="3-symbol-ensembl">3. symbol · Ensembl 두 벌 + 환자 균등 서브샘플<a class="headerlink" href="#3-symbol-ensembl" title="Permanent link">¶</a></h2>
 <details class="example">
-<summary>build_adapt_corpus.py — 어댑터 이어학습용 코퍼스 (162줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/emtab/build_adapt_corpus.py</code></p><p></p>
+<summary>build_adapt_corpus.py — 어댑터 이어학습용 코퍼스 (142줄)</summary>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
-<span class="sd">"""E-MTAB-12051 (이식 신장 생검 scRNA-seq) -&gt; side-adapter 이어학습용 코퍼스.</span>
-
-<span class="sd">왜 필요한가</span>
-<span class="sd">-----------</span>
-<span class="sd">Stage 1 어댑터 이어학습의 SC 축은 E-MTAB-12051 이 유일한 **이식 환자** 단일세포</span>
-<span class="sd">데이터다. 그런데 원본 h5ad 는 HGNC symbol 축뿐이라 Ensembl 축을 요구하는</span>
-<span class="sd">**Geneformer / scLong 이 그대로 쓸 수 없다**. 나머지 데이터셋이 이미 따르고 있는</span>
-<span class="sd">"symbol 축 + Ensembl 축 두 벌" 규약(`docs/METHODS_gse21374_zeroedmm.md`)에 맞춘다.</span>
-
-<span class="sd">동시에 53,630 cell 전량은 6개 모델 x 여러 epoch 에 과하다. **환자 단위로 균등</span>
-<span class="sd">서브샘플**해 큰 환자가 gradient 를 독점하지 않게 한다 (`fm/*.py` 의 데이터셋 간</span>
-<span class="sd">균등 interleave 와 같은 취지를 환자 축에서 한 번 더 적용).</span>
-
-<span class="sd">값은 **손대지 않는다** — raw counts 그대로 저장한다. 정규화 규약은 모델마다</span>
-<span class="sd">다르고 `fm/*.py` 가 각자 결정한다 (`--normalize` / `--expm1` / `--pre-normalized`).</span>
-
-<span class="sd">사용:</span>
-<span class="sd">    conda activate dw_scpp</span>
-<span class="sd">    python scripts/preprocess/emtab/build_adapt_corpus.py</span>
-<span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
@@ -1241,7 +1218,6 @@
 <h2 id="pseudobulk">pseudobulk (환자 단위 합산)<a class="headerlink" href="#pseudobulk" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>make_pseudobulk.py — 샘플 단위 raw count 합산 (45줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/emtab/make_pseudobulk.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -1291,7 +1267,6 @@
 </details>
 <details class="example">
 <summary>preprocess_pseudobulk.py — 유전자 필터 · CPM · log2(x+1) (38줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/emtab/preprocess_pseudobulk.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -1336,7 +1311,6 @@
 <p>kallisto | bustools 유전자 행렬 → emptyDrops 로 세포 선별 → HTO 카운트 → 세 방법(HTODemux · MULTIseqDemux · hashedDrops) 합의 singlet 만 남긴다.</p>
 <details class="example">
 <summary>run_kallisto_bus_merged_prjeb60962.sh — A+B fastq 를 합쳐 kallisto bus (22줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/run_kallisto_bus_merged_prjeb60962.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-u
@@ -1363,7 +1337,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">lib</span>
 </details>
 <details class="example">
 <summary>emptydrops_prjeb60962.R — emptyDrops 세포 선별 (13줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/emptydrops_prjeb60962.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">Matrix</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">DropletUtils</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">data.table</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">jsonlite</span><span class="p">)})</span>
@@ -1381,7 +1354,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">lib</span>
 </details>
 <details class="example">
 <summary>count_hto.py — HTO FASTQ → cell × HTO UMI 카운트 (66줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/count_hto.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="o">,</span><span class="w"> </span><span class="nn">gzip</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
@@ -1452,7 +1424,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">lib</span>
 </details>
 <details class="example">
 <summary>run_hto_merged_prjeb60962.sh — HTO A+B 합쳐 카운트 (14줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/run_hto_merged_prjeb60962.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-u<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/home/tunabear2/DW
@@ -1471,7 +1442,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">b</span><s
 </details>
 <details class="example">
 <summary>demux_prjeb60962.R — HTODemux · MULTIseqDemux (44줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/demux_prjeb60962.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">Matrix</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">data.table</span><span class="p">)});</span>
@@ -1520,7 +1490,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">b</span><s
 </details>
 <details class="example">
 <summary>hasheddrops_prjeb60962.R — hashedDrops (14줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/hasheddrops_prjeb60962.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">DropletUtils</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">data.table</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">Matrix</span><span class="p">)})</span>
@@ -1539,7 +1508,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">b</span><s
 </details>
 <details class="example">
 <summary>build_prjeb60962.py — 합의 singlet → raw UMI h5ad (92줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/build_prjeb60962.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1637,7 +1605,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">b</span><s
 <h2 id="seurat-gse271408">주석이 끝난 Seurat 객체에서 만드는 경우 (GSE271408)<a class="headerlink" href="#seurat-gse271408" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>export_gse271408_rds.R — Seurat rds → mtx + 메타 (22줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/export_gse271408_rds.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">SeuratObject</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">Matrix</span><span class="p">)})</span>
@@ -1664,7 +1631,6 @@ one<span class="o">(){</span><span class="w"> </span><span class="nv">b</span><s
 </details>
 <details class="example">
 <summary>build_gse271408.py — raw counts h5ad (32줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/build_gse271408.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>

@@ -950,7 +950,6 @@
 <p>칩 종류를 CEL 헤더에서 읽어 affy / oligo 를 고르고, probeset 을 유전자 심볼로 접는다.</p>
 <details class="example">
 <summary>rma.R — 플랫폼 자동 판별 RMA + probeset → gene (151줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/common/rma.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressWarnings</span><span class="p">(</span><span class="nf">suppressMessages</span><span class="p">(</span><span class="nf">library</span><span class="p">(</span><span class="n">methods</span><span class="p">)))</span>
@@ -1108,7 +1107,6 @@
 <p>어레이마다 자기 음성대조 probeset 분포에 대한 순위로 P/M/A 를 매긴다. 콜을 유전자로 접을 때는 RMA 와 같은 probeset → symbol 매핑을 쓴다.</p>
 <details class="example">
 <summary>run_panp.R — probeset 수준 RMA → P/M/A 콜 (21줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/panp/run_panp.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">panp</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">Biobase</span><span class="p">)})</span>
@@ -1134,7 +1132,6 @@
 </details>
 <details class="example">
 <summary>export_probeset_map.R — probeset → symbol 매핑 내보내기 (13줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/panp/export_probeset_map.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressWarnings</span><span class="p">(</span><span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">AnnotationDbi</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">hgu133plus2.db</span><span class="p">)}))</span>
@@ -1153,54 +1150,8 @@
 <h2 id="3-0">3. 0 집합 적용 + 값 변환<a class="headerlink" href="#3-0" title="Permanent link">¶</a></h2>
 <p>그 샘플에서 Absent 인 유전자를 0 으로 두고, 나머지는 2^x 로 선형화해 π̂ 로 만든 뒤 정수로 반올림한다. symbol 축과 Ensembl 축 두 벌을 만든다.</p>
 <details class="example">
-<summary>build_panp_arms.py — PANP 콜 → 유전자 0 마스크 → 값 arm (337줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/panp/build_panp_arms.py</code></p><p></p>
+<summary>build_panp_arms.py — PANP 콜 → 유전자 0 마스크 → 값 arm (292줄)</summary>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
-<span class="sd">"""PANP 콜 -&gt; 유전자 0 마스크 -&gt; 값 arm 2종 x 유전자축 2종. 6개 FM 의 베이스 데이터.</span>
-
-<span class="sd">`scripts/preprocess/external/build_arms.py` 와 **같은 계보**다. 바뀐 것은 zeroing</span>
-<span class="sd">규칙 하나뿐이다:</span>
-
-<span class="sd">    기존   v' = 0  (v &lt; 5.0)                    &lt;- 전 샘플 공통 고정 임계</span>
-<span class="sd">    여기   v' = 0  (그 샘플에서 PANP=Absent)     &lt;- 샘플별 음성대조 분포에서 유도</span>
-
-<span class="sd">`build_arms()`(선형화 / pi_L1e6)와 `to_ensembl()` 은 그대로 import 해서 쓴다.</span>
-<span class="sd">새로 만들지 않는 이유는 그 두 변환이 이미 검증된 계보이고, 여기서 재구현하면</span>
-<span class="sd">기존 arm 과 비교할 수 없게 되기 때문이다.</span>
-
-<span class="sd">왜 고정 임계 대신 PANP 인가 (실측, `docs/PANP_ZEROING.md`):</span>
-
-<span class="sd">    zero 비율          GSE21374   GSE147089   격차</span>
-<span class="sd">    고정 thr=5           0.367      0.286     0.081</span>
-<span class="sd">    PANP any             0.537      0.513     0.024   &lt;- 두 코호트가 맞춰진다</span>
-
-<span class="sd">  고정 임계는 어레이 밝기 차이를 유전자 차이로 오인한다. PANP 는 각 어레이의</span>
-<span class="sd">  NSMP(비전사 프로브셋) 분포를 기준으로 삼아 그걸 흡수한다.</span>
-
-<span class="sd">probeset -&gt; 유전자 접기 (`--rule`):</span>
-
-<span class="sd">    any        probeset 중 하나라도 P 면 present   &lt;- 기본. 현행 0.367 에서 가장 덜 움직인다</span>
-<span class="sd">    majority   과반이 P</span>
-<span class="sd">    all        전부 P</span>
-
-<span class="sd">  유전자당 probeset 은 중앙값 2개, 46.4% 는 1개뿐이라 그 절반에는 규칙이 무관하다.</span>
-<span class="sd">  `any` 만 고정 마스크와의 포함관계가 깨진다 (고정=0 인데 PANP=present 가 1.3%) —</span>
-<span class="sd">  유전자 값이 probeset **평균**이라 강한 probeset 1개 + 약한 여러 개면 평균은</span>
-<span class="sd">  임계 아래인데 그 1개는 P 로 불리기 때문이다. majority/all 은 완전히 포함된다.</span>
-
-<span class="sd">  M(marginal) 은 기본적으로 absent 로 본다 (`--marginal`). PANP 의 M 은 "판정</span>
-<span class="sd">  보류"지 "약하게 존재"가 아니다.</span>
-
-<span class="sd">    python build_panp_arms.py \</span>
-<span class="sd">        --rma-csv   data/raw/rma/GSE21374_rma_probeset.csv \</span>
-<span class="sd">        --gene-csv  data/raw/rma/GSE21374_rma_gene.csv \</span>
-<span class="sd">        --calls     data/processed/panp/GSE21374_calls.tsv.gz \</span>
-<span class="sd">        --map       data/processed/panp/probeset2symbol.csv \</span>
-<span class="sd">        --dataset   GSE21374 --obs-h5ad data/processed/gse21374_log2rma_first_biopsy.h5ad \</span>
-<span class="sd">        --out-stem  gse21374_panp_first_biopsy</span>
-
-<span class="sd">산출 (4개): &lt;stem&gt;_linear{,_ensembl}.h5ad · &lt;stem&gt;_pi_L1e6{,_ensembl}.h5ad</span>
-<span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
@@ -1495,30 +1446,8 @@
 </code></pre></div>
 </details>
 <details class="example">
-<summary>build_arms.py — 위 스크립트가 가져다 쓰는 선형화 · π̂ · Ensembl 변환 (152줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/external/build_arms.py</code></p><p></p>
+<summary>build_arms.py — 위 스크립트가 가져다 쓰는 선형화 · π̂ · Ensembl 변환 (131줄)</summary>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
-<span class="sd">"""RMA gene CSV -&gt; 배경 zeroing -&gt; 값 arm 2종 (symbol/ensembl). 데이터셋 무관.</span>
-
-<span class="sd">`scripts/preprocess/gse21374/build_linear_arms.py` 를 **데이터셋 인자화**한 판이다.</span>
-<span class="sd">GSE21374 는 이미 `zeroed` h5ad 가 있어 거기서 출발했지만, 외부 코퍼스는 RMA CSV</span>
-<span class="sd">밖에 없으므로 zeroed 단계까지 여기서 만든다.</span>
-
-<span class="sd">★ **2026-08-10 변경**: `--rescale` 기본값이 `minmax` -&gt; `none` 이다. min-max 는</span>
-<span class="sd">  `2**x-1` 역변환과 결합하면 동적범위를 **1.05e11** 로 터뜨리고 비영값의 22.7%를</span>
-<span class="sd">  1.0 미만으로 뭉갠다 (`docs/PHASE0_RESULTS.md`, `zeroed()` docstring 참조).</span>
-<span class="sd">  산출 파일 이름도 모드를 따라간다 — 예전 `_zeroedmm_*` 를 덮어쓰지 않는다.</span>
-
-<span class="sd">계보 검증 (2026-07-31 실측): `--rescale minmax` 로 `data/raw/gse21374_rma_source/</span>
-<span class="sd">GSE21374_rma_gene.csv` 에 적용하면 `GSE21374_rma_minmax.h5ad` 를 **최대 절대차</span>
-<span class="sd">4.8e-07(float32 반올림)** 로 재현한다. 즉 GSE21374 와 같은 전처리 계보다.</span>
-
-<span class="sd">    python build_arms.py --rma-csv &lt;GSE&gt;_rma_gene.csv --dataset GSE36059 --out-dir data/processed</span>
-
-<span class="sd">산출 (4개, &lt;stem&gt; = &lt;dataset&gt;_zeroed / rescale=minmax 면 &lt;dataset&gt;_zeroedmm):</span>
-<span class="sd">    &lt;stem&gt;_linear{,_ensembl}.h5ad       2**x-1        (내부 정규화를 하는 모델용)</span>
-<span class="sd">    &lt;stem&gt;_pi_L1e6{,_ensembl}.h5ad      log1p(pi*1e6) (정규화를 끄는 모델용)</span>
-<span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
@@ -1654,7 +1583,6 @@
 <h2 id="4-v2-1e7">4. 코호트 일괄 빌드 (규약 v2, 1e7 정수)<a class="headerlink" href="#4-v2-1e7" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>build_panp_d1e7.sh — 코호트별 <code>_d1e7_depth_int</code> h5ad 생성 (66줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/panp/build_panp_d1e7.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-uo<span class="w"> </span>pipefail
@@ -1727,7 +1655,6 @@ echo<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 <p>HT HG-U133+ PM(GSE145408)은 PANP 를 그대로 쓰고, Illumina HumanHT-12(GSE46102)는 PANP 대신 Illumina detection p 로 0 집합을 정한다.</p>
 <details class="example">
 <summary>rma_panp_gse145408.R — HT HG-U133+ PM CEL → RMA + PANP (24줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/rma_panp_gse145408.R</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="c1">#!/usr/bin/env Rscript</span>
 
 <span class="nf">suppressMessages</span><span class="p">({</span><span class="nf">library</span><span class="p">(</span><span class="n">affy</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">hthgu133pluspmcdf</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">hthgu133pluspm.db</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">AnnotationDbi</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">panp</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">Biobase</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">RhpcBLASctl</span><span class="p">)})</span>
@@ -1756,7 +1683,6 @@ echo<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 </details>
 <details class="example">
 <summary>build_gse145408.py — GSE145408 FM 입력 h5ad (39줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/build_gse145408.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1800,7 +1726,6 @@ echo<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 </details>
 <details class="example">
 <summary>build_gse46102.py — Illumina 판 (분위 정규화 + detection p) (106줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/transplant_pbmc_20261127/build_gse46102.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span><span class="o">,</span><span class="w"> </span><span class="nn">io</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">tarfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>

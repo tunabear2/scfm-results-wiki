@@ -949,7 +949,6 @@
 <h2 id="1-star">1. STAR 색인<a class="headerlink" href="#1-star" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>run_gse112927_star_index.sh — STAR 2.7.11b 색인 (sjdbOverhang 100) (8줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse112927_20261130/run_gse112927_star_index.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-u
@@ -963,7 +962,6 @@ STAR<span class="w"> </span>--runMode<span class="w"> </span>genomeGenerate<span
 <h2 id="2-sra-fastq-star-genecounts">2. .sra → fastq → STAR GeneCounts<a class="headerlink" href="#2-sra-fastq-star-genecounts" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>run_gse131179_sra_star.sh — GSE131179 (이식 생검 34 run) 다운로드부터 STAR 까지 (53줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse131179_20261211/run_gse131179_sra_star.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-u
@@ -1021,7 +1019,6 @@ xargs<span class="w"> </span>-P<span class="w"> </span><span class="nv">$P</span
 </details>
 <details class="example">
 <summary>run_gse112927_star.sh — GSE112927 (전혈 235 run) STAR 재매핑 (17줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse112927_20261130/run_gse112927_star.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-u
@@ -1044,7 +1041,6 @@ cut<span class="w"> </span>-f1<span class="w"> </span><span class="nv">$D</span>
 <h2 id="3-star-h5ad">3. STAR 결과 → h5ad<a class="headerlink" href="#3-star-h5ad" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>build_gse131179_star.py — GSE131179 raw 카운트 h5ad (51줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse131179_20261211/build_gse131179_star.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1100,7 +1096,6 @@ cut<span class="w"> </span>-f1<span class="w"> </span><span class="nv">$D</span>
 </details>
 <details class="example">
 <summary>build_gse112927_star.py — GSE112927 STAR 판 h5ad (47줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse112927_20261130/build_gse112927_star.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1154,7 +1149,6 @@ cut<span class="w"> </span>-f1<span class="w"> </span><span class="nv">$D</span>
 <p>STAR 를 못 쓰던 때 만든 판. est_counts 를 유전자별로 합산해 반올림한다.</p>
 <details class="example">
 <summary>run_gse112927_sra_kallisto.sh — .sra → fastq → kallisto quant (36줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse112927_20261130/run_gse112927_sra_kallisto.sh</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
 
 <span class="nb">set</span><span class="w"> </span>-u
@@ -1195,7 +1189,6 @@ xargs<span class="w"> </span>-P<span class="w"> </span><span class="nv">$P</span
 </details>
 <details class="example">
 <summary>build_gse112927.py — kallisto 결과 → 정수 카운트 h5ad (59줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gse112927_20261130/build_gse112927.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -1260,7 +1253,6 @@ xargs<span class="w"> </span>-P<span class="w"> </span><span class="nv">$P</span
 <h2 id="gtex-v8-kidney">공개 카운트에서 바로 만드는 경우 (GTEx v8 kidney)<a class="headerlink" href="#gtex-v8-kidney" title="Permanent link">¶</a></h2>
 <details class="example">
 <summary>build_gtex_kidney_h5ad.py — gene_reads / gene_tpm → kidney 89 샘플 h5ad (62줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gtex/build_gtex_kidney_h5ad.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -1327,7 +1319,6 @@ xargs<span class="w"> </span>-P<span class="w"> </span><span class="nv">$P</span
 </details>
 <details class="example">
 <summary>make_symbols_and_stats.py — symbol 축 사본 (27줄)</summary>
-<p></p><p class="rf-src">DW 기준 경로: <code>scripts/preprocess/gtex/make_symbols_and_stats.py</code></p><p></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
