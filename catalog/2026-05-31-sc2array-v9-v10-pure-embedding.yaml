@@ -1,0 +1,20 @@
+id: 2026-05-31-sc2array-v9-v10-pure-embedding
+title: v9 순수 scGPT-embedding (투영+quantile_ref DA) + v10 soft 도메인-불변 가중 + v10 NO-CPM
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: 시그니처 없이 순수 scGPT 임베딩만으로 sc→array 전이는 어디까지 가능한가
+results:
+- v9 0.699±0.014
+- v10 0.710±0.012(피크 0.729)
+- NO-CPM PRIMARY 0.698 불변. 순수 임베딩 상한 ~0.71.
+tags:
+- sc→array
+- scGPT
+- 임베딩
+- quantile 정렬
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v9_v10_pure_embedding
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_scgpt_embed_v9.py
+  worklog: SESSIONS 05-31 (v9, v10, NO-CPM)
+figures: []

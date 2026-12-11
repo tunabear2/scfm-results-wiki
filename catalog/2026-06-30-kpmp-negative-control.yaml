@@ -1,0 +1,17 @@
+id: 2026-06-30-kpmp-negative-control
+title: KPMP 음성 대조 확보 (06-30~07-02)
+date: '2026-06-30'
+theme: data
+kind: data
+question: 이식과 무관한 신장 scRNA 음성 대조군을 어디서 확보할 수 있는가
+results:
+- KPMP atlas 엔 이식 코호트 없음 → CELLxGENE Lake 2023 v1.5 225,177 cells×30,635 gene, donor 77.
+tags:
+- KPMP
+- 음성 대조
+- CELLxGENE
+- scRNA-seq
+sources:
+  report_dir: archive/results_by_date/2026-06-30_kpmp_negative_control
+  worklog: SESSIONS 07-02 (KPMP)
+figures: []

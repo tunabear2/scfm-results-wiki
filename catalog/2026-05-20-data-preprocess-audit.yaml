@@ -1,0 +1,32 @@
+id: 2026-05-20-data-preprocess-audit
+title: 데이터 전처리 전수 점검 + prognosis_1.py 3회 실험 + RMA→Poisson pseudo-count 변환
+date: '2026-05-20'
+theme: preprocessing
+kind: experiment
+question: 학습용 microarray 와 평가용 scRNA pseudobulk 의 분포 차이가 전이 실패의 원인인가, pseudo-count 변환으로 메울 수 있는가
+results:
+- merged_rma 627×21463(NR 449/Rej 178)
+- prognosis_1 test 0.667→0.562→0.542(freeze)
+- pseudo-count 230,000 에서도 test 0.542 → zero % 맞춰도 갭 해소 불가.
+tags:
+- RMA
+- pseudobulk
+- pseudo-count
+- GSE36059
+- GSE147089
+- E-MTAB-12051
+sources:
+  report_dir: archive/results_by_date/2026-05-20_data_preprocess_audit
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_1.py
+  worklog: SESSIONS 05-20; scGPT/WORKLOG
+figures:
+- path: archive/scgpt_2026H1/data/compare_datasets_violin.png
+  caption: 발현값 분포 비교. microarray RMA(627 샘플)는 NR·Rejection 모두 중앙값 6.2 로 0 이 없고, E-MTAB-12051 pseudobulk(16 샘플)는 중앙값 1.1·하위 25 % 가 0 이다.
+- path: archive/scgpt_2026H1/data/violin_per_sample_stats.png
+  caption: 샘플별 통계. microarray 는 평균 발현 약 6.2·변동계수 약 0.3, pseudobulk 는 평균 약 2·변동계수 약 1.1 로 두 도메인이 완전히 갈린다.
+- path: archive/scgpt_2026H1/data/violin_global_distribution.png
+  caption: 전체 값 분포(그룹당 5만 개 표본). merged_rma 는 2~15 범위에 종 모양, E-MTAB 는 0 에 몰려 있다.
+- path: archive/scgpt_2026H1/data/violin_merged_rma_breakdown.png
+  caption: merged_rma 안의 코호트 차이. 평균 발현이 GSE36059 약 6.24, GSE147089 약 6.44 로 라벨(NR/Rejection)보다 데이터셋에 따라 갈린다.
+- path: archive/scgpt_2026H1/data/violin_top10_variable_genes.png
+  caption: 공통 유전자 중 변동 상위 10개. MYH2·CA3·ACTA1 등이 microarray 에서는 높고 E-MTAB pseudobulk 에서는 낮아, 변동 대부분이 도메인 차이다.

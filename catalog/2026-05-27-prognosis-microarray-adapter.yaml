@@ -1,0 +1,21 @@
+id: 2026-05-27-prognosis-microarray-adapter
+title: prognosis_microarray_adapter.py 작성 (이후 prognosis 계열 엔진)
+date: '2026-05-27'
+theme: transfer
+kind: method
+question: 동결 scGPT 위에 microarray→SC 어댑터와 예후 헤드만 학습하는 엔진을 어떻게 구성하는가
+results:
+- frozen scGPT CLS → MicroarrayToSCAdapter → L2norm → PrognosisHead(BCE+Cox)
+- 학습 파라미터 396,802(0.78 %)
+- finetune/predict-bulk/predict-cell.
+tags:
+- scGPT
+- adapter
+- PrognosisHead
+- frozen
+- predict-cell
+sources:
+  report_dir: archive/results_by_date/2026-05-27_prognosis_microarray_adapter
+  code: archive/scgpt_2026H1/data/scripts/prognosis_microarray_adapter.py
+  worklog: SESSIONS 05-27 (adapter)
+figures: []

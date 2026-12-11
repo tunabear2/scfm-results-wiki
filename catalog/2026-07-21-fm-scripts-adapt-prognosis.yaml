@@ -1,0 +1,27 @@
+id: 2026-07-21-fm-scripts-adapt-prognosis
+title: fm_scripts 모델별 폴더화 + 6 모델 adapt 분기 + prognosis 스크립트 + 실데이터 rejection 예측 실행
+date: '2026-07-21'
+theme: benchmark
+kind: experiment
+question: 6개 FM 을 같은 adapt+prognosis 틀로 돌리면 거부 예측 성능 순서는 어떻게 되는가
+results:
+- in-domain OOF Geneformer 0.8088 > scFoundation 0.7620 > CellPLM 0.7403 > scGPT 0.7196 > scBERT 0.5606 > CellFM 0.5096
+- 버그 4(expm1 +inf, mask, batch 1, sample-key).
+tags:
+- 6 FM
+- Geneformer
+- scFoundation
+- CellPLM
+- 거부반응 분류
+- predict-cell
+sources:
+  report_dir: archive/results_by_date/2026-07-21_fm_scripts_adapt_prognosis
+  code: archive/fm_scripts/summarize_prognosis.py
+  worklog: SESSIONS 07-21; fm_scripts/WORKLOG
+figures:
+- path: archive/fm_scripts/results/scgpt/predict_cell_E_MTAB_12051_p60.png
+  caption: scGPT predict-cell, E-MTAB-12051 16명. 환자별 p60 거부 확률과 ROC(AUC 0.9167). 점수 차이는 작지만 순위로 거부 환자가 갈린다.
+- path: archive/fm_scripts/results/geneformer/predict_cell_E_MTAB_12051_p60.png
+  caption: Geneformer predict-cell, E-MTAB-12051 16명. AUC 0.8125. 전 환자 점수가 0.9 이상으로 몰려 있다.
+more_figure_dirs:
+- archive/fm_scripts/results

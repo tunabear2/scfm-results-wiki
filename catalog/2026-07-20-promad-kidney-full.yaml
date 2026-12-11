@@ -1,0 +1,21 @@
+id: 2026-07-20-promad-kidney-full
+title: PROMAD kidney 전량 확보 + 3소스 전처리 표준화
+date: '2026-07-20'
+theme: data
+kind: data
+question: PROMAD kidney 전체를 확보해 다른 소스와 같은 형식으로 맞출 수 있는가
+results:
+- 60 dataset / 5,952 sample
+- 교집합 483 원인
+- preprocessed/ 64파일 231,347 obs
+- 버그 2.
+tags:
+- PROMAD
+- kidney
+- 전처리 표준화
+- microarray
+sources:
+  report_dir: archive/results_by_date/2026-07-20_promad_kidney_full
+  code: archive/scgpt_2026H1/data/promad_to_h5ad.py
+  worklog: SESSIONS 07-20 (PROMAD)
+figures: []

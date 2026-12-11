@@ -1,0 +1,20 @@
+id: 2026-06-22-minmax-merge6-platform-map
+title: minmax 공통-gene merge 6종 + 18/24개 플랫폼·probe→gene 매핑 설계
+date: '2026-06-22'
+theme: preprocessing
+kind: data
+question: 플랫폼이 다른 microarray 시리즈를 공통 유전자로 합치면 유전자가 몇 개 남는가
+results:
+- merged_18_common 2164×7843 / 17_common 11088 / 15_common 14971 + excl 3종
+- GPL570 54,675→21,355 등 매핑률.
+tags:
+- min-max
+- 플랫폼
+- probe→gene
+- microarray
+- 공통 유전자
+sources:
+  report_dir: archive/results_by_date/2026-06-22_minmax_merge6_platform_map
+  code: archive/scgpt_2026H1/data/scripts/run_illumina.sh
+  worklog: SESSIONS 06-22; scGPT/WORKLOG 06-22
+figures: []

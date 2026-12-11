@@ -1,0 +1,20 @@
+id: 2026-07-20-fm-embedding-scripts-7
+title: FM 임베딩 스크립트 7종 (embed/) + 공통 테스트셋
+date: '2026-07-20'
+theme: fm
+kind: method
+question: FM 7종의 임베딩을 같은 테스트셋에서 뽑으면 거부 조건을 얼마나 구분하는가
+results:
+- Tier A 6 + CellPLM
+- 176 cells/22 환자 cond_AUROC Geneformer 0.866 / CellPLM 0.856 / scFoundation 0.820 / scGPT 0.689 / CellFM 0.645 / scBERT 0.504.
+tags:
+- 6 FM
+- CellPLM
+- 임베딩
+- Geneformer
+- scFoundation
+- scGPT
+sources:
+  report_dir: archive/results_by_date/2026-07-20_fm_embedding_scripts_7
+  worklog: SESSIONS 07-20 (embed); embed/WORKLOG §1~9
+figures: []

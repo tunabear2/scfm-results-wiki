@@ -1,0 +1,20 @@
+id: 2026-05-31-sc2array-v11-v12-finetune
+title: v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: MLM 이어학습이나 미세조정 범위를 바꾸면 sc→array 예후 전이가 좋아지는가
+results:
+- v11 baseline 0.719 vs ft_sc 0.687 vs ft_sc+micro 0.719(순이득 0)
+- v12 proj freeze=last_n=0.717, full+sc 0.719
+- v12_rma 0.711 결론 동일.
+tags:
+- sc→array
+- scGPT
+- MLM
+- fine-tuning
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v11_v12_finetune
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_scgpt_finetune_v11.py
+  worklog: SESSIONS 05-31 (v11, v12, v12_rma)
+figures: []

@@ -1,0 +1,19 @@
+id: 2026-06-20-batch-adapter-3way
+title: batch-adapter 3-way × 2 데이터셋 + E-MTAB predict-cell
+date: '2026-06-20'
+theme: transfer
+kind: experiment
+question: 배치 어댑터로 in-domain 성능을 올리면 교차 도메인 성능도 오르는가
+results:
+- intersect18 OOF 0.826~0.831 인데 환자 AUROC 0.40~0.52
+- scgpt_training 0.69~0.76 → 0.69. in-domain↔cross 역상관.
+tags:
+- batch adapter
+- scGPT
+- array→sc
+- in-domain vs cross-domain
+sources:
+  report_dir: archive/results_by_date/2026-06-20_batch_adapter_3way
+  code: archive/scgpt_2026H1/data/run_prog_goal_parallel.sh
+  worklog: SESSIONS 06-20
+figures: []

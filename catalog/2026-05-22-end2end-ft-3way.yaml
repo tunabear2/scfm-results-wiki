@@ -1,0 +1,20 @@
+id: 2026-05-22-end2end-ft-3way
+title: End-to-end FT 3-way (last-n=2 / none / full) — 2026-05-22~23
+date: '2026-05-22'
+theme: transfer
+kind: experiment
+question: scGPT 를 어디까지 풀어 학습해야(전부 / 마지막 2층 / 동결) array→sc 거부 분류가 좋아지는가
+results:
+- CV full 0.835 > last-n 0.798 > none 0.782
+- 테스트 BalAcc none 0.625 > full 0.500 > last-n 0.375 (full/last-n specificity 0). 런 model.pt 는 07-22 삭제.
+tags:
+- scGPT
+- fine-tuning
+- frozen
+- array→sc
+- 거부반응 분류
+sources:
+  report_dir: archive/results_by_date/2026-05-22_end2end_ft_3way
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/rejection_finetune_end2end.py
+  worklog: SESSIONS 05-22~23; PROJECT_HISTORY §3
+figures: []

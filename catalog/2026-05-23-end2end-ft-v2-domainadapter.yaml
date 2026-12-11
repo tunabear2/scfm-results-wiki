@@ -1,0 +1,19 @@
+id: 2026-05-23-end2end-ft-v2-domainadapter
+title: End-to-end FT v2 (DomainAdapter + per-fold pos_weight) — 2026-05-23~24
+date: '2026-05-23'
+theme: transfer
+kind: experiment
+question: DomainAdapter 와 fold 별 pos_weight 를 넣으면 scRNA 테스트 성능이 오르는가
+results:
+- v2 none OOF 0.734/BalAcc 0.676, full 0.759
+- 테스트 none 0.625(v1 동일), full 0.500 → DomainAdapter 는 CV 만 올리고 test 기여 0.
+tags:
+- scGPT
+- DomainAdapter
+- fine-tuning
+- array→sc
+sources:
+  report_dir: archive/results_by_date/2026-05-23_end2end_ft_v2_domainadapter
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/rejection_finetune_end2end_v2.py
+  worklog: SESSIONS 05-23~24; PROJECT_HISTORY §3
+figures: []

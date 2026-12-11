@@ -1,0 +1,20 @@
+id: 2026-06-23-merged7-to-sc6-predictcell
+title: 7개 merged microarray 학습(msl 1200) → 6개 scRNA predict-cell (06-23~24)
+date: '2026-06-23'
+theme: transfer
+kind: experiment
+question: 합친 microarray 학습셋 7종 중 어느 것이 scRNA 6개 데이터셋으로 가장 잘 전이되는가
+results:
+- E-MTAB 환자 AUROC 18_common 0.562 … kidney-only 0.771
+- GSE195719 전 모델 1.0 → 동질 학습 > 데이터 확장.
+tags:
+- scGPT
+- array→sc
+- predict-cell
+- 학습셋 구성
+- GSE195719
+sources:
+  report_dir: archive/results_by_date/2026-06-23_merged7_to_sc6_predictcell
+  code: archive/scgpt_2026H1/data/scripts/predict_all_scgpt.sh
+  worklog: SESSIONS 06-23~24
+figures: []

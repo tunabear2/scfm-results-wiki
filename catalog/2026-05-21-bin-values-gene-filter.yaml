@@ -1,0 +1,20 @@
+id: 2026-05-21-bin-values-gene-filter
+title: bin_values 분석·gene 필터링 (13,050 / 8,000 gene)
+date: '2026-05-21'
+theme: preprocessing
+kind: experiment
+question: scGPT binning 뒤 microarray 와 pseudobulk 의 bin 분포는 어떻게 다르고, 어떤 유전자 집합을 써야 하는가
+results:
+- train(RMA) bin 균등, test pseudobulk zeros 단일 bin 스파이크
+- train∩test 17,736 → 13,050 gene, 8,000개 판.
+tags:
+- scGPT
+- binning
+- 유전자 필터
+- RMA
+- pseudobulk
+sources:
+  report_dir: archive/results_by_date/2026-05-21_bin_values_gene_filter
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/rejection_finetune_nocv.py
+  worklog: SESSIONS 05-21
+figures: []

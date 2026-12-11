@@ -1,0 +1,21 @@
+id: 2026-05-18-transformer-dann-augmil
+title: Transformer 분류기 (DANN + Augmented MIL)
+date: '2026-05-18'
+theme: transfer
+kind: experiment
+question: DANN 과 증강 MIL 을 쓴 Transformer 분류기가 선형 분류기보다 array→sc 전이를 잘하는가
+results:
+- PCA-64+DANN+AugMIL T-MIL 0.9583
+- LR 0.9375
+- LR+T-MIL 앙상블 1.0000. SC intra-patient std 5.74 ≫ bulk 1.45.
+tags:
+- DANN
+- MIL
+- Transformer
+- array→sc
+- 거부반응 분류
+sources:
+  report_dir: archive/results_by_date/2026-05-18_transformer_dann_augmil
+  code: archive/scgpt_2026H1/data/scripts/attention_analysis.py
+  worklog: SESSIONS 05-18 (Transformer)
+figures: []

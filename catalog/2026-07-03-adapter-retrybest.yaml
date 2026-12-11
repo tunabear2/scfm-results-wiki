@@ -1,0 +1,19 @@
+id: 2026-07-03-adapter-retrybest
+title: microarray→SC adapter 예후 재실행 retrybest (msl 8000)
+date: '2026-07-03'
+theme: transfer
+kind: experiment
+question: 최고 성능 adapter 설정(msl 8000)을 다시 돌려도 같은 결과가 나오는가
+results:
+- OOF 0.776, predict merged22 0.900, GSE195719 1.000, combined 25명 0.923.
+tags:
+- scGPT
+- adapter_8000
+- 재현
+- predict-cell
+- 25환자
+sources:
+  report_dir: archive/results_by_date/2026-07-03_adapter_retrybest
+  code: archive/scgpt_2026H1/data/scripts/prognosis_microarray_adapter.py
+  worklog: SESSIONS 07-03
+figures: []

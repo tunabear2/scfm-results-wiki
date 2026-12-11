@@ -1,0 +1,20 @@
+id: 2026-05-31-sc2array-goal-exp1-18
+title: sc→array goal(≥0.80) exp1~18 (05-31~06-01)
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: microarray 라벨 없이 sc→array 외부 AUROC 0.80 이상이 가능한가
+results:
+- 정직 천장 0.748(2-view co-training/consensus)
+- cosine(w_sc, w_array) 0.076
+- array-supervised 0.840. 순수 zero-shot ≥0.80 불가. (sc2array_cotrain.py·sc2array_general.py 는 현재 디스크에 없음)
+tags:
+- sc→array
+- co-training
+- zero-shot
+- scGPT
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_goal_exp1_18
+  code: archive/scgpt_2026H1/data/run_goal_train.sh
+  worklog: SESSIONS 05-31 (goal ≥0.80); PROJECT_HISTORY §4
+figures: []

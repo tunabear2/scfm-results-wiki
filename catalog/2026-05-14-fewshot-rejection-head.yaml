@@ -1,0 +1,19 @@
+id: 2026-05-14-fewshot-rejection-head
+title: Few-shot 전이 헤드 rejection_finetune.py (frozen pretrain_kidney CLS → head)
+date: '2026-05-14'
+theme: transfer
+kind: experiment
+question: 동결한 scGPT(pretrain_kidney) CLS 임베딩 위에 헤드만 학습해도 microarray 거부반응을 분류할 수 있는가
+results:
+- 5-fold OOF AUROC 0.7654, AUPRC 0.5501, BalAcc 0.694.
+tags:
+- scGPT
+- frozen
+- CLS
+- 거부반응 분류
+- microarray
+sources:
+  report_dir: archive/results_by_date/2026-05-14_fewshot_rejection_head
+  code: archive/scgpt_2026H1/finetune_head_practice.py
+  worklog: scGPT/WORKLOG 05-14; PROJECT_HISTORY §2
+figures: []

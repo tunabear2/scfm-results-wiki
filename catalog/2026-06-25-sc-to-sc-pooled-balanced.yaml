@@ -1,0 +1,19 @@
+id: 2026-06-25-sc-to-sc-pooled-balanced
+title: scRNA→scRNA 신규 설계 + 통합·균형 학습 (prognosis_sc_to_sc.py)
+date: '2026-06-25'
+theme: transfer
+kind: experiment
+question: scRNA 데이터셋을 합쳐 균형 있게 학습하면 처음 보는 scRNA 데이터셋의 점수 치우침이 고쳐지는가
+results:
+- 5 데이터셋 통합(12 NR / 10 Rej)
+- held-out mean p60 baseline→pooled 0.25→0.58~0.69 교정.
+tags:
+- sc→sc
+- scGPT
+- 통합 학습
+- p60
+sources:
+  report_dir: archive/results_by_date/2026-06-25_sc_to_sc_pooled_balanced
+  code: archive/scgpt_2026H1/data/scripts/prognosis_sc_to_sc.py
+  worklog: SESSIONS 06-25 (sc→sc)
+figures: []

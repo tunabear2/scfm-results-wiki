@@ -1,0 +1,21 @@
+id: 2026-05-18-benchmark-v2-v5-p60
+title: 종합 벤치마크 v2~v5+final (25개 이상 방법) → p60 발견
+date: '2026-05-18'
+theme: transfer
+kind: experiment
+question: 25개 이상 방법 중 scRNA 환자 단위 거부 판정에 가장 좋은 집계 방식은 무엇인가
+results:
+- v3 PCA40+LR median 0.9792 → v5 세포별 확률 p60 AUC 1.000, BalAcc 1.000
+- 부트스트랩 0.9451±0.041
+- threshold p60≥0.828.
+tags:
+- scGPT
+- p60
+- 환자 단위 집계
+- array→sc
+- E-MTAB-12051
+sources:
+  report_dir: archive/results_by_date/2026-05-18_benchmark_v2_v5_p60
+  code: archive/scgpt_2026H1/data/scripts/benchmark_final.py
+  worklog: SESSIONS 05-18 (종합 벤치마크)
+figures: []

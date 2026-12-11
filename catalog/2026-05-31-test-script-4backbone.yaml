@@ -1,0 +1,18 @@
+id: 2026-05-31-test-script-4backbone
+title: test_script 4 backbone 정비 + 실학습 (sc 16샘플 → microarray 627)
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: frozen / MIL / finetune / MIL+finetune 네 구성 중 sc 16샘플 → microarray 627 전이가 되는 것이 있는가
+results:
+- AUROC frozen 0.689 / mil 0.677 / finetune 0.615 / mil_finetune 0.514
+- 전 모델 한 클래스 쏠림.
+tags:
+- sc→array
+- scGPT
+- MIL
+- fine-tuning
+sources:
+  report_dir: archive/results_by_date/2026-05-31_test_script_4backbone
+  worklog: SESSIONS 05-31 (test_script)
+figures: []

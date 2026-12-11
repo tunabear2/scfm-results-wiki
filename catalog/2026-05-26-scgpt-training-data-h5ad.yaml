@@ -1,0 +1,26 @@
+id: 2026-05-26-scgpt-training-data-h5ad
+title: scgpt_training_data.h5ad 생성 + rejection_finetune_end2end_v3.py
+date: '2026-05-26'
+theme: preprocessing
+kind: data
+question: 두 microarray 코호트를 scGPT 학습 입력 하나로 합치고 낮은 값을 0 으로 만들면 scRNA 분포에 얼마나 가까워지는가
+results:
+- GSE147089_rma_zeroed(224)+GSE36059_rma_thresh5(403) → 627×21,463, NR 449/Rej 178, RMA ≤5 → 0 (0값 24.07 %)
+- 'v3: include_zero_gene=False, normalize_scgpt().'
+tags:
+- scGPT
+- zeroing
+- GSE36059
+- GSE147089
+- 학습 데이터
+sources:
+  report_dir: archive/results_by_date/2026-05-26_scgpt_training_data_h5ad
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/rejection_finetune_end2end_v3.py
+  worklog: SESSIONS 05-26
+figures:
+- path: archive/scgpt_2026H1/data/scatter_scgpt_training_vs_microarray.png
+  caption: 원래 RMA 평균과 scGPT 학습 데이터 평균(21,463 유전자). RMA 5 이하를 0 으로 만든 구간만 아래로 꺾이고 나머지는 y=x 위에 있다(Spearman 0.997).
+- path: archive/scgpt_2026H1/data/scatter_pseudobulk_vs_scgpt_training.png
+  caption: scGPT 학습 데이터와 scRNA pseudobulk 의 유전자 평균(공통 17,736). Pearson 0.702, Spearman 0.736.
+- path: archive/scgpt_2026H1/data/scatter_scrna_vs_scgpt_training.png
+  caption: scGPT 학습 데이터와 scRNA 세포 평균(공통 17,736). Pearson 0.449, Spearman 0.738 — 세포 평균은 대부분 0 근처에 눌려 있다.

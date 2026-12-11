@@ -1,0 +1,18 @@
+id: 2026-05-24-domain-transfer-py
+title: domain_transfer.py (pseudobulk 기반, 공통 17,704 gene 전체 입력)
+date: '2026-05-24'
+theme: transfer
+kind: experiment
+question: scRNA 를 pseudobulk 로 합쳐 넣는 것과 세포 단위로 넣는 것 중 어느 쪽이 전이에 유리한가
+results:
+- '05-27 비교: pseudobulk AUC 0.667 vs 단일세포 0.938.'
+tags:
+- pseudobulk
+- cell-level
+- scGPT
+- array→sc
+sources:
+  report_dir: archive/results_by_date/2026-05-24_domain_transfer_py
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/domain_transfer.py
+  worklog: SESSIONS 05-24, 05-27
+figures: []

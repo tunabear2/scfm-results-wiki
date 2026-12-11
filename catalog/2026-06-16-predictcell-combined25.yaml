@@ -1,0 +1,20 @@
+id: 2026-06-16-predictcell-combined25
+title: predict-cell 결과 통합 25환자 + bar plot + 멀티데이터셋 finetune 스크립트
+date: '2026-06-16'
+theme: transfer
+kind: experiment
+question: scRNA 6개 데이터셋 25명을 합치면 predict-cell 성능은 얼마인가
+results:
+- AUROC E-MTAB 0.875, GSE195719 1.0
+- LODO 스크립트(union 26,288 gene, 16 fold).
+tags:
+- predict-cell
+- 25환자
+- scGPT
+- E-MTAB-12051
+- GSE195719
+sources:
+  report_dir: archive/results_by_date/2026-06-16_predictcell_combined25
+  code: archive/scgpt_2026H1/data/scripts/combine_predictcell_25.py
+  worklog: SESSIONS 06-16
+figures: []

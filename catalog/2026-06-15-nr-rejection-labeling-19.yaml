@@ -1,0 +1,21 @@
+id: 2026-06-15-nr-rejection-labeling-19
+title: NR/Rejection 이진 라벨링 19개 h5ad
+date: '2026-06-15'
+theme: data
+kind: data
+question: 22개 시리즈에서 NR/Rejection 이진 라벨을 붙일 수 있는 샘플은 몇 개인가
+results:
+- 22 시리즈 4,050 → 2,179(NR 1,209 / Rej 970)
+- 중복 GSE9489⊂GSE9493.
+tags:
+- 라벨링
+- NR/Rejection
+- microarray
+- GEO
+- 재등재
+sources:
+  report_dir: archive/results_by_date/2026-06-15_nr_rejection_labeling_19
+  worklog: SESSIONS 06-15
+figures:
+- path: data/raw/kidney/dataset_label_table.png
+  caption: kidney microarray 시리즈별 샘플 수와 NR/Rejection 라벨. 4,050 샘플 중 2,179개(NR 1,209 / Rejection 970)에 라벨이 붙었고, 겹치는 3개 시리즈는 쓰지 않았다.

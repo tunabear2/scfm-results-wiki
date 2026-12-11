@@ -1,0 +1,20 @@
+id: 2026-07-01-sc2sc-aggregation-3way
+title: sc→sc 집계단위 3-way (cell / MEAN / MIL, 25환자, 5 seeds)
+date: '2026-07-01'
+theme: transfer
+kind: experiment
+question: sc→sc 에서 세포 단위 · 평균 풀링 · MIL 중 어느 집계 단위가 좋은가
+results:
+- CELL 0.801±0.076 > MEAN 0.754±0.064 > MIL 0.724±0.028
+- CI 겹침
+- 누수·교란 결함 공통.
+tags:
+- sc→sc
+- 집계 단위
+- MIL
+- 25환자
+sources:
+  report_dir: archive/results_by_date/2026-07-01_sc2sc_aggregation_3way
+  code: archive/scgpt_2026H1/data/scripts/prognosis_sc_celllevel.py
+  worklog: SESSIONS 07-01; scGPT/WORKLOG
+figures: []

@@ -30,6 +30,8 @@ MAX_MORE = 40  # 작업당 '나머지 figure' 갤러리 상한
 IMG_EXT = {".png", ".jpg", ".jpeg"}
 
 THEMES = {
+    "transfer": ("도메인 전이·거부반응 분류", "array ↔ scRNA 전이, 거부반응 분류 실험 (2026-05 ~ 07, 생존 모델링 이전 단계)"),
+    "fm": ("FM 구현·검증", "FM 별 스크립트, 이식, 버그, 임베딩 추출 검증"),
     "benchmark": ("예후 예측 벤치마크", "6 FM 예후 예측 성능, 헤드 탐색, 고정 벤치마크, FM 구현·적응"),
     "survival": ("생존(Cox) 모델링", "GEP · GSPP · shared-w · extscore · pseudo-cell Cox 등 생존 모델 방법"),
     "sensitivity": ("입력 민감도 계측", "입력 성질(depth · 희소성 · 모달리티)이 임베딩을 얼마나 움직이는가"),

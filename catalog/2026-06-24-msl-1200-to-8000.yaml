@@ -1,0 +1,18 @@
+id: 2026-06-24-msl-1200-to-8000
+title: 15_common·15_excl max_seq_len 1200→8000 재실험 (06-24~27)
+date: '2026-06-24'
+theme: transfer
+kind: experiment
+question: scGPT 입력 길이(max_seq_len)를 1200 에서 8000 으로 늘리면 전이 천장이 오르는가
+results:
+- in-domain OOF +0.021/+0.025
+- E_MTAB 15_common 0.604 불변, 15_excl 0.479→0.583 → msl 확대는 전이 천장 못 올림.
+tags:
+- scGPT
+- max_seq_len
+- array→sc
+- E-MTAB-12051
+sources:
+  report_dir: archive/results_by_date/2026-06-24_msl_1200_to_8000
+  worklog: SESSIONS 06-27
+figures: []

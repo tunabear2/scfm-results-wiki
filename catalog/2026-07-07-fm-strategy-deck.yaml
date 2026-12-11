@@ -1,0 +1,17 @@
+id: 2026-07-07-fm-strategy-deck
+title: FM 활용 전략 발표 슬라이드 (23장)
+date: '2026-07-07'
+theme: decks
+kind: deck
+question: 파운데이션 모델 활용 전략을 어떻게 설명할 것인가
+results:
+- 파운데이션모델_활용전략.pptx, 그림 4개.
+tags:
+- 발표
+- FM 전략
+- pptx
+sources:
+  report_dir: archive/results_by_date/2026-07-07_fm_strategy_deck
+  code: archive/scgpt_2026H1/data/scripts/build_strategy_deck.py
+  worklog: SESSIONS 07-07
+figures: []

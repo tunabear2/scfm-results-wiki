@@ -1,0 +1,18 @@
+id: 2026-05-31-sc2array-v2-3way
+title: v2 encoder-mode 3-way 실행 (sc→array)
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: sc→array 전이에서 encoder 를 풀수록(full/last_n/freeze) 외부 성능이 오르는가
+results:
+- 내부 OOF full 0.833 > last_n 0.625 > freeze 0.396 이나 외부 AUROC 전부 0.42~0.49 → 역전.
+tags:
+- sc→array
+- scGPT
+- fine-tuning
+- frozen
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v2_3way
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_sc_to_microarray_v2.py
+  worklog: SESSIONS 05-31 (v2)
+figures: []

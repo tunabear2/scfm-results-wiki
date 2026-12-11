@@ -1,0 +1,20 @@
+id: 2026-05-31-sc2array-v3-benchmark912
+title: v3 종합 벤치마크 912 조합 → sc→array 전이 실패 확정
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: frozen 임베딩과 도메인 정렬 조합 912개 중 sc→array 전이가 되는 것이 있는가
+results:
+- 외부 평균 0.453, 최대 0.549
+- 도메인 분리 AUROC 1.0000
+- micro 내부 oracle(scGPT) 0.648 vs 원시 유전자 0.82.
+tags:
+- sc→array
+- scGPT
+- 도메인 정렬
+- 벤치마크
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v3_benchmark912
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_sc_to_microarray_v3.py
+  worklog: SESSIONS 05-31 (v3)
+figures: []

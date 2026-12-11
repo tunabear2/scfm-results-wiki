@@ -1,0 +1,21 @@
+id: 2026-06-10-kidney-geo-manifest
+title: kidney GEO 31 시리즈 유형별 정리 + 매니페스트
+date: '2026-06-10'
+theme: data
+kind: data
+question: 확보한 kidney GEO 31 시리즈는 유형별로 무엇이고 샘플은 몇 개인가
+results:
+- scRNA-seq 4 / bulk 3 / microarray 24
+- 오분류 3건 정정
+- sample_metadata.csv 4,711행.
+tags:
+- GEO
+- kidney
+- 매니페스트
+- microarray
+- scRNA-seq
+sources:
+  report_dir: archive/results_by_date/2026-06-10_kidney_geo_manifest
+  code: archive/scgpt_2026H1/data/download_kidney_raw.sh
+  worklog: SESSIONS 06-10 (GEO 정리)
+figures: []

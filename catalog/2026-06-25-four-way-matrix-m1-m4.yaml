@@ -1,0 +1,24 @@
+id: 2026-06-25-four-way-matrix-m1-m4
+title: 4-방향 거부 예후예측 M1~M4 (msl 1200) + msl 8000 변종 (06-25~26)
+date: '2026-06-25'
+theme: transfer
+kind: experiment
+question: sc→array · sc→sc · array→sc · array→array 네 방향 중 거부 예측이 되는 방향은 어디인가
+results:
+- M1 sc→array 0.703
+- M2 sc→sc GSE195719 1.0
+- M3 array→sc E_MTAB 0.542
+- M4 array→array GSE53605 0.9915·GSE1563 0.914
+- 8000 이득 미미.
+tags:
+- 4-방향
+- sc→array
+- array→sc
+- scGPT
+- GSE195719
+- GSE53605
+sources:
+  report_dir: archive/results_by_date/2026-06-25_four_way_matrix_m1_m4
+  code: archive/scgpt_2026H1/data/scripts/make_designs_summary.py
+  worklog: SESSIONS 06-25 (4-방향); scGPT/WORKLOG 06-26
+figures: []

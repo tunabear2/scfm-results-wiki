@@ -1,0 +1,20 @@
+id: 2026-07-20-scgpt-flashattn-bug
+title: scGPT flash-attn attention 24개 랜덤 초기화 버그
+date: '2026-07-20'
+theme: fm
+kind: experiment
+question: scGPT 임베딩이 실행마다 달라지는 원인은 무엇인가
+results:
+- scgpt 0.2.4 flash-attn 1.x API vs 2.7.3 → 조용한 폴백
+- remap_flash_attn_keys() 해결
+- classification.py 기존 결과 재확인 필요.
+tags:
+- scGPT
+- flash-attn
+- 버그
+- attention
+sources:
+  report_dir: archive/results_by_date/2026-07-20_scgpt_flashattn_bug
+  code: archive/embed/embed_scgpt.py
+  worklog: SESSIONS 07-20; embed/WORKLOG §6
+figures: []

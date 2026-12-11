@@ -1,0 +1,22 @@
+id: 2026-06-17-pbmc-blood-gse17
+title: PBMC/혈액 GSE 17개 다운로드·RMA·라벨·h5ad + GSE190329 scRNA + PBMC minmax 병합
+date: '2026-06-17'
+theme: data
+kind: data
+question: 혈액/PBMC 이식 데이터 17개 시리즈를 학습에 쓸 수 있게 정량·라벨링할 수 있는가
+results:
+- ~7.5 GB
+- h5ad 5개(GSE107503 530 등)
+- GSE51675 Agilent limma
+- PBMC merged 738×22,114 / Affy 720×21,381.
+tags:
+- PBMC
+- 혈액
+- RMA
+- GSE190329
+- 라벨링
+sources:
+  report_dir: archive/results_by_date/2026-06-17_pbmc_blood_gse17
+  code: archive/scgpt_2026H1/data/download_blood.sh
+  worklog: SESSIONS 06-17
+figures: []

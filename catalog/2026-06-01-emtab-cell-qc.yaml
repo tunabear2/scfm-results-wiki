@@ -1,0 +1,19 @@
+id: 2026-06-01-emtab-cell-qc
+title: E-MTAB-12051 cell QC + zero-shot 챔피언 독립 스크립트 + QC source sc→array
+date: '2026-06-01'
+theme: transfer
+kind: experiment
+question: E-MTAB-12051 세포 QC 가 sc↔array 전이에 도움이 되는가
+results:
+- 53,630 → 37,920(70.7 %) E_MTAB_12051_qc.h5ad
+- QC 가 전이 악화(0.698→0.632)
+- centroid+self-training 0.7401.
+tags:
+- E-MTAB-12051
+- cell QC
+- sc→array
+- self-training
+sources:
+  report_dir: archive/results_by_date/2026-06-01_emtab_cell_qc
+  worklog: SESSIONS 06-01
+figures: []

@@ -1,0 +1,18 @@
+id: 2026-06-24-pbmc-bc-backbone-gse190329
+title: pretrain_bc 백본 PBMC 학습 → GSE190329 predict-cell + GSE145927 patient 라벨 정정
+date: '2026-06-24'
+theme: transfer
+kind: experiment
+question: 혈액 백본(pretrain_bc)으로 PBMC microarray 를 학습하면 PBMC scRNA(GSE190329) 거부를 맞히는가
+results:
+- OOF 0.6921 → 환자 AUROC 0.000(부호 반전), 698 재학습에서도 0.000. GSE145927 3명은 서로 다른 환자.
+tags:
+- scGPT
+- pretrain_bc
+- PBMC
+- GSE190329
+- array→sc
+sources:
+  report_dir: archive/results_by_date/2026-06-24_pbmc_bc_backbone_gse190329
+  worklog: SESSIONS 06-24; scGPT/WORKLOG 06-24
+figures: []

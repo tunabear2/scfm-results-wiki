@@ -25,6 +25,8 @@ more_figure_dirs: [reports/pseudosc_cox]   # 나머지 figure 가 있는 디렉�
 ```
 
 theme 목록:
+- transfer       : array ↔ scRNA 도메인 전이·거부반응 분류 실험 (2026-05 ~ 07, 생존 모델링 이전)
+- fm             : FM 별 스크립트·이식·버그·임베딩 추출 검증
 - benchmark      : 6 FM 예후 예측 벤치마크, 헤드 탐색, 고정 벤치마크, frozen/finetune 비교
 - survival       : 생존(Cox) 모델링 방법 — GEP/GSPP/shared-w/extscore/pseudosc_cox/ctxscalar 등
 - sensitivity    : 입력 성질 → 임베딩 민감도 계측 — inputsens, modsens, depth/sparsity, detcell, refdist, pseudo-cell 분해

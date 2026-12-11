@@ -1,0 +1,21 @@
+id: 2026-07-14-snakemake-pipeline
+title: Snakemake 타입 자동감지 전처리 파이프라인 (1~7부)
+date: '2026-07-14'
+theme: data
+kind: method
+question: raw 데이터 유형을 자동으로 알아내 h5ad 까지 만드는 전처리 파이프라인을 만들 수 있는가
+results:
+- 3 타입 × 40여 실데이터 end-to-end
+- 하드닝 4
+- conda lock + 오프라인 번들.
+tags:
+- Snakemake
+- 전처리
+- RMA
+- 파이프라인
+- conda
+sources:
+  report_dir: archive/results_by_date/2026-07-14_snakemake_pipeline
+  code: snakemake/run_real.sh
+  worklog: SESSIONS 07-14; snakemake/WORKLOG
+figures: []

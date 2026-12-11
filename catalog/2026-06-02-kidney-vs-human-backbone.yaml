@@ -1,0 +1,19 @@
+id: 2026-06-02-kidney-vs-human-backbone
+title: pretrain_human 으로 adapter_8000 완전 재현 (backbone 만 교체)
+date: '2026-06-02'
+theme: transfer
+kind: experiment
+question: 신장 특화 백본(pretrain_kidney)과 범용 백본(pretrain_human) 중 어느 쪽이 scRNA 환자로 전이되는가
+results:
+- OOF kidney 0.776 vs human 0.799 이나 환자 AUROC kidney 0.875 vs human 0.500
+- 거부 recall 4/4 vs 1/4.
+tags:
+- scGPT
+- pretrain_kidney
+- pretrain_human
+- 백본 비교
+- array→sc
+sources:
+  report_dir: archive/results_by_date/2026-06-02_kidney_vs_human_backbone
+  worklog: scGPT/WORKLOG 06-02; scGPT/SESSIONS
+figures: []

@@ -1,0 +1,20 @@
+id: 2026-06-19-union19-logo-intersect18
+title: 19개 union 확장 LOGO finetune → E-MTAB predict-cell + intersect18 학습셋
+date: '2026-06-19'
+theme: transfer
+kind: experiment
+question: 학습 microarray 를 19개 시리즈로 늘리면 scRNA 환자 전이가 좋아지는가
+results:
+- in-domain pooled OOF 0.8166, per-dataset 0.893±0.088
+- cross-domain E-MTAB p60 0.500(adapter_8000 0.833) → 데이터 확장 무익. intersect18 2162×11,088.
+tags:
+- scGPT
+- LOGO
+- 데이터 확장
+- array→sc
+- E-MTAB-12051
+sources:
+  report_dir: archive/results_by_date/2026-06-19_union19_logo_intersect18
+  code: archive/scgpt_2026H1/data/scripts/prognosis_microarray_adapter_multidataset.py
+  worklog: SESSIONS 06-19
+figures: []

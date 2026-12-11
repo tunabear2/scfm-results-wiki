@@ -1,0 +1,21 @@
+id: 2026-07-05-best-micro2sc-3factors
+title: 최고 microarray→SC 결과 발굴·재현·3요인 분석 (49 finetune run 정리)
+date: '2026-07-05'
+theme: transfer
+kind: experiment
+question: 49개 미세조정 런 중 최고 array→sc 결과는 무엇이고 그 성능을 만든 요인은 무엇인가
+results:
+- 전체25 0.942 / E-MTAB16 0.875
+- 재현 OOF 10자리 일치
+- 3요인 = 균형 bulk 627 × 동질 코호트 × msl8000.
+tags:
+- scGPT
+- adapter_8000
+- array→sc
+- 재현
+- 요인 분석
+sources:
+  report_dir: archive/results_by_date/2026-07-05_best_micro2sc_3factors
+  code: archive/scgpt_2026H1/data/scripts/reproduce_best_adapter8000.sh
+  worklog: SESSIONS 07-05 (scGPT)
+figures: []

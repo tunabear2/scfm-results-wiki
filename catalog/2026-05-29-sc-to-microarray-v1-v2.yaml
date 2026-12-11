@@ -1,0 +1,19 @@
+id: 2026-05-29-sc-to-microarray-v1-v2
+title: prognosis_sc_to_microarray.py (sc 학습→array 1회 평가) + v2 encoder-mode (05-29~30)
+date: '2026-05-29'
+theme: transfer
+kind: method
+question: scRNA 로 학습해 microarray 에서 한 번만 평가하는 설계를 누수 없이 어떻게 짜는가
+results:
+- 누수 차단 5원칙, train-mode 3종
+- v2 --encoder-mode {freeze,last_n,full} + encoder 체크포인트 저장.
+tags:
+- sc→array
+- 누수 차단
+- scGPT
+- encoder-mode
+sources:
+  report_dir: archive/results_by_date/2026-05-29_sc_to_microarray_v1_v2
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_sc_to_microarray.py
+  worklog: SESSIONS 05-29, 05-30
+figures: []

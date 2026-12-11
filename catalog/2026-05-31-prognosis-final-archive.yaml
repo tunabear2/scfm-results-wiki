@@ -1,0 +1,20 @@
+id: 2026-05-31-prognosis-final-archive
+title: 권고 모델 단일 스크립트 prognosis_final.py + 아카이브
+date: '2026-05-31'
+theme: transfer
+kind: method
+question: sc→array 탐색 결과를 권고 모델 한 스크립트로 정리하면 성능은 얼마인가
+results:
+- 외부 AUROC 0.712(0.708±0.011)
+- gene_pool_17704.json
+- 탐색 스크립트 13개 아카이브.
+tags:
+- sc→array
+- scGPT
+- prognosis_final
+- 정리
+sources:
+  report_dir: archive/results_by_date/2026-05-31_prognosis_final_archive
+  code: archive/scgpt_2026H1/data/scripts/prognosis_final.py
+  worklog: SESSIONS 05-31 (정리/통합)
+figures: []

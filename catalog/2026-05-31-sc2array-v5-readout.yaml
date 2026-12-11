@@ -1,0 +1,19 @@
+id: 2026-05-31-sc2array-v5-readout
+title: v5 readout 전수 (cls/mean/max/meancls/meanmax/allcat)
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: scGPT readout(cls/mean/max 등)을 바꾸면 sc→array 전이가 유전자 공간을 넘는가
+results:
+- 전이 0.399~0.455, oracle 0.70~0.72 < raw gene 0.82
+- FUSION 0.570. 어떤 readout 도 gene-space 못 넘음.
+tags:
+- sc→array
+- scGPT
+- readout
+- CLS
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v5_readout
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_scgpt_readout_v5.py
+  worklog: SESSIONS 05-31 (v5)
+figures: []

@@ -1,0 +1,21 @@
+id: 2026-07-20-fm-multidataset-benchmark
+title: 6 모델 × 5 데이터셋 다중 벤치마크
+date: '2026-07-20'
+theme: benchmark
+kind: experiment
+question: 6개 FM 임베딩이 5개 데이터셋에서 모두 추출되고 생물학적 축을 구분하는가
+results:
+- 30조합 전부 성공
+- Geneformer expm1 함정(zheng68k 0.389→0.518)
+- 배치축 AUROC 1.000, 음성대조 0.46~0.53.
+tags:
+- 6 FM
+- 벤치마크
+- Geneformer
+- zheng68k
+- 음성 대조
+sources:
+  report_dir: archive/results_by_date/2026-07-20_fm_multidataset_benchmark
+  code: archive/embed/eval_benchmark.py
+  worklog: SESSIONS 07-20 (벤치마크); embed/WORKLOG §10
+figures: []

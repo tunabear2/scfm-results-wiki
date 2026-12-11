@@ -1,0 +1,21 @@
+id: 2026-06-10-adapter8000-kidney-sc5-run1-run2
+title: adapter_8000 → kidney scRNA 5개 predict-cell (Run1) + 공통 gene 재학습 Run2 (06-10~12)
+date: '2026-06-10'
+theme: transfer
+kind: experiment
+question: adapter_8000 이 E-MTAB 외 kidney scRNA 5개 데이터셋에서도 작동하는가, 공통 유전자로 재학습하면 달라지는가
+results:
+- GSE195719 AUROC 1.000
+- Run2(16,888 gene) GSE145927 +0.06~0.07, AK2 +0.097
+- bulk CV 0.776→0.758.
+tags:
+- scGPT
+- adapter_8000
+- predict-cell
+- GSE195719
+- GSE145927
+sources:
+  report_dir: archive/results_by_date/2026-06-10_adapter8000_kidney_sc5_run1_run2
+  code: archive/scgpt_2026H1/data/scripts/predict_all_scgpt.sh
+  worklog: SESSIONS 06-10, 06-12
+figures: []

@@ -1,0 +1,18 @@
+id: 2026-05-14-gse147089-rma-fix
+title: GSE147089 RMA 손상 발견·수정 (버그)
+date: '2026-05-14'
+theme: preprocessing
+kind: experiment
+question: GSE147089 RMA 값이 전부 같은 값으로 나온 원인은 무엇이고 어떻게 고치는가
+results:
+- 전체가 −19.93 단일값(rma_background alpha 고정) → 하위 25 % 로 배경 추정, X [1.85, 15.11], (224, 21463).
+tags:
+- GSE147089
+- RMA
+- 버그
+- microarray
+sources:
+  report_dir: archive/results_by_date/2026-05-14_gse147089_rma_fix
+  code: archive/scgpt_2026H1/data/preprocess/harmonize.py
+  worklog: SESSIONS 05-14; scGPT/WORKLOG
+figures: []

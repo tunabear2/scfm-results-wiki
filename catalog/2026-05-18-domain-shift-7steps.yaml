@@ -1,0 +1,22 @@
+id: 2026-05-18-domain-shift-7steps
+title: Domain Shift 7단계 (bulk array → scRNA) + pretrain_kidney vs pretrain_human (거부반응 테스트 v2 시작)
+date: '2026-05-18'
+theme: transfer
+kind: experiment
+question: bulk microarray 로 학습한 거부 분류가 scRNA-seq 환자로 넘어갈 때 도메인 차이를 어디까지 줄일 수 있는가
+results:
+- DEG zero-shot 0.542 → Pseudobulk+ComBat 0.875 → scGPT 임베딩 전이 0.938 → CORAL+DANN 0.958 → Grand ensemble 1.000(overfit)
+- kidney 0.938 vs human 0.500.
+tags:
+- scGPT
+- domain shift
+- array→sc
+- ComBat
+- CORAL
+- DANN
+- E-MTAB-12051
+sources:
+  report_dir: archive/results_by_date/2026-05-18_domain_shift_7steps
+  code: archive/scgpt_2026H1/data/scripts/domain_shift_diagnosis.py
+  worklog: SESSIONS 05-18; scGPT/WORKLOG Domain Shift
+figures: []

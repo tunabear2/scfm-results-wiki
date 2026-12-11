@@ -1,0 +1,30 @@
+id: 2026-05-28-distribution-viz-minmax
+title: 분포 비교 시각화·min-max 전처리
+date: '2026-05-28'
+theme: preprocessing
+kind: experiment
+question: RMA · zeroing · min-max 중 어느 전처리가 microarray 를 scRNA pseudobulk 분포에 가장 가깝게 만드는가
+results:
+- '공통 17,736 gene mean 상관: RMA vs pseudobulk Pearson 0.746 > min-max 0.740 > zeroing 0.702'
+- scgpt_training_data_minmax.h5ad 생성.
+tags:
+- RMA
+- zeroing
+- min-max
+- pseudobulk
+- 분포 비교
+sources:
+  report_dir: archive/results_by_date/2026-05-28_distribution_viz_minmax
+  code: archive/scgpt_2026H1/data/compare_datasets_violin.py
+  worklog: SESSIONS 05-28
+figures:
+- path: archive/scgpt_2026H1/data/scatter_pseudobulk_vs_rma_v3.png
+  caption: RMA 그대로와 scRNA pseudobulk 의 유전자 평균(공통 17,736). Pearson 0.746, Spearman 0.738.
+- path: archive/scgpt_2026H1/data/scatter_pseudobulk_vs_minmax_v3.png
+  caption: min-max 스케일 뒤. Pearson 0.740, Spearman 0.737 — 0 근처에 점이 몰린다.
+- path: archive/scgpt_2026H1/data/scatter_pseudobulk_vs_zeroed_v3.png
+  caption: RMA 5 이하를 0 으로 만든 뒤. Pearson 0.702, Spearman 0.736 — 세 전처리 모두 순위 상관은 같고 Pearson 만 조금 달라진다.
+- path: archive/scgpt_2026H1/data/scatter_scrna_vs_microarray_v3.png
+  caption: microarray RMA 평균과 scRNA 세포 평균(공통 17,736). Pearson 0.562, Spearman 0.739.
+- path: archive/scgpt_2026H1/data/scatter_cell_sample_nonzero.png
+  caption: 세포 × 샘플 전체 조합(53,628 세포 × 627 샘플)에서 비영 유전자 평균 비교. Pearson 0.658, Spearman 0.645(20만 표본).

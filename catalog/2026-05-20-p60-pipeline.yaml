@@ -1,0 +1,19 @@
+id: 2026-05-20-p60-pipeline
+title: p60 재현 파이프라인 rejection_score_p60.py
+date: '2026-05-20'
+theme: transfer
+kind: method
+question: p60(세포별 거부 확률의 60 백분위) 환자 점수를 한 스크립트로 재현할 수 있는가
+results:
+- AUC 1.0000, BalAcc 1.0000, Bootstrap 0.9451±0.041
+- threshold p60≥0.8283.
+tags:
+- p60
+- scGPT
+- 재현
+- E-MTAB-12051
+sources:
+  report_dir: archive/results_by_date/2026-05-20_p60_pipeline
+  code: archive/scgpt_2026H1/data/rejection_score_p60.py
+  worklog: SESSIONS 05-20 (p60)
+figures: []

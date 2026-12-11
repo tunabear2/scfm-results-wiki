@@ -1,0 +1,21 @@
+id: 2026-05-04-scgpt-binary-classification-v1
+title: B17 vs B25_CTRL cell-level 분류기 1차 + 2차 재실행 + GSM 8명 추론 (거부반응 테스트 v1)
+date: '2026-05-04'
+theme: transfer
+kind: experiment
+question: scGPT 를 미세조정하면 거부(B17) 세포와 대조(B25_CTRL) 세포를 구분할 수 있는가
+results:
+- Phase1 head-only Val AUC 0.66 → Phase2 full FT Test 0.960
+- 재실행 Test AUC 0.9969, Acc 97.03 %
+- GSM 8명 전원 양성. 세포 단위 분할이라 낙관.
+tags:
+- scGPT
+- 거부반응 분류
+- cell-level
+- fine-tuning
+- B17/B25
+sources:
+  report_dir: archive/results_by_date/2026-05-04_scgpt_binary_classification_v1
+  code: archive/scgpt_2026H1/classification.py
+  worklog: SESSIONS 05-04; scGPT/WORKLOG
+figures: []

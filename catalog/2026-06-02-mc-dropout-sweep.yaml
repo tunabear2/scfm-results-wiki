@@ -1,0 +1,17 @@
+id: 2026-06-02-mc-dropout-sweep
+title: predict-cell MC-dropout sweep (0~0.30)
+date: '2026-06-02'
+theme: transfer
+kind: experiment
+question: predict-cell 의 MC-dropout 비율을 바꾸면 환자 순위가 흔들리는가
+results:
+- AUROC(mean) 0.875 / (p60) 0.896 전부 불변, mc_std 선형 증가 → 환자 순위 robust.
+tags:
+- MC-dropout
+- predict-cell
+- scGPT
+- 강건성
+sources:
+  report_dir: archive/results_by_date/2026-06-02_mc_dropout_sweep
+  worklog: SESSIONS 06-02
+figures: []

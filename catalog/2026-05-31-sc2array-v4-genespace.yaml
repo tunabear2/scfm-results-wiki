@@ -1,0 +1,20 @@
+id: 2026-05-31-sc2array-v4-genespace
+title: v4 gene-space (pseudobulk → per-domain z → L2 LR)
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: scGPT 임베딩 대신 유전자 공간(pseudobulk → 도메인별 z)에서 선형 모델을 쓰면 전이가 되는가
+results:
+- PRIMARY 0.647±0.006
+- scGPT 임베딩 단독 0.399(음의 상관)
+- feature selection 해로움.
+tags:
+- sc→array
+- gene-space
+- pseudobulk
+- logistic regression
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v4_genespace
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_gene_space_v4.py
+  worklog: SESSIONS 05-31 (v4)
+figures: []

@@ -1,0 +1,19 @@
+id: 2026-07-20-cellfm-torch-port
+title: CellFM PyTorch 이식 cellfm_torch.py
+date: '2026-07-20'
+theme: fm
+kind: method
+question: MindSpore 로 된 CellFM 을 PyTorch 로 옮겨도 수치가 같은가
+results:
+- cls_token 코사인 최소 1.000000, 상대오차 중앙 4.64e-07
+- CPU 46분 → H200 13.6초(≈200배).
+tags:
+- CellFM
+- PyTorch 이식
+- MindSpore
+- 검증
+sources:
+  report_dir: archive/results_by_date/2026-07-20_cellfm_torch_port
+  code: archive/embed/cellfm_torch.py
+  worklog: SESSIONS 07-20; embed/WORKLOG §8
+figures: []

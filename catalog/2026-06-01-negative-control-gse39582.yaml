@@ -1,0 +1,19 @@
+id: 2026-06-01-negative-control-gse39582
+title: 음성 대조 GSE39582 (대장암 585) + 랜덤 라벨
+date: '2026-06-01'
+theme: transfer
+kind: experiment
+question: 거부와 무관한 데이터(대장암)와 랜덤 라벨로 돌려도 같은 성능이 나오는가 — 0.776/0.875 는 진짜 신호인가
+results:
+- finetune OOF 0.515, predict-cell 0.458 = 우연 → 0.776/0.875 는 진짜 신호. homemade RMA 언더플로 → erfcx 수정.
+tags:
+- 음성 대조
+- GSE39582
+- 랜덤 라벨
+- scGPT
+- RMA
+sources:
+  report_dir: archive/results_by_date/2026-06-01_negative_control_gse39582
+  code: archive/scgpt_2026H1/data/preprocess/harmonize.py
+  worklog: SESSIONS 06-01 (음성 대조)
+figures: []

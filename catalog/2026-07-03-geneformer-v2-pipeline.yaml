@@ -1,0 +1,21 @@
+id: 2026-07-03-geneformer-v2-pipeline
+title: Geneformer-V2 백본 파이프라인 + 데이터 전처리
+date: '2026-07-03'
+theme: fm
+kind: method
+question: scGPT 용 adapter+head 파이프라인을 Geneformer-V2 백본으로 옮길 수 있는가
+results:
+- geneformer2.py(adapter+head+predict-cell)
+- 사용 gene 토큰 20,271
+- train 627×17,534.
+tags:
+- Geneformer
+- V2
+- adapter
+- predict-cell
+- 파이프라인
+sources:
+  report_dir: archive/results_by_date/2026-07-03_geneformer_v2_pipeline
+  code: archive/geneformer_scripts/geneformer2.py
+  worklog: SESSIONS 07-03; geneformer/WORKLOG
+figures: []

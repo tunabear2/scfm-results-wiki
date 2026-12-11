@@ -1,0 +1,20 @@
+id: 2026-05-31-sc2array-v6-v8-signature
+title: v6 거부 시그니처 71유전자 + v7 gene-embedding table 투영 + v8 scGPT-WEIGHTED 시그니처
+date: '2026-05-31'
+theme: transfer
+kind: experiment
+question: 거부 시그니처 유전자와 scGPT 유전자 임베딩 투영으로 sc→array 천장을 올릴 수 있는가
+results:
+- 무학습 SIG-SCORE 0.809
+- v7 Z=expr@E cpm 0.664(CLS 0.40)
+- v8 WEIGHTED 0.8155(천장).
+tags:
+- sc→array
+- 거부 시그니처
+- gene embedding
+- scGPT
+sources:
+  report_dir: archive/results_by_date/2026-05-31_sc2array_v6_v8_signature
+  code: archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_gene_space_v6.py
+  worklog: SESSIONS 05-31 (v6~v8)
+figures: []

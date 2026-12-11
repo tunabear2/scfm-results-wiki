@@ -1,0 +1,19 @@
+id: 2026-07-06-scgpt-raw-vs-zeroed
+title: scGPT RAW vs Zeroed RMA ablation (Geneformer 대조) + geneformer2.py 구조 옵션
+date: '2026-07-06'
+theme: preprocessing
+kind: experiment
+question: scGPT 에서도 zeroing 이 raw RMA 보다 전이에 유리한가(Geneformer 대조)
+results:
+- 'RAW/Zeroed: OOF 0.756/0.776, E-MTAB16 0.729/0.833, 25명 p60 0.814/0.923 → zeroing +0.10 향상.'
+tags:
+- scGPT
+- zeroing
+- RMA
+- array→sc
+- 25환자
+sources:
+  report_dir: archive/results_by_date/2026-07-06_scgpt_raw_vs_zeroed
+  code: archive/scgpt_2026H1/data/scripts/build_rma_vs_zeroed.py
+  worklog: SESSIONS 07-06
+figures: []

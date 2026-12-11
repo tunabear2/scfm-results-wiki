@@ -1,0 +1,32 @@
+id: 2026-07-05-geneformer-raw-vs-zeroed
+title: Geneformer-V2 raw RMA 학습 + SC 6종 predict-cell + zeroed ablation
+date: '2026-07-05'
+theme: preprocessing
+kind: experiment
+question: Geneformer-V2 에서 raw RMA 학습과 zeroed RMA 학습 중 어느 쪽이 scRNA 로 전이되는가
+results:
+- 'raw: in-domain 0.666, SC 출력 ≈0.488 상수(E-MTAB 0.083)'
+- 'zeroed: 0.680, GSE195719 1.000.'
+tags:
+- Geneformer
+- zeroing
+- RMA
+- array→sc
+- predict-cell
+sources:
+  report_dir: archive/results_by_date/2026-07-05_geneformer_raw_vs_zeroed
+  code: archive/geneformer_scripts/plot_raw_vs_zeroed.py
+  worklog: SESSIONS 07-05 (geneformer); geneformer/WORKLOG
+figures:
+- path: archive/geneformer_scripts/results/raw_vs_zeroed_auroc.png
+  caption: Geneformer-V2 array→SC 전이. in-domain CV 는 raw 0.666 / zeroed 0.680 으로 비슷하지만 E-MTAB-12051 은 0.083 → 0.500, GSE195719 는 0.500 → 1.000 으로 zeroed 만 회복한다.
+- path: archive/geneformer_scripts/results/predict_score_raw_vs_zeroed.png
+  caption: 환자별 p60 점수. raw 학습은 모든 환자가 약 0.488 로 사실상 상수이고, zeroed 학습은 약 0.43 근처에서 조금 벌어진다.
+- path: archive/geneformer_scripts/results/combined25_raw_vs_zeroed.png
+  caption: scRNA 6개 코호트 25명(거부 12 / 비거부 13)을 합친 점수. 25명 AUROC raw 0.372, zeroed 0.609. 데이터셋마다 점수 높이가 달라 합친 AUROC 에는 배치 차이가 섞인다.
+- path: archive/geneformer_scripts/results/combined25_bar_raw_vs_zeroed.png
+  caption: 25명 점수를 높은 순으로 정렬. zeroed 학습에서 상위에 거부 환자가 더 많이 온다.
+- path: archive/geneformer_scripts/results/rejection_zeroed/training_summary.png
+  caption: zeroed 학습의 5-fold 검증 AUROC. 평균 0.680 ± 0.024.
+more_figure_dirs:
+- archive/geneformer_scripts/results

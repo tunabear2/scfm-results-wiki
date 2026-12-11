@@ -1,0 +1,22 @@
+id: 2026-06-14-kidney-microarray-24-rma
+title: kidney microarray 24개 RMA (r_affy) + 진단 라벨 분포 정리 + 디스크 정리
+date: '2026-06-14'
+theme: data
+kind: data
+question: kidney microarray 24개 시리즈를 같은 RMA 절차로 다시 정량할 수 있는가
+results:
+- 24/24 OK, 4,578 샘플
+- 문제 4종 해결(preprocessCore threading, CEL segfault 스크리닝 등)
+- zeroing+minmax
+- 라벨 21/22.
+tags:
+- RMA
+- microarray
+- r_affy
+- kidney
+- 진단 라벨
+sources:
+  report_dir: archive/results_by_date/2026-06-14_kidney_microarray_24_rma
+  code: archive/scgpt_2026H1/data/scripts/rma_affy_oligo.R
+  worklog: SESSIONS 06-14
+figures: []
