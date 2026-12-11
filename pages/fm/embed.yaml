@@ -1,0 +1,19 @@
+order: 1
+title: 임베딩 추출
+summary: 6개 FM 은 모델당 파일 1개(`fm/<모델>.py`)이고, `embed` 서브커맨드로 h5ad 에서 임베딩을 뽑는다. 아래 코드는 각 파일에서 embed 가 실제로 부르는 부분(입력 로딩 · 전처리 · 백본 로드 · 인코딩)만 추린 것이다.
+flow: [h5ad, 유전자 정렬 · 값 변환 · 토큰화, 백본 로드, 인코딩, embeddings.npz]
+notes:
+  - 원 파일은 모델당 7천 줄 안팎이고 adapt · prognosis · selftest 가 한 파일에 같이 들어 있다. 여기 실린 것은 발췌라서 이것만 따로 실행되지는 않는다.
+  - 모델마다 conda env 와 입력 축이 다르다 (Geneformer · scLong 은 Ensembl 축, 나머지는 symbol 축).
+steps:
+  - name: 실행 (모델별 플래그)
+    code:
+      - {path: scripts/analysis/clf_v1/run_embed.sh, note: 6 FM 임베딩 러너 — 모델별 env · 입력 · 플래그}
+  - name: 모델별 코드
+    code:
+      - {path: fm/scgpt.py, part: embed, note: 'scGPT — embed 에 쓰이는 부분'}
+      - {path: fm/geneformer.py, part: embed, note: 'Geneformer — embed 에 쓰이는 부분'}
+      - {path: fm/scbert.py, part: embed, note: 'scBERT — embed 에 쓰이는 부분'}
+      - {path: fm/scfoundation.py, part: embed, note: 'scFoundation — embed 에 쓰이는 부분'}
+      - {path: fm/sclong.py, part: embed, note: 'scLong — embed 에 쓰이는 부분'}
+      - {path: fm/cellfm.py, part: embed, note: 'CellFM — embed 에 쓰이는 부분'}

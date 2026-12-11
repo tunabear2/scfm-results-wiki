@@ -42,12 +42,15 @@ THEMES = {
     "rejection": ("장기 이식 거부반응 classifier test", "거부반응 분류기 실험"),
     "survival": ("장기 이식 생존 예측 테스트", "이식 후 생존(graft loss) 예측 실험"),
 }
+PAGES = ROOT / "pages"  # 주제 탭 안의 코드 페이지 정의: pages/<theme>/<이름>.yaml (형식은 modality/*.yaml 과 같다)
 MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)
 STRIPPED = ROOT / ".stripped"  # 주석을 지운 코드 사본 (검증용, git 제외)
 MODALITY_NAME = "모달리티"
 MODALITY_DESC = "Microarray · Bulk · Single-cell 별 전처리 순서와 코드"
 LANG = {".py": "python", ".r": "r", ".sh": "bash", ".smk": "python", ".yaml": "yaml", ".yml": "yaml"}
-SECRET = re.compile(r"(?i)(api[_-]?key|secret|passw(or)?d|token)\s*[=:]\s*\S")
+SECRET = re.compile(  # 자격증명처럼 보이는 것만: 긴 문자열 리터럴 대입, 알려진 키 접두사 (모델의 pad_token 등은 해당 없음)
+    r"""(?i)(api[_-]?key|secret|passw(or)?d|(access|auth|hf|bearer)[_-]?token)\s*[=:]\s*['"][^'"\s]{12,}['"]"""
+    r"""|\b(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16})\b""")
 
 KINDS = {"experiment": "실험", "deck": "발표 자료", "data": "데이터", "method": "방법·구현"}
 
@@ -327,17 +330,80 @@ def strip_comments(src: str, suffix: str) -> str:
     return src
 
 
-def load_modalities() -> list[dict]:
+_BANNER = re.compile(r"^# ─+ (\d+)\. (.*?)\s*─*$")
+PART_ROOT = {"embed": "cmd_embed", "finetune": "cmd_adapt"}
+
+
+def extract_part(src: str, part: str) -> str:
+    """fm/<모델>.py 에서 서브커맨드 하나가 실제로 부르는 최상위 정의만 추린다.
+
+    embed    : cmd_embed 가 닿는 정의 중 어댑터 섹션 앞(설정 · 입력 · 전처리 · backbone)에 있는 것 + import
+    finetune : cmd_adapt 가 닿는 정의 중 side-adapter · adapt 섹션에 있는 것
+    """
+    root = PART_ROOT[part]
+    lines = src.split("\n")
+    secs = [(i + 1, m.group(2).lower()) for i, l in enumerate(lines) if (m := _BANNER.match(l))]
+    ft_start = [i for i, t in secs if t.startswith("side-adapter")]
+    if not ft_start:
+        sys.exit("extract_part: side-adapter 섹션 배너가 없음")
+
+    def sec(lineno: int) -> str:
+        cur = ""
+        for i, t in secs:
+            if i > lineno:
+                break
+            cur = t
+        return cur
+
+    tree = ast.parse(src)
+    named: dict[str, ast.AST] = {}
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            named[n.name] = n
+        elif isinstance(n, (ast.Assign, ast.AnnAssign)):
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                for x in ast.walk(t):
+                    if isinstance(x, ast.Name):
+                        named.setdefault(x.id, n)
+    if root not in named:
+        sys.exit(f"extract_part: {root} 없음")
+    seen, stack = set(), [root]
+    while stack:
+        nm = stack.pop()
+        if nm in seen:
+            continue
+        seen.add(nm)
+        stack += [x.id for x in ast.walk(named[nm]) if isinstance(x, ast.Name) and x.id in named and x.id not in seen]
+    keep = {id(named[nm]) for nm in seen}
+    out = []
+    for n in tree.body:
+        t = sec(n.lineno)
+        is_ft = t.startswith("side-adapter") or t.startswith("adapt")
+        if isinstance(n, (ast.Import, ast.ImportFrom)):
+            ok = part == "embed"
+        elif id(n) not in keep:
+            ok = False
+        elif n is named[root]:
+            ok = True
+        else:
+            ok = (n.lineno < ft_start[0]) if part == "embed" else is_ft
+        if ok:
+            first = min([n.lineno] + [d.lineno for d in getattr(n, "decorator_list", [])])
+            out.append("\n".join(lines[first - 1: n.end_lineno]))
+    return "\n\n".join(out)
+
+
+def load_code_pages(d: Path) -> list[dict]:
     ms = []
-    for f in sorted(MODALITY.glob("*.yaml")):
+    for f in sorted(d.glob("*.yaml")):
         m = yaml.safe_load(f.read_text())
         m["key"] = f.stem
         ms.append(m)
     return sorted(ms, key=lambda m: (m.get("order", 99), m["key"]))
 
 
-def modality_page(m: dict) -> tuple[str, int]:
-    """모달리티 1개 페이지. 코드는 DW 의 파일을 읽어 주석을 지운 뒤 접힌 블록으로 싣는다."""
+def code_page(m: dict) -> tuple[str, int]:
+    """코드 페이지 1개. DW 의 파일을 읽어 (필요하면 발췌하고) 주석을 지운 뒤 접힌 블록으로 싣는다."""
     L = [f"# {m['title']}", "", str(m.get("summary", "")), ""]
     if m.get("flow"):
         L += ['<p class="rf-flow">' + "<b>→</b>".join(f"<span>{esc(x)}</span>" for x in m["flow"]) + "</p>", ""]
@@ -354,16 +420,20 @@ def modality_page(m: dict) -> tuple[str, int]:
                 print(f"  ! {m['key']}: 코드 없음 {c['path']}", file=sys.stderr)
                 continue
             body = src.read_text(errors="replace").rstrip("\n")
+            total = body.count("\n") + 1
+            if c.get("part"):
+                body = extract_part(body, c["part"])
             body = strip_comments(body, src.suffix)  # 주석 · docstring 은 빼고 동작하는 코드만 싣는다
-            (STRIPPED / c["path"]).parent.mkdir(parents=True, exist_ok=True)
-            (STRIPPED / c["path"]).write_text(body + "\n")
+            keep = STRIPPED / (str(c["path"]) + (f".{c['part']}" if c.get("part") else ""))
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            keep.write_text(body + "\n")
             if SECRET.search(body):
                 sys.exit(f"{c['path']}: 비밀값처럼 보이는 줄이 있어 중단")
             lines = body.split("\n")
             note = f" — {c['note']}" if c.get("note") else ""
-            title = f"{src.name}{note} ({len(lines)}줄)".replace('"', "'")
-            L += [f'??? example "{title}"', "",
-                  f"    ````{LANG.get(src.suffix.lower(), 'text')}"]
+            size = f"{len(lines):,}줄, 원 파일 {total:,}줄에서 발췌" if c.get("part") else f"{len(lines):,}줄"
+            title = (f"{c['note']} ({size})" if c.get("part") else f"{src.name}{note} ({size})").replace('"', "'")
+            L += [f'??? example "{title}"', "", f"    ````{LANG.get(src.suffix.lower(), 'text')}"]
             L += ["    " + ln.replace("\t", "    ") for ln in lines] + ["    ````", ""]
             n += 1
     return "\n".join(L), n
@@ -470,26 +540,37 @@ def main() -> None:
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{t['id']}.md").write_text(task_page(t))
 
+    code_pages: dict[str, list[dict]] = {}
+    n_code = 0
     for key, (name, desc) in THEMES.items():
         ts = by_theme.get(key, [])
         d = DOCS / "themes" / key
         d.mkdir(parents=True, exist_ok=True)
+        cps = code_pages[key] = load_code_pages(PAGES / key)
         L = [f"# {name}", "", desc, ""]
+        if cps:
+            L += ["## 코드", "", '<div class="rf-themes">']
+            for m in cps:
+                text, n = code_page(m)
+                n_code += n
+                (d / f"{m['key']}.md").write_text(text)
+                L.append(f'<a class="rf-theme" href="{m["key"]}.html"><strong>{esc(m["title"])}</strong><span>{esc(m.get("summary", ""))}</span><em>코드 {n}개</em></a>')
+            L += ["</div>", ""]
         if ts:
-            L += [f"작업 {len(ts)}건 · 대표 figure {sum(len(t['placed']) for t in ts)}장 · 결과 표 {sum(len(t['tables']) for t in ts)}개", ""]
+            L += ["## 작업 기록", "", f"작업 {len(ts)}건 · 대표 figure {sum(len(t['placed']) for t in ts)}장 · 결과 표 {sum(len(t['tables']) for t in ts)}개", ""]
             L += ['<div class="rf-cards">'] + [card(t, "../../", key) for t in ts] + ["</div>", ""]
-        else:
+        elif not cps:
             L += ["아직 항목이 없습니다.", ""]
         (d / "index.md").write_text("\n".join(L))
 
     # 모달리티 (전처리 코드)
-    mods = load_modalities()
+    mods = load_code_pages(MODALITY)
     (DOCS / "modality").mkdir(parents=True, exist_ok=True)
-    n_code = 0
+    n_mod = 0
     cards = []
     for m in mods:
-        text, n = modality_page(m)
-        n_code += n
+        text, n = code_page(m)
+        n_mod += n
         (DOCS / "modality" / f"{m['key']}.md").write_text(text)
         cards.append(f'<a class="rf-theme" href="{m["key"]}.html"><strong>{esc(m["title"])}</strong><span>{esc(m.get("summary", ""))}</span><em>코드 {n}개</em></a>')
     (DOCS / "modality" / "index.md").write_text("\n".join(
@@ -503,8 +584,8 @@ def main() -> None:
     L += ['<div class="rf-themes">']
     for key, (name, desc) in THEMES.items():
         ts = by_theme.get(key, [])
-        L.append(f'<a class="rf-theme" href="themes/{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>작업 {len(ts)}건</em></a>')
-    L.append(f'<a class="rf-theme" href="modality/index.html"><strong>{esc(MODALITY_NAME)}</strong><span>{esc(MODALITY_DESC)}</span><em>코드 {n_code}개</em></a>')
+        L.append(f'<a class="rf-theme" href="themes/{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>코드 페이지 {len(code_pages[key])}개 · 작업 {len(ts)}건</em></a>')
+    L.append(f'<a class="rf-theme" href="modality/index.html"><strong>{esc(MODALITY_NAME)}</strong><span>{esc(MODALITY_DESC)}</span><em>코드 {n_mod}개</em></a>')
     L += ["</div>", ""]
     if tasks:
         L += ["## 최근 작업", "", '<div class="rf-cards">'] + [card(t, "") for t in tasks[:9]] + ["</div>", ""]
@@ -513,7 +594,8 @@ def main() -> None:
     # 큰 목차는 주제 3개 + 모달리티 (타임라인 · 갤러리 · 태그 페이지는 만들지 않는다). 홈은 사이트 제목을 누르면 간다.
     nav = []
     for key, (name, _) in THEMES.items():
-        items = [f"themes/{key}/index.md"] + [{t["title"]: f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
+        items = [f"themes/{key}/index.md"] + [{m["title"]: f"themes/{key}/{m['key']}.md"} for m in code_pages[key]]
+        items += [{t["title"]: f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
         nav.append({name: items})
     nav.append({MODALITY_NAME: ["modality/index.md"] + [{m["title"]: f"modality/{m['key']}.md"} for m in mods]})
     cfg = yaml.safe_load((ROOT / "theme" / "mkdocs.base.yml").read_text())

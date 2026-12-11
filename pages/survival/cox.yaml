@@ -1,0 +1,24 @@
+order: 1
+title: Cox 생존 예측 테스트 코드
+summary: 샘플 임베딩(raw / pseudo-cell)에 ridge Cox 를 얹어 C-index 를 재는 테스트(pseudosc_cox).
+flow: [샘플 발현, pseudo-cell 추출, 6 FM 임베딩, ridge Cox nested CV, Uno C · Harrell C]
+steps:
+  - name: 1. pseudo-cell 만들기
+    code:
+      - {path: scripts/analysis/pseudosc_cox/make_pseudocells.py, note: 샘플 발현 → pseudo-cell 반복 추출}
+  - name: 2. 임베딩 추출
+    code:
+      - {path: scripts/analysis/pseudosc_cox/run_embed.sh, note: raw · pseudo-cell 입력 × 6 FM}
+      - {path: scripts/analysis/pseudosc_cox/launch_all.sh, note: GPU 3 레인 병렬 실행}
+  - name: 3. Cox 평가
+    code:
+      - {path: scripts/analysis/pseudosc_cox/cox_eval.py, note: ridge Cox nested CV + 라벨 순열 null}
+      - {path: scripts/analysis/pseudosc_cox/plain_cox.py, note: 표준화 · PCA 없는 다변량 ridge Cox}
+  - name: 4. 헤드 · fine-tuning 변형
+    code:
+      - {path: scripts/analysis/pseudosc_cox/head_ft.py, note: Cox 헤드 학습 방식 비교 (ridge · MLP)}
+      - {path: scripts/analysis/pseudosc_cox/ft_e2e.py, note: 블록 확장 + Cox 헤드 end-to-end fine-tuning}
+      - {path: scripts/analysis/pseudosc_cox/ft_e2e_eval.py, note: end-to-end 결과 → Uno C · Harrell C}
+  - name: 5. 요약
+    code:
+      - {path: scripts/analysis/pseudosc_cox/summarize.py, note: 결과 요약 · 그림}

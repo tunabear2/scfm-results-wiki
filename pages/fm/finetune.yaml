@@ -1,0 +1,19 @@
+order: 2
+title: 블록 확장 (copy block) fine-tuning
+summary: 백본은 동결하고 마지막 블록의 복제본을 붙여 그 블록만 학습한다. `adapt` 서브커맨드(`--ft-mode adapter --adapter-kind block`)이고, 라벨 없이 각 모델의 원래 사전학습 목적함수로 이어 학습한다.
+flow: [h5ad, 전처리, 백본 동결 + 블록 복제본 부착, 자기지도 이어학습, adapter.pt]
+notes:
+  - 아래 코드는 각 파일에서 adapt 가 부르는 부분 중 어댑터 · 블록 확장 · 학습 루프만 추린 것이다. 전처리와 백본 로드는 임베딩 추출 페이지와 같은 코드를 쓴다.
+  - 같은 섹션에 있는 병렬 어댑터(bottleneck) 코드도 adapt 가 부르므로 함께 실려 있다.
+steps:
+  - name: 실행 (모델별 플래그)
+    code:
+      - {path: scripts/analysis/clf_v1/run_ft.sh, note: 절반으로 블록 확장 학습 → 나머지 절반을 동결 · 확장 두 가지로 임베딩}
+  - name: 모델별 코드
+    code:
+      - {path: fm/scgpt.py, part: finetune, note: 'scGPT — 어댑터 · 블록 확장 · adapt'}
+      - {path: fm/geneformer.py, part: finetune, note: 'Geneformer — 어댑터 · 블록 확장 · adapt'}
+      - {path: fm/scbert.py, part: finetune, note: 'scBERT — 어댑터 · 블록 확장 · adapt'}
+      - {path: fm/scfoundation.py, part: finetune, note: 'scFoundation — 어댑터 · 블록 확장 · adapt'}
+      - {path: fm/sclong.py, part: finetune, note: 'scLong — 어댑터 · 블록 확장 · adapt'}
+      - {path: fm/cellfm.py, part: finetune, note: 'CellFM — 어댑터 · 블록 확장 · adapt'}

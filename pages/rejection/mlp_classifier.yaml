@@ -1,0 +1,19 @@
+order: 1
+title: MLP classifier test 코드
+summary: 거부반응(NR vs Rejection) 이진분류 재검증(clf_v1). 동결 FM 임베딩 위에 MLP 헤드를 얹어 in-domain 과 cross-domain 을 잰다.
+flow: [입력 h5ad, 6 FM 임베딩, MLP 헤드 학습 · 평가, 요약 표]
+steps:
+  - name: 1. 입력 만들기
+    code:
+      - {path: scripts/analysis/clf_v1/make_inputs.py, note: pseudo-cell 입력 · fine-tuning 용 절반 분할}
+  - name: 2. 임베딩 추출
+    code:
+      - {path: scripts/analysis/clf_v1/run_embed_bulk.sh, note: bulk(GSE131179) 6 FM 동결 임베딩}
+      - {path: scripts/analysis/clf_v1/run_embed.sh, note: 범용 임베딩 러너}
+      - {path: scripts/analysis/clf_v1/run_ft.sh, note: 블록 확장 fine-tuning 후 임베딩}
+  - name: 3. MLP 헤드 분류
+    code:
+      - {path: scripts/analysis/clf_v1/classify.py, note: MLP 헤드 · in/cross-domain · 순열 · 부트스트랩}
+  - name: 4. 요약
+    code:
+      - {path: scripts/analysis/clf_v1/summarize.py, note: 과제 × feature AUROC 표 · 기준선 대비 Δ}
