@@ -9,12 +9,15 @@ docs/ 는 전부 생성물이므로 직접 고치지 않는다.
 from __future__ import annotations
 
 import csv
+import ast
 import hashlib
 import html
 import os
 import re
 import shutil
+import io
 import sys
+import tokenize
 from collections import defaultdict
 from pathlib import Path
 
@@ -40,6 +43,7 @@ THEMES = {
     "survival": ("장기 이식 생존 예측 테스트", "이식 후 생존(graft loss) 예측 실험"),
 }
 MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)
+STRIPPED = ROOT / ".stripped"  # 주석을 지운 코드 사본 (검증용, git 제외)
 MODALITY_NAME = "모달리티"
 MODALITY_DESC = "Microarray · Bulk · Single-cell 별 전처리 순서와 코드"
 LANG = {".py": "python", ".r": "r", ".sh": "bash", ".smk": "python", ".yaml": "yaml", ".yml": "yaml"}
@@ -200,6 +204,129 @@ def fig_html(full: str, thumb: str, caption: str, up: str, gallery: str, big: bo
     )
 
 
+def _squeeze(lines: list[str]) -> str:
+    """주석을 지워 비게 된 줄은 버리고, 빈 줄은 한 줄로 줄인다."""
+    out: list[str] = []
+    for ln in lines:
+        ln = ln.rstrip()
+        if ln or (out and out[-1]):
+            out.append(ln)
+    while out and not out[-1]:
+        out.pop()
+    return "\n".join(out)
+
+
+def _ast_nodoc(src: str, keep_module_doc: bool) -> str:
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if keep_module_doc and isinstance(node, ast.Module):
+                continue
+            b = node.body
+            if b and isinstance(b[0], ast.Expr) and isinstance(b[0].value, ast.Constant) and isinstance(b[0].value.value, str):
+                node.body = b[1:] or [ast.Pass()]
+    return ast.dump(tree)
+
+
+def strip_python(src: str) -> str:
+    """# 주석과 docstring 제거. __doc__ 를 쓰는 파일은 모듈 docstring 을 남긴다. AST 가 같지 않으면 중단."""
+    keep_mod = "__doc__" in src
+    lines = src.split("\n")
+    cuts: dict[int, int] = {}
+    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+        if tok.type == tokenize.COMMENT and not (tok.start[0] == 1 and tok.string.startswith("#!")):
+            cuts[tok.start[0]] = tok.start[1]
+    drop: set[int] = set()
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if keep_mod and isinstance(node, ast.Module):
+                continue
+            b = node.body
+            if b and isinstance(b[0], ast.Expr) and isinstance(b[0].value, ast.Constant) and isinstance(b[0].value.value, str):
+                if len(b) == 1:  # 본문이 docstring 뿐이면 그대로 둔다
+                    continue
+                drop.update(range(b[0].lineno, b[0].end_lineno + 1))
+    out = []
+    for i, ln in enumerate(lines, 1):
+        if i in drop:
+            continue
+        if i in cuts:
+            ln = ln[: cuts[i]]
+            if not ln.strip():
+                continue
+        out.append(ln)
+    res = _squeeze(out)
+    if _ast_nodoc(res, keep_mod) != _ast_nodoc(src, keep_mod):
+        sys.exit("strip_python: 주석 제거 후 AST 가 달라짐")
+    return res
+
+
+def strip_hash(src: str, shell: bool) -> str:
+    """R · bash 의 # 주석 제거. 따옴표 안의 # 는 건드리지 않는다. bash 는 단어 첫 글자인 # 만 주석이다."""
+    out, i, n, q = [], 0, len(src), ""
+    while i < n:
+        c = src[i]
+        if q:
+            out.append(c)
+            if c == "\\" and q != "'" and i + 1 < n and (shell or q != "`"):
+                out.append(src[i + 1]); i += 2; continue
+            if c == "\\" and q == "'" and not shell and i + 1 < n:
+                out.append(src[i + 1]); i += 2; continue
+            if c == q:
+                q = ""
+            i += 1; continue
+        if c == "\\" and i + 1 < n:
+            out.append(c); out.append(src[i + 1]); i += 2; continue
+        if c in "\"'`":
+            q = c; out.append(c); i += 1; continue
+        if c == "#":
+            prev = src[i - 1] if i else "\n"
+            shebang = i == 0 and src.startswith("#!")
+            if not shebang and (not shell or prev in " \t\n;|&("):
+                while i < n and src[i] != "\n":
+                    i += 1
+                continue
+        out.append(c); i += 1
+    return _squeeze("".join(out).split("\n"))
+
+
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1")
+
+
+def strip_shell(src: str) -> str:
+    """셸 스크립트. heredoc 본문은 셸 주석 규칙을 적용하지 않는다(파이썬이면 파이썬 규칙, 아니면 그대로)."""
+    lines, parts, chunk, i = src.split("\n"), [], [], 0
+    while i < len(lines):
+        ln = lines[i]
+        chunk.append(ln)
+        m = _HEREDOC.search(ln) if "<<<" not in ln else None
+        i += 1
+        if not m:
+            continue
+        end = next((j for j in range(i, len(lines)) if lines[j].strip() == m.group(2)), None)
+        if end is None:
+            sys.exit("strip_shell: heredoc 끝을 찾지 못함")
+        body = "\n".join(lines[i:end])
+        if re.search(r"(?i)\bpy(thon)?\d*\b", ln[: m.start()]):
+            body = strip_python(body)
+        parts += [strip_hash("\n".join(chunk), shell=True), body, lines[end]]
+        chunk, i = [], end + 1
+    if chunk:
+        parts.append(strip_hash("\n".join(chunk), shell=True))
+    return "\n".join(x for x in parts if x)
+
+
+def strip_comments(src: str, suffix: str) -> str:
+    suffix = suffix.lower()
+    if suffix == ".py":
+        return strip_python(src)
+    if suffix in {".r", ".sh"}:
+        if suffix == ".sh":
+            return strip_shell(src)
+        return strip_hash(src, shell=False)
+    return src
+
+
 def load_modalities() -> list[dict]:
     ms = []
     for f in sorted(MODALITY.glob("*.yaml")):
@@ -210,7 +337,7 @@ def load_modalities() -> list[dict]:
 
 
 def modality_page(m: dict) -> tuple[str, int]:
-    """모달리티 1개 페이지. 코드는 DW 의 파일을 그대로 읽어 접힌 블록으로 싣는다."""
+    """모달리티 1개 페이지. 코드는 DW 의 파일을 읽어 주석을 지운 뒤 접힌 블록으로 싣는다."""
     L = [f"# {m['title']}", "", str(m.get("summary", "")), ""]
     if m.get("flow"):
         L += ['<p class="rf-flow">' + "<b>→</b>".join(f"<span>{esc(x)}</span>" for x in m["flow"]) + "</p>", ""]
@@ -227,6 +354,9 @@ def modality_page(m: dict) -> tuple[str, int]:
                 print(f"  ! {m['key']}: 코드 없음 {c['path']}", file=sys.stderr)
                 continue
             body = src.read_text(errors="replace").rstrip("\n")
+            body = strip_comments(body, src.suffix)  # 주석 · docstring 은 빼고 동작하는 코드만 싣는다
+            (STRIPPED / c["path"]).parent.mkdir(parents=True, exist_ok=True)
+            (STRIPPED / c["path"]).write_text(body + "\n")
             if SECRET.search(body):
                 sys.exit(f"{c['path']}: 비밀값처럼 보이는 줄이 있어 중단")
             lines = body.split("\n")
