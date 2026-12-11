@@ -25,23 +25,11 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-21-fm-scripts-adapt-prognosis.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-27-fm-adapt-continued-pretraining.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-27-fm-backbone-vendoring-equivalence.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-07-27-fm-independent-impl.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-08-04-fm-continual-learning-side-adapter.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -62,10 +50,6 @@
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-09-15-panel-cls.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/benchmark/2026-09-29-fm-head-search-c105.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -150,6 +134,110 @@
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/data/2026-12-01-gse112927-embed-6fm.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/index.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-14-fewshot-rejection-head.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-22-end2end-ft-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-23-end2end-ft-v2-domainadapter.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-27-prognosis-microarray-adapter.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-27-v3-finetune-emtab-predict.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-31-sc2array-v11-v12-finetune.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-31-sc2array-v2-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-05-31-test-script-4backbone.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-06-02-attention-pooling-readout.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-06-20-batch-adapter-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-06-29-sc2sc-mil-vs-meanpool.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-01-sc2sc-aggregation-3way.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-08-frozen-vs-full-8runs.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-21-fm-scripts-adapt-prognosis.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-27-fm-adapt-continued-pretraining.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-30-zeroedmm-frozen-survival.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-31-three-stage-survival-pipeline.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-08-04-fm-continual-learning-side-adapter.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-08-05-side-adapter-stage1-stage2.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-08-18-panpcpm-stage1-adapt.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-08-26-adapter-restructure-block-expansion.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-09-01-cox-head-redesign.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-09-02-block-expansion-stage1-3.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-09-09-finetune-trials-7-8-9-forest.html</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-09-29-fm-head-search-c105.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -429,10 +517,6 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-14-fewshot-rejection-head.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-18-benchmark-v2-v5-p60.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -449,23 +533,7 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-22-end2end-ft-3way.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-23-end2end-ft-v2-domainadapter.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-24-domain-transfer-py.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-27-prognosis-microarray-adapter.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-27-v3-finetune-emtab-predict.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -478,14 +546,6 @@
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-goal-exp1-18.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v11-v12-finetune.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v2-3way.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -509,10 +569,6 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-test-script-4backbone.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-01-adapter8000-predictcell-qc.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -522,10 +578,6 @@
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-01-negative-control-gse39582.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-02-attention-pooling-readout.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -549,10 +601,6 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-20-batch-adapter-3way.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-23-merged7-to-sc6-predictcell.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -573,14 +621,6 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-06-29-sc2sc-mil-vs-meanpool.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-01-sc2sc-aggregation-3way.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-02-sc25-frozen-nested-lopo.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -590,10 +630,6 @@
     </url>
     <url>
          <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-05-best-micro2sc-3factors.html</loc>
-         <lastmod>2026-12-11</lastmod>
-    </url>
-    <url>
-         <loc>https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-07-08-frozen-vs-full-8runs.html</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>

@@ -7,13 +7,13 @@
       
       
       
-        <link rel="canonical" href="https://tunabear2.github.io/scfm-results-wiki/themes/transfer/2026-05-31-sc2array-v11-v12-finetune.html">
+        <link rel="canonical" href="https://tunabear2.github.io/scfm-results-wiki/themes/finetune/2026-07-30-zeroedmm-frozen-survival.html">
       
       
-        <link rel="prev" href="2026-05-31-sc2array-v2-3way.html">
+        <link rel="prev" href="2026-07-31-three-stage-survival-pipeline.html">
       
       
-        <link rel="next" href="2026-05-31-sc2array-goal-exp1-18.html">
+        <link rel="next" href="2026-07-27-fm-adapt-continued-pretraining.html">
       
       
         
@@ -24,7 +24,7 @@
     
     
       
-        <title>v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma - scFM 예후 연구 — 작업·결과 지도</title>
+        <title>GSE21374 zeroedmm → 6 FM 보존 우선 전처리 + frozen 생존 결과 - scFM 예후 연구 — 작업·결과 지도</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#v11-mlm-continued-pretrain-v12-ft-v12_rma" class="md-skip">
+        <a href="#gse21374-zeroedmm-6-fm-frozen" class="md-skip">
           콘텐츠로 이동
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma
+              GSE21374 zeroedmm → 6 FM 보존 우선 전처리 + frozen 생존 결과
             
           </span>
         </div>
@@ -302,13 +302,11 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="index.html" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../transfer/index.html" class="md-tabs__link">
           
   
   
@@ -337,6 +335,30 @@
     
   
   FM 구현·검증
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Fine-tuning·헤드 설계
 
         </a>
       </li>
@@ -655,8 +677,6 @@
       
   
   
-    
-  
   
   
     
@@ -726,51 +746,22 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
       
-        
-        
-      
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="index.html" class="md-nav__link ">
+            <a href="../transfer/index.html" class="md-nav__link ">
               
   
   
@@ -788,13 +779,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -814,35 +805,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-07-08-frozen-vs-full-8runs.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frozen vs Full 8런 매트릭스 구축·결과 (07-08~09) + 후속 전 cell·zeroed cross (07-13~19)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-07-05-best-micro2sc-3factors.html" class="md-nav__link">
+      <a href="../transfer/2026-07-05-best-micro2sc-3factors.html" class="md-nav__link">
         
   
   
@@ -870,7 +833,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-07-03-adapter-retrybest.html" class="md-nav__link">
+      <a href="../transfer/2026-07-03-adapter-retrybest.html" class="md-nav__link">
         
   
   
@@ -898,7 +861,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-07-02-sc25-frozen-nested-lopo.html" class="md-nav__link">
+      <a href="../transfer/2026-07-02-sc25-frozen-nested-lopo.html" class="md-nav__link">
         
   
   
@@ -926,63 +889,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-07-01-sc2sc-aggregation-3way.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    sc→sc 집계단위 3-way (cell / MEAN / MIL, 25환자, 5 seeds)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-06-29-sc2sc-mil-vs-meanpool.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    sc→sc Attention-MIL vs Mean-pool (prognosis_sc_mil.py) + 발표 초안 11 슬라이드
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-06-25-sc-to-sc-pooled-balanced.html" class="md-nav__link">
+      <a href="../transfer/2026-06-25-sc-to-sc-pooled-balanced.html" class="md-nav__link">
         
   
   
@@ -1010,7 +917,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-25-four-way-matrix-m1-m4.html" class="md-nav__link">
+      <a href="../transfer/2026-06-25-four-way-matrix-m1-m4.html" class="md-nav__link">
         
   
   
@@ -1038,7 +945,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-24-pbmc-bc-backbone-gse190329.html" class="md-nav__link">
+      <a href="../transfer/2026-06-24-pbmc-bc-backbone-gse190329.html" class="md-nav__link">
         
   
   
@@ -1066,7 +973,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-24-msl-1200-to-8000.html" class="md-nav__link">
+      <a href="../transfer/2026-06-24-msl-1200-to-8000.html" class="md-nav__link">
         
   
   
@@ -1094,7 +1001,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-23-merged7-to-sc6-predictcell.html" class="md-nav__link">
+      <a href="../transfer/2026-06-23-merged7-to-sc6-predictcell.html" class="md-nav__link">
         
   
   
@@ -1122,35 +1029,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-20-batch-adapter-3way.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    batch-adapter 3-way × 2 데이터셋 + E-MTAB predict-cell
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-06-19-union19-logo-intersect18.html" class="md-nav__link">
+      <a href="../transfer/2026-06-19-union19-logo-intersect18.html" class="md-nav__link">
         
   
   
@@ -1178,7 +1057,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-16-predictcell-combined25.html" class="md-nav__link">
+      <a href="../transfer/2026-06-16-predictcell-combined25.html" class="md-nav__link">
         
   
   
@@ -1206,7 +1085,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-10-adapter8000-kidney-sc5-run1-run2.html" class="md-nav__link">
+      <a href="../transfer/2026-06-10-adapter8000-kidney-sc5-run1-run2.html" class="md-nav__link">
         
   
   
@@ -1234,7 +1113,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-02-mc-dropout-sweep.html" class="md-nav__link">
+      <a href="../transfer/2026-06-02-mc-dropout-sweep.html" class="md-nav__link">
         
   
   
@@ -1262,7 +1141,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-02-kidney-vs-human-backbone.html" class="md-nav__link">
+      <a href="../transfer/2026-06-02-kidney-vs-human-backbone.html" class="md-nav__link">
         
   
   
@@ -1290,35 +1169,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-02-attention-pooling-readout.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Attention-pooling readout 변형 (prognosis_microarray_attnpool.py)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-06-01-negative-control-gse39582.html" class="md-nav__link">
+      <a href="../transfer/2026-06-01-negative-control-gse39582.html" class="md-nav__link">
         
   
   
@@ -1346,7 +1197,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-01-emtab-cell-qc.html" class="md-nav__link">
+      <a href="../transfer/2026-06-01-emtab-cell-qc.html" class="md-nav__link">
         
   
   
@@ -1374,7 +1225,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-06-01-adapter8000-predictcell-qc.html" class="md-nav__link">
+      <a href="../transfer/2026-06-01-adapter8000-predictcell-qc.html" class="md-nav__link">
         
   
   
@@ -1402,35 +1253,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-test-script-4backbone.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    test_script 4 backbone 정비 + 실학습 (sc 16샘플 → microarray 627)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-v9-v10-pure-embedding.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-sc2array-v9-v10-pure-embedding.html" class="md-nav__link">
         
   
   
@@ -1458,7 +1281,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-v6-v8-signature.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-sc2array-v6-v8-signature.html" class="md-nav__link">
         
   
   
@@ -1486,7 +1309,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-v5-readout.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-sc2array-v5-readout.html" class="md-nav__link">
         
   
   
@@ -1514,7 +1337,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-v4-genespace.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-sc2array-v4-genespace.html" class="md-nav__link">
         
   
   
@@ -1542,7 +1365,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-v3-benchmark912.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-sc2array-v3-benchmark912.html" class="md-nav__link">
         
   
   
@@ -1570,132 +1393,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-v2-3way.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    v2 encoder-mode 3-way 실행 (sc→array)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="2026-05-31-sc2array-v11-v12-finetune.html" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="목차">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      목차
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 결과
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        출처
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-31-sc2array-goal-exp1-18.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-sc2array-goal-exp1-18.html" class="md-nav__link">
         
   
   
@@ -1723,7 +1421,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-31-prognosis-final-archive.html" class="md-nav__link">
+      <a href="../transfer/2026-05-31-prognosis-final-archive.html" class="md-nav__link">
         
   
   
@@ -1751,7 +1449,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-29-sc-to-microarray-v1-v2.html" class="md-nav__link">
+      <a href="../transfer/2026-05-29-sc-to-microarray-v1-v2.html" class="md-nav__link">
         
   
   
@@ -1779,63 +1477,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-27-v3-finetune-emtab-predict.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    v3 finetune 실행 (none, msl 8000, 17,704 gene) + E-MTAB 예측 + v5 스크립트
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-27-prognosis-microarray-adapter.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    prognosis_microarray_adapter.py 작성 (이후 prognosis 계열 엔진)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-24-domain-transfer-py.html" class="md-nav__link">
+      <a href="../transfer/2026-05-24-domain-transfer-py.html" class="md-nav__link">
         
   
   
@@ -1863,63 +1505,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-23-end2end-ft-v2-domainadapter.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    End-to-end FT v2 (DomainAdapter + per-fold pos_weight) — 2026-05-23~24
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-22-end2end-ft-3way.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    End-to-end FT 3-way (last-n=2 / none / full) — 2026-05-22~23
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-20-p60-pipeline.html" class="md-nav__link">
+      <a href="../transfer/2026-05-20-p60-pipeline.html" class="md-nav__link">
         
   
   
@@ -1947,7 +1533,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-18-transformer-dann-augmil.html" class="md-nav__link">
+      <a href="../transfer/2026-05-18-transformer-dann-augmil.html" class="md-nav__link">
         
   
   
@@ -1975,7 +1561,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-18-domain-shift-7steps.html" class="md-nav__link">
+      <a href="../transfer/2026-05-18-domain-shift-7steps.html" class="md-nav__link">
         
   
   
@@ -2003,7 +1589,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-18-benchmark-v2-v5-p60.html" class="md-nav__link">
+      <a href="../transfer/2026-05-18-benchmark-v2-v5-p60.html" class="md-nav__link">
         
   
   
@@ -2031,35 +1617,7 @@
   
   
     <li class="md-nav__item">
-      <a href="2026-05-14-fewshot-rejection-head.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Few-shot 전이 헤드 rejection_finetune.py (frozen pretrain_kidney CLS → head)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2026-05-04-scgpt-binary-classification-v1.html" class="md-nav__link">
+      <a href="../transfer/2026-05-04-scgpt-binary-classification-v1.html" class="md-nav__link">
         
   
   
@@ -2283,6 +1841,8 @@
       
   
   
+    
+  
   
   
     
@@ -2298,6 +1858,903 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-tuning·헤드 설계
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fine-tuning·헤드 설계
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-29-fm-head-search-c105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FM 임베딩 × Cox 헤드 탐색: C105 PANP 발현 ridge 기준선 넘기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-09-finetune-trials-7-8-9-forest.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fine-tuning 시험 7·8·9 C-index 포레스트 (full adapt · side-adapter · 블록 확장)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-02-block-expansion-stage1-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    블록 확장 Stage 1~3 완주: 유의한 개선 없음 (6 모델 × 60 run)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-09-01-cox-head-redesign.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cox 헤드 재설계 (ridge 기본 · λ nested CV · L-BFGS · Harrell + Uno 병기) + 전수조사 결함 8건
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-08-26-adapter-restructure-block-expansion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    per-block side-adapter 주입 제거 + 블록 확장(LLaMA Pro 식) 구현
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-08-18-panpcpm-stage1-adapt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PANP+CPM 입력으로 side-adapter 재학습 (epoch 3배) + 하류 평가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-08-05-side-adapter-stage1-stage2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    side-adapter Stage 1 실행 + Stage 2 결과 (5개 모델)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-08-04-fm-continual-learning-side-adapter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fm/ continual learning 전환: 백본 동결 + Expandable side-adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-07-31-three-stage-survival-pipeline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3-Stage 생존 파이프라인 (외부 adapt → GSE21374 Cox → predict)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE21374 zeroedmm → 6 FM 보존 우선 전처리 + frozen 생존 결과
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="2026-07-30-zeroedmm-frozen-survival.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GSE21374 zeroedmm → 6 FM 보존 우선 전처리 + frozen 생존 결과
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 결과
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        결과 표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        출처
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-07-27-fm-adapt-continued-pretraining.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6개 FM continued-pretraining (adapt) 추가·전체 실행 + weight decay·scLong lr 함정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-07-21-fm-scripts-adapt-prognosis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fm_scripts 모델별 폴더화 + 6 모델 adapt 분기 + prognosis 스크립트 + 실데이터 rejection 예측 실행
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-07-08-frozen-vs-full-8runs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen vs Full 8런 매트릭스 구축·결과 (07-08~09) + 후속 전 cell·zeroed cross (07-13~19)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-07-01-sc2sc-aggregation-3way.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sc→sc 집계단위 3-way (cell / MEAN / MIL, 25환자, 5 seeds)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-06-29-sc2sc-mil-vs-meanpool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sc→sc Attention-MIL vs Mean-pool (prognosis_sc_mil.py) + 발표 초안 11 슬라이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-06-20-batch-adapter-3way.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    batch-adapter 3-way × 2 데이터셋 + E-MTAB predict-cell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-06-02-attention-pooling-readout.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attention-pooling readout 변형 (prognosis_microarray_attnpool.py)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-31-test-script-4backbone.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_script 4 backbone 정비 + 실학습 (sc 16샘플 → microarray 627)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-31-sc2array-v2-3way.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v2 encoder-mode 3-way 실행 (sc→array)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-31-sc2array-v11-v12-finetune.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-27-v3-finetune-emtab-predict.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v3 finetune 실행 (none, msl 8000, 17,704 gene) + E-MTAB 예측 + v5 스크립트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-27-prognosis-microarray-adapter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prognosis_microarray_adapter.py 작성 (이후 prognosis 계열 엔진)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-23-end2end-ft-v2-domainadapter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end FT v2 (DomainAdapter + per-fold pos_weight) — 2026-05-23~24
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-22-end2end-ft-3way.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-end FT 3-way (last-n=2 / none / full) — 2026-05-22~23
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2026-05-14-fewshot-rejection-head.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Few-shot 전이 헤드 rejection_finetune.py (frozen pretrain_kidney CLS → head)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
         
       
         
@@ -2331,7 +2788,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2353,14 +2810,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2415,34 +2872,6 @@
     
   
     고정 벤치마크(fixed_bench): 6 FM × 고정 데이터 × 고정 MLP 헤드 재실행 + ATW2026 덱 v3
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../benchmark/2026-09-29-fm-head-search-c105.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    FM 임베딩 × Cox 헤드 탐색: C105 PANP 발현 ridge 기준선 넘기
   
 
     
@@ -2603,34 +3032,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../benchmark/2026-08-04-fm-continual-learning-side-adapter.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fm/ continual learning 전환: 백본 동결 + Expandable side-adapter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../benchmark/2026-07-27-fm-independent-impl.html" class="md-nav__link">
         
   
@@ -2667,62 +3068,6 @@
     
   
     FM 백본 이식(vendoring) 동등성 검증: 패키지본 vs 이식본
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../benchmark/2026-07-27-fm-adapt-continued-pretraining.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    6개 FM continued-pretraining (adapt) 추가·전체 실행 + weight decay·scLong lr 함정
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../benchmark/2026-07-21-fm-scripts-adapt-prognosis.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    fm_scripts 모델별 폴더화 + 6 모델 adapt 분기 + prognosis 스크립트 + 실데이터 rejection 예측 실행
   
 
     
@@ -2831,7 +3176,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2853,14 +3198,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3425,7 +3770,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3447,14 +3792,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3773,7 +4118,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3795,14 +4140,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4215,7 +4560,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12">
         
           
           <div class="md-nav__link md-nav__container">
@@ -4237,14 +4582,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4765,7 +5110,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13">
         
           
           <div class="md-nav__link md-nav__container">
@@ -4787,14 +5132,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_12">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4901,7 +5246,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14">
         
           
           <div class="md-nav__link md-nav__container">
@@ -4923,14 +5268,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_13">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5494,6 +5839,17 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
+        결과 표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         출처
       
     </span>
@@ -5547,7 +5903,7 @@
         <a href="index.html" class="md-path__link">
           
   <span class="md-ellipsis">
-    도메인 전이·거부반응 분류
+    Fine-tuning·헤드 설계
   </span>
 
         </a>
@@ -5570,7 +5926,14 @@
       
       
       
-        <a href="../../tags.html#tag:mlm" class="md-tag">MLM</a>
+        <a href="../../tags.html#tag:6-fm" class="md-tag">6 FM</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:gse21374" class="md-tag">GSE21374</a>
       
     
       
@@ -5584,14 +5947,21 @@
       
       
       
-        <a href="../../tags.html#tag:scgpt" class="md-tag">scGPT</a>
+        <a href="../../tags.html#tag:frozen" class="md-tag">frozen</a>
       
     
       
       
       
       
-        <a href="../../tags.html#tag:scarray" class="md-tag">sc→array</a>
+        <a href="../../tags.html#tag:linear-cox" class="md-tag">linear Cox</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags.html#tag:zeroedmm" class="md-tag">zeroedmm</a>
       
     
   </nav>
@@ -5601,20 +5971,119 @@
   
 
 
-<h1 id="v11-mlm-continued-pretrain-v12-ft-v12_rma">v11 MLM continued-pretrain + v12 FT 모드 동일조건 + v12_rma<a class="headerlink" href="#v11-mlm-continued-pretrain-v12-ft-v12_rma" title="Permanent link">¶</a></h1>
-<p class="rf-meta"><span>2026-05-31</span><span><a href="index.html">도메인 전이·거부반응 분류</a></span><span>실험</span><span>figure 0장</span></p>
+<h1 id="gse21374-zeroedmm-6-fm-frozen">GSE21374 zeroedmm → 6 FM 보존 우선 전처리 + frozen 생존 결과<a class="headerlink" href="#gse21374-zeroedmm-6-fm-frozen" title="Permanent link">¶</a></h1>
+<p class="rf-meta"><span>2026-07-30</span><span><a href="index.html">Fine-tuning·헤드 설계</a></span><span>실험</span><span>figure 0장</span><span>표 1개</span></p>
 
 <div class="admonition question">
 <p class="admonition-title">질문</p>
-<p>MLM 이어학습이나 미세조정 범위를 바꾸면 sc→array 예후 전이가 좋아지는가</p>
+<p>보존 우선 처방으로 바꾼 array 입력에서, frozen 임베딩 + 선형 Cox 헤드만으로 6 FM 이 PCA 기준선을 넘는가</p>
 </div>
 <h2 id="_1">핵심 결과<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <ul>
-<li>v11 baseline 0.719 vs ft_sc 0.687 vs ft_sc+micro 0.719(순이득 0)</li>
-<li>v12 proj freeze=last_n=0.717, full+sc 0.719</li>
-<li>v12_rma 0.711 결론 동일.</li>
+<li>처방: 2^x−1 → π̂ → log1p(π̂×L′) (보존 우선). GSE21374 첫 생검 105명 / 사건 30, 환자 단위 5×5 CV</li>
+<li>frozen pooled OOF C: scFoundation 0.8603 / scGPT 0.8472 / Geneformer 0.8464 / scBERT 0.8421 / PCA-16 0.8151 / CellFM 0.6957 / scLong 0.6306</li>
+<li>셔플 라벨 대조는 7개 모두 0.49~0.50</li>
+<li>이후 Cox 헤드·C-index 규약이 바뀌어(09-01 재설계, Uno C 병기) 뒤 실험의 수치와 직접 비교할 수 없다</li>
 </ul>
-<h2 id="_2">출처<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="_2">결과 표<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p><strong>표 1.</strong> frozen 임베딩 + 선형 Cox 의 pooled OOF C-index (PCA-16 기준선 포함), C 내림차순.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>입력 차원</th>
+<th>pooled OOF C</th>
+<th>95% CI</th>
+<th>폴드 평균</th>
+<th>폴드 SD</th>
+<th>셔플 대조 평균</th>
+<th>환자 수</th>
+<th>사건 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scFoundation</td>
+<td>3072</td>
+<td>0.860</td>
+<td>0.810–0.909</td>
+<td>0.877</td>
+<td>0.048</td>
+<td>0.499</td>
+<td>105</td>
+<td>30</td>
+</tr>
+<tr>
+<td>scGPT</td>
+<td>512</td>
+<td>0.847</td>
+<td>0.790–0.901</td>
+<td>0.863</td>
+<td>0.054</td>
+<td>0.501</td>
+<td>105</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Geneformer</td>
+<td>768</td>
+<td>0.846</td>
+<td>0.780–0.901</td>
+<td>0.860</td>
+<td>0.057</td>
+<td>0.499</td>
+<td>105</td>
+<td>30</td>
+</tr>
+<tr>
+<td>scBERT</td>
+<td>200</td>
+<td>0.842</td>
+<td>0.773–0.905</td>
+<td>0.844</td>
+<td>0.054</td>
+<td>0.495</td>
+<td>105</td>
+<td>30</td>
+</tr>
+<tr>
+<td>PCA-16 (기준선)</td>
+<td>16</td>
+<td>0.815</td>
+<td>0.748–0.874</td>
+<td>0.835</td>
+<td>0.071</td>
+<td>0.494</td>
+<td>105</td>
+<td>30</td>
+</tr>
+<tr>
+<td>CellFM</td>
+<td>1536</td>
+<td>0.696</td>
+<td>0.579–0.809</td>
+<td>0.713</td>
+<td>0.114</td>
+<td>0.500</td>
+<td>105</td>
+<td>30</td>
+</tr>
+<tr>
+<td>scLong</td>
+<td>200</td>
+<td>0.631</td>
+<td>0.541–0.725</td>
+<td>0.793</td>
+<td>0.095</td>
+<td>0.498</td>
+<td>105</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p class="rf-src">원본: <code>scfm-results-wiki/tables/2026-07-30_frozen_pooled_oof.csv</code> ← <code>runs/survival/*.json</code></p>
+
+<h2 id="_3">출처<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5624,16 +6093,20 @@
 </thead>
 <tbody>
 <tr>
+<td>문서</td>
+<td><code>docs/GSE21374_zeroedmm_pipeline.md</code></td>
+</tr>
+<tr>
 <td>결과 디렉토리</td>
-<td><code>archive/results_by_date/2026-05-31_sc2array_v11_v12_finetune</code></td>
+<td><code>archive/results_by_date/2026-07-30_zeroedmm_preserve_first_frozen</code></td>
 </tr>
 <tr>
 <td>코드</td>
-<td><code>archive/scgpt_2026H1/data/scripts/archive_exploratory/prognosis_scgpt_finetune_v11.py</code></td>
+<td><code>scripts/run_zeroedmm.sh</code></td>
 </tr>
 <tr>
 <td>WORKLOG 항목</td>
-<td><code>SESSIONS 05-31 (v11, v12, v12_rma)</code></td>
+<td><code>docs/METHODS_gse21374_zeroedmm.md §9</code></td>
 </tr>
 </tbody>
 </table>
