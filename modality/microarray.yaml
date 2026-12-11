@@ -30,3 +30,8 @@ steps:
       - {path: scripts/preprocess/transplant_pbmc_20261127/rma_panp_gse145408.R, note: HT HG-U133+ PM CEL → RMA + PANP}
       - {path: scripts/preprocess/transplant_pbmc_20261127/build_gse145408.py, note: GSE145408 FM 입력 h5ad}
       - {path: scripts/preprocess/transplant_pbmc_20261127/build_gse46102.py, note: Illumina 판 (분위 정규화 + detection p)}
+  - name: pseudo-cell 로 펼치기 (샘플 → single-cell 형태)
+    text: 샘플의 정수 행렬(PANP 정수판)을 pool 로 두고, E-MTAB-12051 QC 세포의 depth 분포에서 세포 depth 를 뽑아 세포를 추출한다. 생존 테스트는 샘플 1개를 코호트 크기만큼, 분류 테스트는 샘플당 100 세포로 펼쳤다.
+    code:
+      - {path: scripts/analysis/pseudosc_cox/make_pseudocells.py, note: 생존 테스트용 (GSE21374 · --mode cohort 는 비복원 추출)}
+      - {path: scripts/analysis/clf_v1/make_inputs.py, note: 분류 테스트용 (ARR 626 샘플 × 100 세포) + 절반 분할}

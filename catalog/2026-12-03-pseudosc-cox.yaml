@@ -1,0 +1,44 @@
+id: 2026-12-03-pseudosc-cox
+title: "raw vs pseudo-cell Cox C-index (pseudosc_cox)"
+short: "raw vs pseudo-cell Cox C-index"
+date: 2026-12-03
+updated: 2026-12-08
+theme: survival
+kind: experiment
+current: true
+question: "생존 라벨이 있는 두 코호트(GSE21374 조직 105명, GSE112927 전혈 235명, 사건 각 30)에서 샘플을 single-cell 형태 pseudo-cell 로 펼쳐 6 FM 임베딩 → Cox 를 하면, raw 샘플 입력과 비교해 C-index 가 어떻게 되는가?"
+conclusion: "GSE21374(조직)는 pseudo-cell 환자별 평균 C 가 0.777–0.834 로 7 feature 전부 raw(0.714–0.813) 이상이다. GSE112927(전혈)은 0.58–0.66 으로 raw 최선(~0.65) 수준에 머문다."
+setup:
+  - "입력: raw = 샘플 1개 → 임베딩 1개. pseudo-cell = 샘플 1개를 코호트 크기(105 / 235)만큼의 세포로 비복원 추출 (세포 depth 는 E-MTAB-12051 QC 세포의 분포)"
+  - "헤드: 표준화 → 상위 256 특이벡터 회전 → ridge Cox (α nested). 학습 환자의 세포 전부로 학습"
+  - "지표: 사건 층화 5-fold × 10 반복의 Uno C 평균. pseudo-cell 은 같은 환자 세포의 risk 를 평균해 환자 단위로 잰다. p = 라벨 순열 100회"
+figures:
+  - path: reports/pseudosc_cox/fig_cohort.png
+    caption: "주 결과. 주황 = pseudo-cell 환자별 평균 C(주 지표), 회색 가로선 = raw 샘플 입력 ridge. 왼쪽 GSE21374 는 7 feature 전부 raw 이상, 오른쪽 GSE112927 은 raw 수준."
+tables:
+  - path: wiki:tables/2026-12-05_pseudosc_cox_cindex.csv
+    caption: "Uno C (10 반복 평균). pseudo-cell = 환자별 평균, Δ = pseudo-cell − raw, p = pseudo-cell 의 순열 p."
+    rename: {feature: "feature", gse21374_raw: "GSE21374 raw", gse21374_pc: "GSE21374 pseudo-cell", gse21374_delta: "Δ", gse21374_p: "p", gse112927_raw: "GSE112927 raw", gse112927_pc: "GSE112927 pseudo-cell", gse112927_delta: "Δ ", gse112927_p: "p "}
+    source: "reports/pseudosc_cox/<ds>/results_raw.csv · <ds>_cohort/cohort_results.csv"
+variants:
+  - name: "12-04 헤드 학습 방식"
+    result: "학습 샘플의 30 세포 전부로 학습한 ridge 가 1 세포 테스트를 raw 수준으로 복구 (GSE21374 발현 0.695 → 0.791). MLP 헤드는 ridge 보다 낮거나 같다."
+    figure: reports/pseudosc_cox/fig_head.png
+  - name: "12-04 end-to-end Cox fine-tuning (블록 확장)"
+    result: "scGPT · Geneformer 에서 Δ Uno C 가 전부 ±0.01 안. 사건 30개로는 블록을 움직일 근거가 없다."
+    figure: reports/pseudosc_cox/fig_ft.png
+  - name: "12-04 글로빈 제거 (GSE112927)"
+    result: "글로빈 분율이 기술 공변량의 본체다 (기술 공변량만의 C 0.60 → 제거 후 0.40)."
+    figure: reports/pseudosc_cox/fig_noglobin.png
+  - name: "12-07 표준화 · PCA 없는 plain ridge Cox"
+    result: "차이 ±0.01 로 결론 동일. 공변량 3,000개 이상(발현 · scFoundation)은 −0.01…−0.03, CellFM 만 +0.03."
+    figure: reports/pseudosc_cox/cindex_forest_covariates_gse21374.png
+  - name: "12-08 코호트별 HVG 2,000 입력"
+    result: "GSE21374 발현 Cox 0.813 → 0.828 (pseudo-cell 0.837), scFoundation pseudo-cell 0.849. 전혈은 HVG 가 depth 의 6 % 라 FM 이 전부 붕괴 → 기본은 전 유전자 유지."
+    figure: reports/pseudosc_cox/cindex_forest_hvg_gse21374.png
+code_page: cox
+tags: [Cox, C-index, pseudo-cell, GSE21374, GSE112927, 6 FM]
+sources:
+  doc: docs/PSEUDOSC_COX.md
+  report_dir: reports/pseudosc_cox
+  code: scripts/analysis/pseudosc_cox

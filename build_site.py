@@ -73,7 +73,7 @@ def fmt_cell(v: str, digits: int) -> str:
     x = float(v)
     if x != 0 and abs(x) < 10 ** (-digits):
         return f"{x:.2e}"
-    out = f"{x:.{digits}f}"
+    out = f"{x:+.{digits}f}" if v.startswith("+") else f"{x:.{digits}f}"
     return out if len(out) < len(v) else v
 
 
@@ -455,6 +455,10 @@ def task_page(t: dict) -> str:
     )
     if t.get("question"):
         L += ['!!! question "질문"', f"    {t['question']}", ""]
+    if t.get("conclusion"):
+        L += ['!!! success "결론"', f"    {t['conclusion']}", ""]
+    if t.get("setup"):
+        L += ["## 어떻게 쟀나", ""] + [f"- {x}" for x in t["setup"]] + [""]
     if t["results"]:
         L += ["## 핵심 결과", ""] + [f"- {r}" for r in t["results"]] + [""]
     if t["placed"]:
@@ -478,6 +482,17 @@ def task_page(t: dict) -> str:
             note = f" · 전체 {tb['total']}행 중 {len(tb['rows'])}행" if tb["total"] > len(tb["rows"]) else ""
             src = f" ← <code>{esc(tb['source'])}</code>" if tb["source"] else ""
             L += ["", f'<p class="rf-src">원본: <code>{esc(tb["rel"])}</code>{src}{note}</p>', ""]
+    if t.get("variants"):
+        L += ["## 변형 · 후속 테스트", "", "제목을 누르면 그림이 펼쳐집니다.", ""]
+        for v in t["variants"]:
+            title = f"{v['name']} — {v.get('result', '')}".replace('"', "'")
+            L += [f'??? note "{title}"', ""]
+            if v.get("placed"):
+                L += ["    " + fig_html(v["placed"][0], v["placed"][1], v["name"], up, t["id"] + "-var", True), ""]
+            else:
+                L += ["    그림 없음", ""]
+    if t.get("code_page"):
+        L += ["## 코드", "", f"[이 테스트에 쓴 코드 보기]({t['code_page']}.md)", ""]
     s = t["sources"]
     rows = [(k, s.get(v)) for k, v in [("문서", "doc"), ("결과 디렉토리", "report_dir"), ("코드", "code"), ("WORKLOG 항목", "worklog")] if s.get(v)]
     if rows:
@@ -522,6 +537,11 @@ def main() -> None:
             r = place(fg["src"], t["id"], i, "k")
             if r:
                 t["placed"].append((fg, r))
+        for v in t.get("variants") or []:
+            vp = SRC / str(v.get("figure", ""))
+            v["placed"] = place(vp, t["id"], len(t["placed"]) + 1 + (t.get("variants") or []).index(v), "v") if v.get("figure") and vp.is_file() else None
+            if v.get("figure") and not v["placed"]:
+                print(f"  ! {t['id']}: 변형 figure 없음 {v['figure']}", file=sys.stderr)
         more, t["more_total"] = more_figures(t)
         t["more_placed"] = []
         for i, p in enumerate(more, 1):
@@ -557,8 +577,12 @@ def main() -> None:
                 L.append(f'<a class="rf-theme" href="{m["key"]}.html"><strong>{esc(m["title"])}</strong><span>{esc(m.get("summary", ""))}</span><em>코드 {n}개</em></a>')
             L += ["</div>", ""]
         if ts:
-            L += ["## 작업 기록", "", f"작업 {len(ts)}건 · 대표 figure {sum(len(t['placed']) for t in ts)}장 · 결과 표 {sum(len(t['tables']) for t in ts)}개", ""]
-            L += ['<div class="rf-cards">'] + [card(t, "../../", key) for t in ts] + ["</div>", ""]
+            L += ["## 결과 요약", "", "최신순. ★ = 지금 유효한 결론.", "", "| 날짜 | 테스트 | 한 줄 결론 |", "|---|---|---|"]
+            for t in ts:
+                first = t.get("conclusion") or (t["results"][0] if t["results"] else "")
+                star = "★ " if t.get("current") else ""
+                L.append(f"| {t['updated'] or t['date']} | {star}[{md_cell(t.get('short') or t['title'])}]({t['id']}.md) | {md_cell(first)} |")
+            L.append("")
         elif not cps:
             L += ["아직 항목이 없습니다.", ""]
         (d / "index.md").write_text("\n".join(L))
@@ -595,7 +619,7 @@ def main() -> None:
     nav = []
     for key, (name, _) in THEMES.items():
         items = [f"themes/{key}/index.md"] + [{m["title"]: f"themes/{key}/{m['key']}.md"} for m in code_pages[key]]
-        items += [{t["title"]: f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
+        items += [{f"{t['date'][5:]} {t.get('short') or t['title']}": f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
         nav.append({name: items})
     nav.append({MODALITY_NAME: ["modality/index.md"] + [{m["title"]: f"modality/{m['key']}.md"} for m in mods]})
     cfg = yaml.safe_load((ROOT / "theme" / "mkdocs.base.yml").read_text())
