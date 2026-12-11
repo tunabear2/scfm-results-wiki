@@ -39,6 +39,12 @@ THEMES = {
     "rejection": ("장기 이식 거부반응 classifier test", "거부반응 분류기 실험"),
     "survival": ("장기 이식 생존 예측 테스트", "이식 후 생존(graft loss) 예측 실험"),
 }
+MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)
+MODALITY_NAME = "모달리티"
+MODALITY_DESC = "Microarray · Bulk · Single-cell 별 전처리 순서와 코드"
+LANG = {".py": "python", ".r": "r", ".sh": "bash", ".smk": "python", ".yaml": "yaml", ".yml": "yaml"}
+SECRET = re.compile(r"(?i)(api[_-]?key|secret|passw(or)?d|token)\s*[=:]\s*\S")
+
 KINDS = {"experiment": "실험", "deck": "발표 자료", "data": "데이터", "method": "방법·구현"}
 
 
@@ -194,6 +200,45 @@ def fig_html(full: str, thumb: str, caption: str, up: str, gallery: str, big: bo
     )
 
 
+def load_modalities() -> list[dict]:
+    ms = []
+    for f in sorted(MODALITY.glob("*.yaml")):
+        m = yaml.safe_load(f.read_text())
+        m["key"] = f.stem
+        ms.append(m)
+    return sorted(ms, key=lambda m: (m.get("order", 99), m["key"]))
+
+
+def modality_page(m: dict) -> tuple[str, int]:
+    """모달리티 1개 페이지. 코드는 DW 의 파일을 그대로 읽어 접힌 블록으로 싣는다."""
+    L = [f"# {m['title']}", "", str(m.get("summary", "")), ""]
+    if m.get("flow"):
+        L += ['<p class="rf-flow">' + "<b>→</b>".join(f"<span>{esc(x)}</span>" for x in m["flow"]) + "</p>", ""]
+    if m.get("notes"):
+        L += ['!!! note "주의"', ""] + [f"    - {x}" for x in m["notes"]] + [""]
+    n = 0
+    for st in m.get("steps") or []:
+        L += [f"## {st['name']}", ""]
+        if st.get("text"):
+            L += [str(st["text"]), ""]
+        for c in st.get("code") or []:
+            src = SRC / str(c["path"])
+            if not src.is_file():
+                print(f"  ! {m['key']}: 코드 없음 {c['path']}", file=sys.stderr)
+                continue
+            body = src.read_text(errors="replace").rstrip("\n")
+            if SECRET.search(body):
+                sys.exit(f"{c['path']}: 비밀값처럼 보이는 줄이 있어 중단")
+            lines = body.split("\n")
+            note = f" — {c['note']}" if c.get("note") else ""
+            title = f"{src.name}{note} ({len(lines)}줄)".replace('"', "'")
+            L += [f'??? example "{title}"', "", f'    <p class="rf-src">DW 기준 경로: <code>{esc(c["path"])}</code></p>', "",
+                  f"    ````{LANG.get(src.suffix.lower(), 'text')}"]
+            L += ["    " + ln.replace("\t", "    ") for ln in lines] + ["    ````", ""]
+            n += 1
+    return "\n".join(L), n
+
+
 def task_page(t: dict) -> str:
     up = "../../"
     name, _ = THEMES[t["theme"]]
@@ -307,6 +352,19 @@ def main() -> None:
             L += ["아직 항목이 없습니다.", ""]
         (d / "index.md").write_text("\n".join(L))
 
+    # 모달리티 (전처리 코드)
+    mods = load_modalities()
+    (DOCS / "modality").mkdir(parents=True, exist_ok=True)
+    n_code = 0
+    cards = []
+    for m in mods:
+        text, n = modality_page(m)
+        n_code += n
+        (DOCS / "modality" / f"{m['key']}.md").write_text(text)
+        cards.append(f'<a class="rf-theme" href="{m["key"]}.html"><strong>{esc(m["title"])}</strong><span>{esc(m.get("summary", ""))}</span><em>코드 {n}개</em></a>')
+    (DOCS / "modality" / "index.md").write_text("\n".join(
+        [f"# {MODALITY_NAME}", "", MODALITY_DESC + ". 코드는 접혀 있고, 파일 이름을 누르면 펼쳐집니다.", "", '<div class="rf-themes">'] + cards + ["</div>", ""]))
+
     # 홈
     L = ["---", "hide:", "  - toc", "  - navigation", "---", "", "# scFM 예후 연구 — 작업·결과 기록", "",
          "연구하면서 한 작업과 결과물을 모아 두고 나중에 다시 찾아보는 곳입니다.", ""]
@@ -316,16 +374,18 @@ def main() -> None:
     for key, (name, desc) in THEMES.items():
         ts = by_theme.get(key, [])
         L.append(f'<a class="rf-theme" href="themes/{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>작업 {len(ts)}건</em></a>')
+    L.append(f'<a class="rf-theme" href="modality/index.html"><strong>{esc(MODALITY_NAME)}</strong><span>{esc(MODALITY_DESC)}</span><em>코드 {n_code}개</em></a>')
     L += ["</div>", ""]
     if tasks:
         L += ["## 최근 작업", "", '<div class="rf-cards">'] + [card(t, "") for t in tasks[:9]] + ["</div>", ""]
     (DOCS / "index.md").write_text("\n".join(L))
 
-    # 큰 목차는 주제 3개뿐 (타임라인 · 갤러리 · 태그 페이지는 만들지 않는다). 홈은 사이트 제목을 누르면 간다.
+    # 큰 목차는 주제 3개 + 모달리티 (타임라인 · 갤러리 · 태그 페이지는 만들지 않는다). 홈은 사이트 제목을 누르면 간다.
     nav = []
     for key, (name, _) in THEMES.items():
         items = [f"themes/{key}/index.md"] + [{t["title"]: f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
         nav.append({name: items})
+    nav.append({MODALITY_NAME: ["modality/index.md"] + [{m["title"]: f"modality/{m['key']}.md"} for m in mods]})
     cfg = yaml.safe_load((ROOT / "theme" / "mkdocs.base.yml").read_text())
     cfg["nav"] = nav
     (ROOT / "mkdocs.yml").write_text(

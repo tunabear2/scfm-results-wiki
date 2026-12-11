@@ -1,0 +1,32 @@
+order: 1
+title: Microarray
+summary: CEL 파일에서 시작해 FM 에 넣는 정수 행렬까지. 현행 규약(v2, 2026-10-14)은 log2 RMA → PANP 0 집합 → 2^x → π̂ → round(π̂ × 1e7).
+flow: [CEL, RMA (log2), PANP 콜 → 0 집합, 2^x → π̂, round(π̂ × 1e7) 정수 h5ad]
+notes:
+  - PANP 는 probeset 수준 행렬에서 콜한다. 유전자로 접은 행렬에는 음성대조 probeset(NSMP)이 없다.
+  - 1e6 판(`_cpm_depth_int`)과 1e7 판(`_d1e7_depth_int`)을 섞어 쓰지 않는다.
+  - 규약 근거와 모델별 재양자화 표는 DW 의 `docs/ARRAY_FM_INPUT_CONVENTION.md`.
+steps:
+  - name: 1. CEL → RMA (log2)
+    text: 칩 종류를 CEL 헤더에서 읽어 affy / oligo 를 고르고, probeset 을 유전자 심볼로 접는다.
+    code:
+      - {path: scripts/preprocess/common/rma.R, note: 플랫폼 자동 판별 RMA + probeset → gene}
+  - name: 2. PANP 콜 (Present / Absent)
+    text: 어레이마다 자기 음성대조 probeset 분포에 대한 순위로 P/M/A 를 매긴다. 콜을 유전자로 접을 때는 RMA 와 같은 probeset → symbol 매핑을 쓴다.
+    code:
+      - {path: scripts/preprocess/panp/run_panp.R, note: probeset 수준 RMA → P/M/A 콜}
+      - {path: scripts/preprocess/panp/export_probeset_map.R, note: probeset → symbol 매핑 내보내기}
+  - name: 3. 0 집합 적용 + 값 변환
+    text: 그 샘플에서 Absent 인 유전자를 0 으로 두고, 나머지는 2^x 로 선형화해 π̂ 로 만든 뒤 정수로 반올림한다. symbol 축과 Ensembl 축 두 벌을 만든다.
+    code:
+      - {path: scripts/preprocess/panp/build_panp_arms.py, note: PANP 콜 → 유전자 0 마스크 → 값 arm}
+      - {path: scripts/preprocess/external/build_arms.py, note: 위 스크립트가 가져다 쓰는 선형화 · π̂ · Ensembl 변환}
+  - name: 4. 코호트 일괄 빌드 (규약 v2, 1e7 정수)
+    code:
+      - {path: scripts/preprocess/panp/build_panp_d1e7.sh, note: 코호트별 `_d1e7_depth_int` h5ad 생성}
+  - name: 다른 플랫폼에 같은 규약을 옮긴 예
+    text: HT HG-U133+ PM(GSE145408)은 PANP 를 그대로 쓰고, Illumina HumanHT-12(GSE46102)는 PANP 대신 Illumina detection p 로 0 집합을 정한다.
+    code:
+      - {path: scripts/preprocess/transplant_pbmc_20261127/rma_panp_gse145408.R, note: HT HG-U133+ PM CEL → RMA + PANP}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/build_gse145408.py, note: GSE145408 FM 입력 h5ad}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/build_gse46102.py, note: Illumina 판 (분위 정규화 + detection p)}

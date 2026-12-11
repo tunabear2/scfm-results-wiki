@@ -6,6 +6,7 @@
 ## 구조
 - `catalog/*.yaml` — 작업 1건 = 파일 1개. 형식은 `catalog/_SCHEMA.md`. **고치는 곳은 여기뿐.**
 - `catalog/_parked/` — 빼 둔 예전 항목 (사이트에 나오지 않음)
+- `modality/*.yaml` — 모달리티(Microarray · Bulk · Single-cell) 페이지 정의. 단계와 DW 코드 경로를 적으면 빌드가 코드 파일을 읽어 싣는다.
 - 큰 목차는 3개: FM 구현 / 장기 이식 거부반응 classifier test / 장기 이식 생존 예측 테스트
 - `build_site.py` — catalog → `docs/` + `mkdocs.yml` 생성 (둘 다 생성물, 직접 수정 금지)
 - `theme/` — 사이트 설정 원본(`mkdocs.base.yml`)과 스타일(`extra.css`)

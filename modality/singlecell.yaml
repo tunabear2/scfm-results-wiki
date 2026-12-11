@@ -1,0 +1,35 @@
+order: 3
+title: Single-cell
+summary: 단일세포는 raw UMI 카운트를 그대로 FM 입력으로 쓴다. 전처리는 카운트 행렬을 h5ad 로 만들고, cell QC 를 하고, symbol · Ensembl 축 두 벌을 맞추는 일이다.
+flow: [카운트 행렬 (또는 fastq), cell × gene raw UMI h5ad, cell QC, symbol · Ensembl 두 벌]
+notes:
+  - cell QC 기준은 비영 유전자 ≥ 200 · UMI ≥ 500 · MT 비율 < 50 % (E-MTAB-12051 53,630 → 49,323 cell).
+  - PRJEB60962 는 같은 라이브러리를 두 번 시퀀싱한 A/B 를 합쳐서 센다. 따로 세면 같은 분자가 두 번 세어진다.
+steps:
+  - name: 1. 카운트 행렬 → h5ad (E-MTAB-12051)
+    code:
+      - {path: scripts/preprocess/emtab/convert_to_h5ad.py, note: raw counts CSV + SDRF → cell 단위 h5ad}
+  - name: 2. cell QC
+    code:
+      - {path: scripts/analysis/fixed_bench/build_sc_qc.py, note: QC 통과 cell 전부 + 환자당 250 cell 부표본}
+  - name: 3. symbol · Ensembl 두 벌 + 환자 균등 서브샘플
+    code:
+      - {path: scripts/preprocess/emtab/build_adapt_corpus.py, note: 어댑터 이어학습용 코퍼스}
+  - name: pseudobulk (환자 단위 합산)
+    code:
+      - {path: scripts/preprocess/emtab/make_pseudobulk.py, note: 샘플 단위 raw count 합산}
+      - {path: scripts/preprocess/emtab/preprocess_pseudobulk.py, note: 유전자 필터 · CPM · log2(x+1)}
+  - name: fastq 부터 다시 만드는 경우 (PRJEB60962, HTO 풀링)
+    text: kallisto | bustools 유전자 행렬 → emptyDrops 로 세포 선별 → HTO 카운트 → 세 방법(HTODemux · MULTIseqDemux · hashedDrops) 합의 singlet 만 남긴다.
+    code:
+      - {path: scripts/preprocess/transplant_pbmc_20261127/run_kallisto_bus_merged_prjeb60962.sh, note: A+B fastq 를 합쳐 kallisto bus}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/emptydrops_prjeb60962.R, note: emptyDrops 세포 선별}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/count_hto.py, note: HTO FASTQ → cell × HTO UMI 카운트}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/run_hto_merged_prjeb60962.sh, note: HTO A+B 합쳐 카운트}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/demux_prjeb60962.R, note: HTODemux · MULTIseqDemux}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/hasheddrops_prjeb60962.R, note: hashedDrops}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/build_prjeb60962.py, note: 합의 singlet → raw UMI h5ad}
+  - name: 주석이 끝난 Seurat 객체에서 만드는 경우 (GSE271408)
+    code:
+      - {path: scripts/preprocess/transplant_pbmc_20261127/export_gse271408_rds.R, note: Seurat rds → mtx + 메타}
+      - {path: scripts/preprocess/transplant_pbmc_20261127/build_gse271408.py, note: raw counts h5ad}

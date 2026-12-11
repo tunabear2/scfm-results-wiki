@@ -1,0 +1,29 @@
+order: 2
+title: Bulk
+summary: bulk RNA-seq 은 .sra 에서 다시 정량해 유전자별 raw 정수 카운트를 만들고, 그 값을 그대로 FM 입력으로 쓴다.
+flow: [.sra, fastq, STAR GeneCounts 또는 kallisto, 유전자 × 샘플 정수 카운트, h5ad (symbol · Ensembl)]
+notes:
+  - 참조는 10x GRCh38-2020-A (GENCODE v32). STAR 색인은 2.7.11b 로 새로 만든 것을 쓴다.
+  - STAR 의 가닥 열은 run 마다 데이터로 자동 판정한다 (N_noFeature 가 가장 작은 열).
+  - GSE131179 는 라이브러리 배치(paired/single)가 라벨과 부분 교란이라, 전 run 을 R1 만 써서 single-end 로 센다.
+steps:
+  - name: 1. STAR 색인
+    code:
+      - {path: scripts/preprocess/gse112927_20261130/run_gse112927_star_index.sh, note: STAR 2.7.11b 색인 (sjdbOverhang 100)}
+  - name: 2. .sra → fastq → STAR GeneCounts
+    code:
+      - {path: scripts/preprocess/gse131179_20261211/run_gse131179_sra_star.sh, note: GSE131179 (이식 생검 34 run) 다운로드부터 STAR 까지}
+      - {path: scripts/preprocess/gse112927_20261130/run_gse112927_star.sh, note: GSE112927 (전혈 235 run) STAR 재매핑}
+  - name: 3. STAR 결과 → h5ad
+    code:
+      - {path: scripts/preprocess/gse131179_20261211/build_gse131179_star.py, note: GSE131179 raw 카운트 h5ad}
+      - {path: scripts/preprocess/gse112927_20261130/build_gse112927_star.py, note: GSE112927 STAR 판 h5ad}
+  - name: kallisto 로 정량한 판 (GSE112927)
+    text: STAR 를 못 쓰던 때 만든 판. est_counts 를 유전자별로 합산해 반올림한다.
+    code:
+      - {path: scripts/preprocess/gse112927_20261130/run_gse112927_sra_kallisto.sh, note: .sra → fastq → kallisto quant}
+      - {path: scripts/preprocess/gse112927_20261130/build_gse112927.py, note: kallisto 결과 → 정수 카운트 h5ad}
+  - name: 공개 카운트에서 바로 만드는 경우 (GTEx v8 kidney)
+    code:
+      - {path: scripts/preprocess/gtex/build_gtex_kidney_h5ad.py, note: gene_reads / gene_tpm → kidney 89 샘플 h5ad}
+      - {path: scripts/preprocess/gtex/make_symbols_and_stats.py, note: symbol 축 사본}

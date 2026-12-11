@@ -26,6 +26,7 @@ theme:
     - toc.follow
     - search.highlight
     - search.suggest
+    - content.code.copy
 plugins:
   - search:
       lang: [ko, en]
@@ -41,6 +42,7 @@ markdown_extensions:
   - md_in_html
   - tables
   - pymdownx.details
+  - pymdownx.highlight
   - pymdownx.superfences
   - toc:
       permalink: true
