@@ -604,7 +604,7 @@ def main() -> None:
     L = ["---", "hide:", "  - toc", "  - navigation", "---", "", "# scFM 예후 연구 — 작업·결과 기록", "",
          "연구하면서 한 작업과 결과물을 모아 두고 나중에 다시 찾아보는 곳입니다.", ""]
     if tasks:
-        L += [f"작업 **{len(tasks)}건** · 대표 figure **{n_fig}장** · 결과 표 **{sum(len(t['tables']) for t in tasks)}개** · 기간 {min(t['date'] for t in tasks)} – {max(t['updated'] or t['date'] for t in tasks)}", ""]
+        L += [f"작업 **{len(tasks)}건** · 대표 figure **{n_fig}장** · 결과 표 **{sum(len(t['tables']) for t in tasks)}개**", ""]
     L += ['<div class="rf-themes">']
     for key, (name, desc) in THEMES.items():
         ts = by_theme.get(key, [])
