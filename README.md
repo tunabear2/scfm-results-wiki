@@ -1,4 +1,4 @@
-# scFM 예후 연구 — 작업·결과 지도
+# 장기이식 예후 예측 연구(single-cell Foundation Model)
 
 작업 타이틀 ↔ 결과 figure 를 짝지어 찾아보는 개인 위키 (MkDocs Material).
 원본 자료는 `/home/tunabear2/DW` 에 있고, 여기에는 목록(catalog)과 웹용으로 줄인 그림 사본만 둔다.
