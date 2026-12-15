@@ -611,8 +611,6 @@ def main() -> None:
         L.append(f'<a class="rf-theme" href="themes/{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>코드 페이지 {len(code_pages[key])}개 · 작업 {len(ts)}건</em></a>')
     L.append(f'<a class="rf-theme" href="modality/index.html"><strong>{esc(MODALITY_NAME)}</strong><span>{esc(MODALITY_DESC)}</span><em>코드 {n_mod}개</em></a>')
     L += ["</div>", ""]
-    if tasks:
-        L += ["## 최근 작업", "", '<div class="rf-cards">'] + [card(t, "") for t in tasks[:9]] + ["</div>", ""]
     (DOCS / "index.md").write_text("\n".join(L))
 
     # 큰 목차는 주제 3개 + 모달리티 (타임라인 · 갤러리 · 태그 페이지는 만들지 않는다). 홈은 사이트 제목을 누르면 간다.
