@@ -1180,7 +1180,7 @@
 </div>
 <h2 id="_1">어떻게 쟀나<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <ul>
-<li>입력: raw = 샘플 1개 → 임베딩 1개. pseudo-cell = 샘플 1개를 코호트 크기(105 / 235)만큼의 세포로 비복원 추출 (세포 depth 는 E-MTAB-12051 QC 세포의 분포)</li>
+<li>입력: raw = 샘플 1개 → 임베딩 1개. pseudo-cell = 샘플 1개를 코호트 크기(105 / 235)만큼의 세포로 비복원 추출 (세포 depth 는 E-MTAB-12051 QC 세포의 분포. 이 페이지의 결과는 샘플과 겹치는 유전자만 더한 depth 로 만든 것이고, 코드는 2026-12-15 에 참조 세포의 전 유전자 합으로 고쳤다 — 재실행 전)</li>
 <li>헤드: 표준화 → 상위 256 특이벡터 회전 → ridge Cox (α nested). 학습 환자의 세포 전부로 학습</li>
 <li>지표: 사건 층화 5-fold × 10 반복의 Uno C 평균. pseudo-cell 은 같은 환자 세포의 risk 를 평균해 환자 단위로 잰다. p = 라벨 순열 100회</li>
 </ul>
