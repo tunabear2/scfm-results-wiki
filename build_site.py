@@ -45,7 +45,7 @@ THEMES = {
 PAGES = ROOT / "pages"  # 주제 탭 안의 코드 페이지 정의: pages/<theme>/<이름>.yaml (형식은 modality/*.yaml 과 같다)
 MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)
 STRIPPED = ROOT / ".stripped"  # 주석을 지운 코드 사본 (검증용, git 제외)
-MODALITY_NAME = "모달리티 전처리"
+MODALITY_NAME = "모달리티"
 MODALITY_DESC = "Microarray · Bulk · Single-cell 별 전처리 순서와 코드"
 LANG = {".py": "python", ".r": "r", ".sh": "bash", ".smk": "python", ".yaml": "yaml", ".yml": "yaml"}
 SECRET = re.compile(  # 자격증명처럼 보이는 것만: 긴 문자열 리터럴 대입, 알려진 키 접두사 (모델의 pad_token 등은 해당 없음)
@@ -414,6 +414,14 @@ def code_page(m: dict) -> tuple[str, int]:
         L += [f"## {st['name']}", ""]
         if st.get("text"):
             L += [str(st["text"]), ""]
+        for fg in st.get("figures") or []:  # 그림: 위키 저장소 안 경로가 먼저, 없으면 DW 경로
+            fp = next((b / str(fg["path"]) for b in (ROOT, SRC) if (b / str(fg["path"])).is_file()), None)
+            pl = place(fp, f"modality_{m['key']}", m.get("n_fig", 0) + 1, "f") if fp else None
+            if not pl:
+                print(f"  ! {m['key']}: 그림 없음 {fg['path']}", file=sys.stderr)
+                continue
+            m["n_fig"] = m.get("n_fig", 0) + 1
+            L += [fig_html(pl[0], pl[1], str(fg.get("caption", "")), "../", f"modality_{m['key']}", True), ""]
         for c in st.get("code") or []:
             src = SRC / str(c["path"])
             if not src.is_file():
@@ -596,7 +604,7 @@ def main() -> None:
         text, n = code_page(m)
         n_mod += n
         (DOCS / "modality" / f"{m['key']}.md").write_text(text)
-        cards.append(f'<a class="rf-theme" href="{m["key"]}.html"><strong>{esc(m["title"])}</strong><span>{esc(m.get("summary", ""))}</span><em>코드 {n}개</em></a>')
+        cards.append(f'<a class="rf-theme" href="{m["key"]}.html"><strong>{esc(m["title"])}</strong><span>{esc(m.get("summary", ""))}</span><em>{f"코드 {n}개" if n or not m.get("n_fig") else f"그림 {m['n_fig']}장"}</em></a>')
     (DOCS / "modality" / "index.md").write_text("\n".join(
         [f"# {MODALITY_NAME}", "", MODALITY_DESC + ". 코드는 접혀 있고, 파일 이름을 누르면 펼쳐집니다.", "", '<div class="rf-themes">'] + cards + ["</div>", ""]))
 
