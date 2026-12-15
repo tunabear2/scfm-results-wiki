@@ -5,7 +5,8 @@ flow: [샘플 발현, pseudo-cell 추출, 6 FM 임베딩, ridge Cox nested CV, U
 steps:
   - name: 1. pseudo-cell 만들기
     code:
-      - {path: scripts/analysis/pseudosc_cox/make_pseudocells.py, note: 샘플 발현 → pseudo-cell 반복 추출}
+      - {path: scripts/analysis/pseudosc_cox/build_gse21374_rma_d1e7.py, note: GSE21374 RMA 값 → 확률 → 총합 1e7 정수 입력 (2026-12-15)}
+      - {path: scripts/analysis/pseudosc_cox/make_pseudocells.py, note: 샘플 발현 → pseudo-cell 추출 (2026-12-15 수정 · 참조 세포만의 depth · 복원추출)}
   - name: 2. 임베딩 추출
     code:
       - {path: scripts/analysis/pseudosc_cox/run_embed.sh, note: raw · pseudo-cell 입력 × 6 FM}
