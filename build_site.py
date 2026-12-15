@@ -45,7 +45,7 @@ THEMES = {
 PAGES = ROOT / "pages"  # 주제 탭 안의 코드 페이지 정의: pages/<theme>/<이름>.yaml (형식은 modality/*.yaml 과 같다)
 MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)
 STRIPPED = ROOT / ".stripped"  # 주석을 지운 코드 사본 (검증용, git 제외)
-MODALITY_NAME = "모달리티"
+MODALITY_NAME = "모달리티 전처리"
 MODALITY_DESC = "Microarray · Bulk · Single-cell 별 전처리 순서와 코드"
 LANG = {".py": "python", ".r": "r", ".sh": "bash", ".smk": "python", ".yaml": "yaml", ".yml": "yaml"}
 SECRET = re.compile(  # 자격증명처럼 보이는 것만: 긴 문자열 리터럴 대입, 알려진 키 접두사 (모델의 pad_token 등은 해당 없음)
