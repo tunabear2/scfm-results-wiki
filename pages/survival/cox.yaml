@@ -17,8 +17,8 @@ steps:
       - {path: scripts/analysis/pseudosc_cox/plain_cox.py, note: 표준화 · PCA 없는 다변량 ridge Cox}
   - name: 4. 헤드 · fine-tuning 변형
     code:
-      - {path: scripts/analysis/pseudosc_cox/head_ft.py, note: Cox 헤드 학습 방식 비교 (ridge · MLP)}
-      - {path: scripts/analysis/pseudosc_cox/ft_e2e.py, note: 블록 확장 + Cox 헤드 end-to-end fine-tuning}
+      - {path: scripts/analysis/pseudosc_cox/head_ft.py, note: Cox 헤드 학습 방식 비교 (ridge · MLP) (2026-12-16 수정 · MLP 헤드 epoch 별 loss 기록)}
+      - {path: scripts/analysis/pseudosc_cox/ft_e2e.py, note: 블록 확장 + Cox 헤드 end-to-end fine-tuning (2026-12-16 수정 · head-only epoch 별 loss 기록)}
       - {path: scripts/analysis/pseudosc_cox/ft_e2e_eval.py, note: end-to-end 결과 → Uno C · Harrell C}
   - name: 5. 요약
     code:

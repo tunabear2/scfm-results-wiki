@@ -13,7 +13,7 @@ steps:
       - {path: scripts/analysis/clf_v1/run_ft.sh, note: 블록 확장 fine-tuning 후 임베딩}
   - name: 3. MLP 헤드 분류
     code:
-      - {path: scripts/analysis/clf_v1/classify.py, note: MLP 헤드 · in/cross-domain · 순열 · 부트스트랩}
+      - {path: scripts/analysis/clf_v1/classify.py, note: MLP 헤드 · in/cross-domain · 순열 · 부트스트랩 (2026-12-16 수정 · epoch 별 loss · 채택 epoch 기록)}
   - name: 4. 요약
     code:
       - {path: scripts/analysis/clf_v1/summarize.py, note: 과제 × feature AUROC 표 · 기준선 대비 Δ}
