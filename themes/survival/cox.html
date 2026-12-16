@@ -1573,7 +1573,7 @@ wait<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 </details>
 <h2 id="4-fine-tuning">4. 헤드 · fine-tuning 변형<a class="headerlink" href="#4-fine-tuning" title="Permanent link">¶</a></h2>
 <details class="example">
-<summary>head_ft.py — Cox 헤드 학습 방식 비교 (ridge · MLP) (257줄)</summary>
+<summary>head_ft.py — Cox 헤드 학습 방식 비교 (ridge · MLP) (2026-12-16 수정 · MLP 헤드 epoch 별 loss 기록) (257줄)</summary>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="k">for</span> <span class="n">_v</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"OMP_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"MKL_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"OPENBLAS_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"NUMEXPR_NUM_THREADS"</span><span class="p">):</span>
@@ -1834,7 +1834,7 @@ wait<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 </details>
 <details class="example">
-<summary>ft_e2e.py — 블록 확장 + Cox 헤드 end-to-end fine-tuning (177줄)</summary>
+<summary>ft_e2e.py — 블록 확장 + Cox 헤드 end-to-end fine-tuning (2026-12-16 수정 · head-only epoch 별 loss 기록) (177줄)</summary>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span><span class="o">,</span><span class="w"> </span><span class="nn">importlib</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
