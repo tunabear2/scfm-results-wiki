@@ -1,0 +1,76 @@
+order: 3.5
+title: Snakemake 자동 파이프라인
+summary: GEO 접근 번호(GSE)만 주면 raw 데이터를 내려받아 종류(microarray · bulk · single-cell)에 맞는 표준 전처리를 하고, GEO 라벨이 붙은 h5ad 까지 만든다. 연구진이 올린 가공 데이터는 쓰지 않는다. FM 입력 변환(PANP · 정수화 등)은 여기에 들어 있지 않다.
+flow: [GSE 번호, 종류 판정 (GEO · ENA 기록), raw 다운로드 (CEL · txt · SRA), 종류별 전처리, 시리즈 × 종류마다 h5ad 1개]
+notes:
+  - 코드는 DW 저장소의 `snakemake/` 아래에 있고, 서버 `~/DW/snakemake` 에서 실행한다. 환경은 `bash setup_envs.sh` 로 한 번 만든다.
+  - 출력은 `results_geo/<GSE>/` 의 h5ad 다. `obs` 에 GSM 과 GEO 라벨, `uns['preprocess']` 에 쓴 방법 · 참조가 남는다. 유전자는 걸러내지 않는다.
+  - 값의 종류 — microarray 는 log2 정규화 강도, bulk 는 salmon 추정 count(+ TPM 층), single-cell 은 raw UMI count.
+  - 참조 — bulk 는 GENCODE v44, single-cell 은 10x GRCh38-2020-A (GENCODE v32).
+  - Affymetrix RMA 는 시리즈 × 플랫폼 단위로 함께 정규화한다(샘플 하나씩이 아니다).
+  - 사람이 아닌 샘플, 2채널 어레이, 10x 가 아닌 single-cell 은 사유와 함께 건너뛴다.
+  - 시험(2026-12-16)은 GSE20986 · GSE38481 · GSE56434 전체와 GSE52778 3 샘플 · GSE242695 1 샘플로 했다. 수백 샘플 시리즈 전체, single-end bulk, 10x 5' 라이브러리는 아직 돌려 보지 않았다.
+steps:
+  - name: 1. 실행
+    text: |
+      ```bash
+      bash run_geo.sh --plan GSE21374              # 계획만: 종류 판정 · 받을 양 · 제외되는 샘플
+      bash run_geo.sh GSE21374 GSE52778            # raw 다운로드 → 전처리 → results_geo/<GSE>/*.h5ad
+      bash run_geo.sh GSE242695:scrna              # 시퀀싱 샘플 종류를 강제 (bulk | scrna)
+      bash run_geo.sh --only GSM1,GSM2 GSE52778    # 일부 샘플만
+      CORES=64 NET=8 STAR=4 bash run_geo.sh ...    # 코어 수 / 동시 다운로드 수 / 동시 STAR 수
+      ```
+    code:
+      - {path: snakemake/run_geo.sh, note: 실행 스크립트 (계획 → snakemake 호출)}
+      - {path: snakemake/config/geo.yaml, note: 출력 위치 · 참조 · 종류별 파라미터}
+      - {path: snakemake/setup_envs.sh, note: 실행 환경 만들기 (dw_scpp · dw_bulk · dw_rma · dw_smk · dw_geo)}
+  - name: 2. 계획 — 시리즈를 읽어 종류를 정한다
+    text: GEO 의 시리즈 · 샘플 · 플랫폼 기록과 ENA 의 run 목록을 읽어 샘플마다 종류와 받을 파일을 정하고, 라벨표(`samples.tsv`)와 계획(`plan.json`)을 쓴다.
+    code:
+      - {path: snakemake/workflow/scripts/geo_plan.py, note: GEO · ENA 조회 → plan.json · samples.tsv}
+  - name: 3. 워크플로 (Snakemake 규칙)
+    text: 계획을 읽어 다운로드부터 h5ad 조립까지의 규칙을 잇는다. 아래 단계의 스크립트는 모두 여기서 불린다.
+    code:
+      - {path: snakemake/workflow/geo.smk, note: 전체 규칙 (microarray · SRA · 참조 · bulk · single-cell)}
+      - {path: snakemake/workflow/scripts/geo_fetch.sh, note: 멈춤 감지 · 이어받기 다운로드}
+  - name: 4. Microarray
+    text: Affymetrix 는 CEL → RMA, Agilent 단일 채널은 normexp 배경 보정 + quantile, Illumina 는 시리즈의 non-normalized 표 → log2 + quantile. probe 는 유전자 심볼로 평균해 접는다.
+    code:
+      - {path: snakemake/workflow/scripts/rma.R, note: Affymetrix RMA + probeset → gene}
+      - {path: snakemake/workflow/scripts/geo_agilent.R, note: Agilent limma normexp + quantile}
+      - {path: snakemake/workflow/scripts/geo_gpl_map.py, note: GPL 표 → probe → symbol 매핑 (Agilent)}
+      - {path: snakemake/workflow/scripts/limma_norm.R, note: Illumina log2 + quantile}
+  - name: 5. Bulk RNA-seq
+    text: SRA 에서 .sra 를 받아 FASTQ 로 풀고, fastp 로 다듬은 뒤 salmon(GENCODE v44 전사체 + 게놈 decoy)으로 정량한다. tximport 로 유전자 수준 count 와 TPM 을 만든다.
+    code:
+      - {path: snakemake/workflow/scripts/geo_sra_fetch.sh, note: .sra 다운로드}
+      - {path: snakemake/workflow/scripts/geo_sra_fastq.sh, note: .sra → FASTQ}
+      - {path: snakemake/workflow/scripts/geo_bulk_quant.sh, note: fastp → salmon quant}
+      - {path: snakemake/workflow/scripts/geo_tximport.R, note: 전사체 → 유전자 (count · TPM)}
+  - name: 6. Single-cell (10x)
+    text: FASTQ 의 리드를 10x 바코드 목록과 맞춰 바코드 리드와 chemistry 를 판정하고, STARsolo(Cell Ranger 호환 설정)로 세포 × 유전자 UMI count 를 만든다. 라이브러리별로 세포 QC(유전자 수 · count · 미토콘드리아 비율)와 Scrublet doublet 제거를 한다.
+    code:
+      - {path: snakemake/workflow/scripts/geo_sc_detect.py, note: 바코드 리드 · chemistry 판정}
+      - {path: snakemake/workflow/scripts/geo_sc_solo.sh, note: 가닥 판정 → STARsolo}
+      - {path: snakemake/workflow/scripts/sc_qc.py, note: 세포 QC + Scrublet}
+  - name: 7. h5ad 조립
+    text: 전처리 결과에 GEO 라벨을 붙여 시리즈 × 종류마다 h5ad 하나로 묶는다.
+    code:
+      - {path: snakemake/workflow/scripts/geo_assemble.py, note: 라벨 부착 · h5ad 쓰기}
+  - name: 로컬 raw 파일에서 시작하는 판 (샘플 시트)
+    text: |
+      이미 받아 둔 raw 파일(CEL 폴더 · FASTQ · 10x 행렬/h5ad)을 샘플 시트로 넘기면 종류를 자동으로 판별해 같은 방법으로 전처리한다.
+
+      ```bash
+      bash run.sh config/samples_transplant.tsv validate   # 입력 점검
+      bash run.sh config/samples_transplant.tsv            # 실행
+      ```
+    code:
+      - {path: snakemake/run.sh, note: 실행 스크립트}
+      - {path: snakemake/workflow/Snakefile, note: 진입점}
+      - {path: snakemake/workflow/rules/common.smk, note: 샘플 시트 읽기 · 종류 판별}
+      - {path: snakemake/workflow/rules/microarray.smk, note: microarray 규칙}
+      - {path: snakemake/workflow/rules/bulk.smk, note: bulk 규칙}
+      - {path: snakemake/workflow/rules/scrna.smk, note: single-cell 규칙}
+      - {path: snakemake/workflow/rules/unify.smk, note: 결과 합치기}
+      - {path: snakemake/workflow/scripts/detect_type.py, note: 입력 종류 자동 판별}
