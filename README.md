@@ -9,6 +9,7 @@
 - `modality/*.yaml` — 모달리티(Microarray · Bulk · Single-cell) 페이지 정의. 단계와 DW 코드 경로를 적으면 빌드가 코드 파일을 읽어 싣는다.
 - `pages/<theme>/*.yaml` — 주제 탭 안의 코드 페이지 정의(형식은 modality 와 같음). `part: embed|finetune` 을 주면 `fm/<모델>.py` 에서 그 서브커맨드가 부르는 부분만 발췌한다. 코드는 주석을 지우고 싣는다.
 - 큰 목차는 3개: FM 구현 / 장기 이식 거부반응 classifier test / 장기 이식 생존 예측 테스트
+- `notes/paper/*.md`, `notes/references/*.md` — 논문 작업 · 참고 문헌 탭. 손으로 쓰는 마크다운이고 빌드가 `docs/` 로 그대로 옮긴다. 파일을 추가하면 목차에 자동으로 들어간다(제목 = 첫 `#` 줄).
 - `build_site.py` — catalog → `docs/` + `mkdocs.yml` 생성 (둘 다 생성물, 직접 수정 금지)
 - `theme/` — 사이트 설정 원본(`mkdocs.base.yml`)과 스타일(`extra.css`)
 

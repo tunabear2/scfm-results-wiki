@@ -46,6 +46,11 @@ PAGES = ROOT / "pages"  # 주제 탭 안의 코드 페이지 정의: pages/<them
 MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)
 STRIPPED = ROOT / ".stripped"  # 주석을 지운 코드 사본 (검증용, git 제외)
 MODALITY_NAME = "모달리티"
+NOTES = ROOT / "notes"  # 손으로 쓰는 글 탭: notes/<key>/*.md 를 docs/<key>/ 로 그대로 옮긴다 (index.md 필수)
+NOTE_SECTIONS = {
+    "paper": ("논문 작업", "원고 구성 · figure 계획 · 진행 상태"),
+    "references": ("참고 문헌", "인용할 문헌을 주제별로 정리"),
+}
 MODALITY_DESC = "Microarray · Bulk · Single-cell 별 전처리 순서와 코드"
 LANG = {".py": "python", ".r": "r", ".sh": "bash", ".smk": "python", ".yaml": "yaml", ".yml": "yaml"}
 SECRET = re.compile(  # 자격증명처럼 보이는 것만: 긴 문자열 리터럴 대입, 알려진 키 접두사 (모델의 pad_token 등은 해당 없음)
@@ -608,6 +613,21 @@ def main() -> None:
     (DOCS / "modality" / "index.md").write_text("\n".join(
         [f"# {MODALITY_NAME}", "", MODALITY_DESC + ". 코드는 접혀 있고, 파일 이름을 누르면 펼쳐집니다.", "", '<div class="rf-themes">'] + cards + ["</div>", ""]))
 
+    # 글 탭 (논문 작업 · 참고 문헌): notes/<key>/*.md 를 그대로 복사. 목차 순서는 index.md 안의 링크 순서, 나머지는 파일 이름순.
+    note_pages: dict[str, list[tuple[str, str]]] = {}
+    for key in NOTE_SECTIONS:
+        src = NOTES / key
+        if not (src / "index.md").is_file():
+            sys.exit(f"notes/{key}/index.md 가 없습니다")
+        shutil.copytree(src, DOCS / key)
+        files = sorted(f.name for f in src.glob("*.md") if f.name != "index.md")
+        linked = [x for x in re.findall(r"\]\(([\w\-]+\.md)\)", (src / "index.md").read_text()) if x in files]
+        order = list(dict.fromkeys(linked)) + [f for f in files if f not in linked]
+        note_pages[key] = []
+        for f in order:
+            h = re.search(r"^# +(.+)$", (src / f).read_text(), re.M)
+            note_pages[key].append((h.group(1).strip() if h else f[:-3], f))
+
     # 홈
     L = ["---", "hide:", "  - toc", "  - navigation", "---", "", "# scFM 예후 연구 — 작업·결과 기록", "",
          "연구하면서 한 작업과 결과물을 모아 두고 나중에 다시 찾아보는 곳입니다.", ""]
@@ -618,6 +638,8 @@ def main() -> None:
         ts = by_theme.get(key, [])
         L.append(f'<a class="rf-theme" href="themes/{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>코드 페이지 {len(code_pages[key])}개 · 작업 {len(ts)}건</em></a>')
     L.append(f'<a class="rf-theme" href="modality/index.html"><strong>{esc(MODALITY_NAME)}</strong><span>{esc(MODALITY_DESC)}</span><em>코드 {n_mod}개</em></a>')
+    for key, (name, desc) in NOTE_SECTIONS.items():
+        L.append(f'<a class="rf-theme" href="{key}/index.html"><strong>{esc(name)}</strong><span>{esc(desc)}</span><em>페이지 {len(note_pages[key])}개</em></a>')
     L += ["</div>", ""]
     (DOCS / "index.md").write_text("\n".join(L))
 
@@ -628,6 +650,8 @@ def main() -> None:
         items += [{f"{t['date'][5:]} {t.get('short') or t['title']}": f"themes/{key}/{t['id']}.md"} for t in by_theme.get(key, [])]
         nav.append({name: items})
     nav.append({MODALITY_NAME: ["modality/index.md"] + [{m["title"]: f"modality/{m['key']}.md"} for m in mods]})
+    for key, (name, _) in NOTE_SECTIONS.items():
+        nav.append({name: [f"{key}/index.md"] + [{title: f"{key}/{f}"} for title, f in note_pages[key]]})
     cfg = yaml.safe_load((ROOT / "theme" / "mkdocs.base.yml").read_text())
     cfg["nav"] = nav
     (ROOT / "mkdocs.yml").write_text(
