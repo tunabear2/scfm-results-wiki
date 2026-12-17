@@ -1243,6 +1243,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="fm.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1259,6 +1277,47 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#6-fm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이 연구에서 쓰는 6개 FM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        그 밖의 FM · 평가 논문
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1348,6 +1407,36 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#6-fm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이 연구에서 쓰는 6개 FM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        그 밖의 FM · 평가 논문
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1373,6 +1462,79 @@
 
 
 <h1 id="foundation-model">Foundation model<a class="headerlink" href="#foundation-model" title="Permanent link">¶</a></h1>
+<h2 id="6-fm">이 연구에서 쓰는 6개 FM<a class="headerlink" href="#6-fm" title="Permanent link">¶</a></h2>
+<p>서지 정보는 PubMed 기준(scBERT 는 PubMed 미등재라 Crossref 기준), 2026-12-17 확인.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>저자 (연도)</th>
+<th>제목</th>
+<th>저널</th>
+<th>DOI · PMID</th>
+<th>인용할 곳 · 메모</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scGPT</td>
+<td>Cui H, Wang C, Maan H, … Wang B (2024)</td>
+<td>scGPT: toward building a foundation model for single-cell multi-omics using generative AI</td>
+<td>Nat Methods 21(8):1470–1480</td>
+<td><a href="https://doi.org/10.1038/s41592-024-02201-0">10.1038/s41592-024-02201-0</a> · PMID 38409223</td>
+<td>3,300만 세포 사전학습</td>
+</tr>
+<tr>
+<td>Geneformer</td>
+<td>Theodoris CV, Xiao L, Chopra A, … Ellinor PT (2023)</td>
+<td>Transfer learning enables predictions in network biology</td>
+<td>Nature 618(7965):616–624</td>
+<td><a href="https://doi.org/10.1038/s41586-023-06139-9">10.1038/s41586-023-06139-9</a> · PMID 37258680</td>
+<td>원 논문(약 3,000만 세포, rank 입력)</td>
+</tr>
+<tr>
+<td>Geneformer V2</td>
+<td>Chen H, Venkatesh MS, Ortega JG, … Theodoris CV (2024)</td>
+<td>Quantized multi-task learning for context-specific representations of gene network dynamics</td>
+<td>bioRxiv (preprint)</td>
+<td><a href="https://doi.org/10.1101/2024.08.16.608180">10.1101/2024.08.16.608180</a> · PMID 39229018</td>
+<td>실제로 쓰는 V2-104M 의 출처(약 1억 300만 세포). 투고 전 정식 출판 여부 재확인</td>
+</tr>
+<tr>
+<td>scFoundation</td>
+<td>Hao M, Gong J, Zeng X, … Zhang X, Song L (2024)</td>
+<td>Large-scale foundation model on single-cell transcriptomics</td>
+<td>Nat Methods 21(8):1481–1491</td>
+<td><a href="https://doi.org/10.1038/s41592-024-02305-7">10.1038/s41592-024-02305-7</a> · PMID 38844628</td>
+<td>5,000만 세포, 약 2만 유전자</td>
+</tr>
+<tr>
+<td>CellFM</td>
+<td>Zeng Y, Xie J, Shangguan N, … Yang Y (2025)</td>
+<td>CellFM: a large-scale foundation model pre-trained on transcriptomics of 100 million human cells</td>
+<td>Nat Commun 16(1):4679</td>
+<td><a href="https://doi.org/10.1038/s41467-025-59926-5">10.1038/s41467-025-59926-5</a> · PMID 40393991</td>
+<td>1억 세포, 8억 파라미터, MindSpore(이 연구는 PyTorch 이식판 사용)</td>
+</tr>
+<tr>
+<td>scBERT</td>
+<td>Yang F, Wang W, Wang F, … Yao J (2022)</td>
+<td>scBERT as a large-scale pretrained deep language model for cell type annotation of single-cell RNA-seq data</td>
+<td>Nat Mach Intell 4:852–866</td>
+<td><a href="https://doi.org/10.1038/s42256-022-00534-z">10.1038/s42256-022-00534-z</a></td>
+<td>Performer 구조</td>
+</tr>
+<tr>
+<td>scLong</td>
+<td>Bai D, Mo S, Zhang R, … Xie P, Xing E (2026)</td>
+<td>scLong: a billion-parameter foundation model for capturing long-range gene context in single-cell transcriptomics</td>
+<td>Nat Commun 17(1)</td>
+<td><a href="https://doi.org/10.1038/s41467-026-69102-y">10.1038/s41467-026-69102-y</a> · PMID 41639087</td>
+<td>4,800만 세포, 전 유전자 약 28,000개 self-attention, GO 그래프 결합. article number 미확인</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fm">그 밖의 FM · 평가 논문<a class="headerlink" href="#fm" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
