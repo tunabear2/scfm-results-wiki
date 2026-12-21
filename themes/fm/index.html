@@ -418,6 +418,8 @@
       
         
       
+        
+      
     
     
     
@@ -516,6 +518,34 @@
     
   
     블록 확장 (copy block) fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="genectx_rep3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gene context embedding 추출 (대표 3 코호트)
   
 
     
@@ -1385,6 +1415,7 @@
 <div class="rf-themes">
 <a class="rf-theme" href="embed.html"><strong>임베딩 추출</strong><span>6개 FM 은 모델당 파일 1개(`fm/&lt;모델&gt;.py`)이고, `embed` 서브커맨드로 h5ad 에서 임베딩을 뽑는다. 아래 코드는 각 파일에서 embed 가 실제로 부르는 부분(입력 로딩 · 전처리 · 백본 로드 · 인코딩)만 추린 것이다.</span><em>코드 7개</em></a>
 <a class="rf-theme" href="finetune.html"><strong>블록 확장 (copy block) fine-tuning</strong><span>백본은 동결하고 마지막 블록의 복제본을 붙여 그 블록만 학습한다. `adapt` 서브커맨드(`--ft-mode adapter --adapter-kind block`)이고, 라벨 없이 각 모델의 원래 사전학습 목적함수로 이어 학습한다.</span><em>코드 7개</em></a>
+<a class="rf-theme" href="genectx_rep3.html"><strong>gene context embedding 추출 (대표 3 코호트)</strong><span>모달리티 대표 코호트 3개(Microarray GSE36059 · Bulk GTEx v8 kidney · Single-cell KPMP v1.5)에서 6개 FM 의 gene context embedding 을 전 유전자 · 절단 없이 뽑는 코드다. 입력을 작은 묶음으로 나눠 대기열에 올리고, 워커가 GPU 여유를 보며 하나씩 추출한다.</span><em>코드 8개</em></a>
 </div>
 
 
