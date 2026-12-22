@@ -18,4 +18,4 @@
 
 | 저자 (연도) | 제목 | 저널 | DOI · PMID | 인용할 곳 · 메모 |
 |---|---|---|---|---|
-| | | | | |
+| Noh J, Shin Y, Kim M, Oh M (2026) | Annotation-free phenotype prediction using knowledge-augmented clustering from single-cell RNA sequencing data | Brief Bioinform 27(4):bbag395 | [10.1093/bib/bbag395](https://doi.org/10.1093/bib/bbag395) · [PMID 42476548](https://pubmed.ncbi.nlm.nih.gov/42476548/) | [scCap 인용 메모 · BibTeX](../paper/index.md#sccap) — 발현량 기반 군집을 scGPT 임베딩으로 조정했을 때 세 데이터셋 모두에서 평균 AUROC 최고(Fig. 2a) |
