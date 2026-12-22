@@ -41,6 +41,7 @@ THEMES = {
     "fm": ("FM 구현", "FM 별 스크립트 · 이식 · 임베딩 추출 · 구현 검증"),
     "rejection": ("장기 이식 거부반응 classifier test", "거부반응 분류기 실험"),
     "survival": ("장기 이식 생존 예측 테스트", "이식 후 생존(graft loss) 예측 실험"),
+    "livecode": ("실시간 코드 체크", "지금 돌리고 있는 작업의 코드를 그대로 올려 확인하는 곳 (선별 전)"),
 }
 PAGES = ROOT / "pages"  # 주제 탭 안의 코드 페이지 정의: pages/<theme>/<이름>.yaml (형식은 modality/*.yaml 과 같다)
 MODALITY = ROOT / "modality"  # 모달리티별 전처리 코드 페이지 정의 (YAML 1개 = 페이지 1개)

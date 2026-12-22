@@ -1,4 +1,4 @@
-order: 3
+order: 1
 title: gene context embedding 추출 (대표 3 코호트)
 summary: 모달리티 대표 코호트 3개(Microarray GSE36059 · Bulk GTEx v8 kidney · Single-cell KPMP v1.5)에서 6개 FM 의 gene context embedding 을 전 유전자 · 절단 없이 뽑는 코드다. 입력을 작은 묶음으로 나눠 대기열에 올리고, 워커가 GPU 여유를 보며 하나씩 추출한다.
 flow: [코호트 폴더 구성, QC · 최종 h5ad, 묶음(part · chunk) + 대기열, 워커가 모델별 embed 실행, 묶음별 npz]
@@ -7,7 +7,7 @@ notes:
   - Single-cell 은 200 세포씩 묶는다. 세포를 공여자별 무작위 순열로 15 라운드에 나눠 라운드 순서로 추출하므로, 중간에 멈춰도 끝난 라운드까지는 공여자 층화 무작위 부분표본이다. 결과는 발현된 유전자 토큰만 평탄하게 저장한다.
   - Bulk(GTEx)는 같은 입력으로 먼저 뽑아 둔 결과를 그대로 쓴다.
   - 워커는 GPU 여유 메모리가 작업 필요량보다 적으면 기다리고, 메모리 부족 실패는 나중에 다시 시도하며, 디스크 여유가 기준 아래로 내려가면 멈춘다. 끊겨도 같은 명령으로 다시 띄우면 이어서 한다.
-  - 모델별 embed 본체는 임베딩 추출 페이지의 코드와 같다.
+  - 모델별 embed 본체는 FM 구현 탭의 임베딩 추출 페이지 코드와 같다.
 steps:
   - name: 1. 코호트 폴더 구성 · QC
     code:
