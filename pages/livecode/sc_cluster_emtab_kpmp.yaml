@@ -1,0 +1,20 @@
+order: 2
+title: 이식 vs 비이식 단일세포 클러스터링 (E-MTAB-12051 + KPMP, 82,662 세포)
+summary: 이식 신장 생검(E-MTAB-12051 16명, 49,323 세포)과 비이식 건강 대조(KPMP v1.5 16 공여자, 33,339 세포)를 합쳐 raw 발현과 scGPT CLS 임베딩(kidney · whole-human 체크포인트)으로 각각 클러스터링하고 비교한 코드다(2026-11-10).
+flow: [QC · 공여자 16+16 선택, 공통 유전자 19,578 · 청크, scGPT CLS 추출 (GPU 3장), kNN → UMAP → Leiden, 지표 · 그림]
+notes:
+  - QC 는 양쪽 동일하다 — 비영 유전자 ≥200 · UMI ≥500 · MT <50 %.
+  - raw 는 normalize_total 1e4 → log1p → HVG 2,000 → scale → PCA 50, 임베딩은 동결 백본의 CLS 512 차원(L2 정규화)이다.
+  - 공통 절차는 kNN k=15(raw 유클리드 · 임베딩 cosine) → UMAP → Leiden(res 1.0), seed 0 이다.
+  - 추출은 세포를 비영 유전자 수 구간별 청크로 나눠 구간마다 시퀀스 길이 · 배치를 달리한다(절단 없음).
+steps:
+  - name: 1. 입력 구성
+    code:
+      - {path: scripts/analysis/sc_cluster/build_inputs_v2.py, note: QC · 이식 16명 + 비이식 16 공여자 · 공통 유전자 · 비영 구간별 청크}
+  - name: 2. scGPT CLS 임베딩 추출
+    code:
+      - {path: scripts/analysis/sc_cluster/embed_scgpt_v2.sh, note: 청크를 GPU 3장에 배분해 추출하고 세포 순서대로 병합}
+  - name: 3. 클러스터링 · 지표 · 그림
+    code:
+      - {path: scripts/analysis/sc_cluster/cluster_compare.py, note: raw / 임베딩 표현별 kNN · UMAP · Leiden · 혼합 지표 · 그림}
+      - {path: scripts/analysis/sc_cluster/fig5_kpmp_donor_umap.py, note: KPMP 공여자별 UMAP}
