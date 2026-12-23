@@ -1531,6 +1531,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#sccap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scCap · scGPT 임베딩을 활용한 환자 표현형 예측
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scCap · scGPT 임베딩을 활용한 환자 표현형 예측">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        임베딩이 기여한 단계
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sccap_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scCap 전체 모델의 성능
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        영문 인용 문장 초안
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1638,7 +1688,65 @@
 <li><a href="outline.html">원고 구성</a> — 핵심 주장과 섹션별 개요</li>
 <li><a href="figures.html">Figure 계획</a> — figure 별 내용 · 출처 · 상태</li>
 <li><a href="log.html">할 일 · 결정 기록</a> — 남은 일과 날짜별 결정</li>
+<li><a href="#sccap">scCap 인용 메모</a> — 환자 표현형 예측에 single-cell FM 임베딩을 활용한 사례</li>
 </ul>
+<h2 id="sccap">scCap · scGPT 임베딩을 활용한 환자 표현형 예측<a class="headerlink" href="#sccap" title="Permanent link">¶</a></h2>
+<p><strong>Introduction 인용 요지</strong> — 사전학습한 single-cell foundation model의 임베딩은 유전자 발현량으로 만든 세포 군집을 다듬는 데 유용할 수 있다. Noh 등은 이 두 정보를 순서대로 결합해 세포 유형을 미리 지정하지 않고도 환자의 질환 상태를 예측했다.</p>
+<p>Noh J, Shin Y, Kim M, Oh M. <a href="https://doi.org/10.1093/bib/bbag395">Annotation-free phenotype prediction using knowledge-augmented clustering from single-cell RNA sequencing data</a>. <em>Briefings in Bioinformatics</em>. 2026, 27(4), bbag395. <a href="https://pubmed.ncbi.nlm.nih.gov/42476548/">PMID 42476548</a></p>
+<h3 id="_5">임베딩이 기여한 단계<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
+<p>scCap은 먼저 유전자 발현량으로 세포를 묶었다. 이어서 사전학습한 scGPT의 512차원 세포 임베딩 공간에서 이질적인 군집을 나누고 서로 유사한 군집을 합쳤다. 계층적 다중 인스턴스 학습(MIL) 모델은 세포와 군집에 각각 가중치를 부여해 환자별 표현형을 예측했다(Fig. 1, p. 3).</p>
+<p><strong>핵심 근거는 Fig. 2a(p. 7)의 비교 실험이다.</strong> 초기 군집 형성과 군집 조정에 각각 어떤 정보를 쓸지 바꿨을 때, 세 데이터셋 모두에서 <strong>발현량 → scGPT</strong> 조합의 평균 AUROC가 가장 높았다. 두 단계 모두 발현량만 쓰거나 scGPT만 쓰는 경우, 순서를 뒤집은 scGPT → 발현량 조합보다 높았다.</p>
+<h3 id="sccap_1">scCap 전체 모델의 성능<a class="headerlink" href="#sccap_1" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>데이터셋</th>
+<th style="text-align: right;">환자 수</th>
+<th style="text-align: right;">AUROC</th>
+<th style="text-align: right;">AUPRC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COVID</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0.93 ± 0.03</td>
+<td style="text-align: right;">0.97 ± 0.01</td>
+</tr>
+<tr>
+<td>Cardio</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0.97 ± 0.01</td>
+<td style="text-align: right;">0.96 ± 0.01</td>
+</tr>
+<tr>
+<td>Kidney</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0.94 ± 0.02</td>
+<td style="text-align: right;">0.91 ± 0.04</td>
+</tr>
+</tbody>
+</table>
+<p>Tables 1–2(p. 6). 각 데이터셋에서 중첩 교차검증(외부 5겹, 내부 5겹)을 5회 반복한 평균 ± 표준편차다. scCap은 세 데이터셋에서 두 지표 모두 비교 모델 4개보다 높은 평균을 기록했다.</p>
+<p><strong>Discussion에서의 해석</strong> — 발현량과 임베딩을 결합하는 방식에 따라 환자 단위 예측 성능이 달라질 수 있다는 선행 사례로 인용한다. 임베딩을 어느 단계에 쓰면 유용한지는 Fig. 2a로, 전체 모델의 성능은 Table 2로 뒷받침한다. Kidney는 정상·만성 신장질환·급성 신부전을 구분한 연구다. 이식 거부반응, 이식편 생존, 외부 코호트 일반화는 검증하지 않았다.</p>
+<h3 id="_6">영문 인용 문장 초안<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<blockquote>
+<p>Across three datasets, Noh et al. (2026) found that refining expression-based cell clusters with pretrained scGPT embeddings improved patient-level phenotype prediction, yielding higher mean AUROC than using either representation alone for both clustering steps.</p>
+</blockquote>
+<details class="example">
+<summary>BibTeX 복사</summary>
+<div class="highlight"><pre><span></span><code><span class="nc">@article</span><span class="p">{</span><span class="nl">Noh2026scCap</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Noh, Janghyun and Shin, Yoobin and Kim, Min and Oh, Minsik}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Annotation-free phenotype prediction using knowledge-augmented clustering from single-cell {RNA} sequencing data}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Briefings in Bioinformatics}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{27}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{4}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{bbag395}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1093/bib/bbag395}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
 
 
 
